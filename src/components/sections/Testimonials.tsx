@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 const testimonials = [
   {
@@ -17,7 +17,7 @@ const testimonials = [
     name: "Sophia Williams",
     role: "Science Educator",
     initials: "SW",
-    text: "A simple and useful tool for explaining significant figures. It makes calculation rules and measurement precision easier for students to follow.",
+    text: "A simple and useful tool for explaining significant figures. It makes calculation rules and measurement precision much easier for students to follow.",
   },
   {
     name: "James Miller",
@@ -33,236 +33,192 @@ const testimonials = [
   },
 ];
 
-export default function Testimonials() {
-  const [active, setActive] = useState(0);
-
-  const next = () => {
-    setActive((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prev = () => {
-    setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  // Auto-slide every 6 seconds
-  useEffect(() => {
-    const timer = setInterval(next, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const current = testimonials[active];
-  const left = testimonials[(active - 1 + testimonials.length) % testimonials.length];
-  const right = testimonials[(active + 1) % testimonials.length];
-
+function TestimonialCard({ item }) {
   return (
-    <section className="relative overflow-hidden bg-[var(--brand-bg)] py-12 ">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 top-10 h-72 w-72 rounded-full bg-[var(--brand-light)]/60 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-72 w-72 rounded-full bg-blue-100/50 blur-[100px]" />
+    <div className="flex min-h-[300px] flex-col rounded-[26px] border border-[#e4ebf3] bg-white p-7 shadow-[0_8px_30px_rgba(16,46,80,0.05)] transition-shadow duration-300 hover:shadow-[0_12px_35px_rgba(16,46,80,0.09)]">
+      {/* Quote & Stars */}
+      <div className="mb-5 flex items-center justify-between">
+        <span className="text-5xl font-bold leading-none text-[#dceafb]">
+          “
+        </span>
 
-      <div className="site-container relative z-10">
-
-        {/* Heading */}
-        <div className="mb-9 text-center sm:mb-12">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--brand-border)] bg-white px-3 py-1 text-[11px] font-bold tracking-[0.15em] text-[var(--brand-primary)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-blue)]" />
-            USER EXPERIENCES
-          </span>
-
-          <h2 className="text-2xl font-bold tracking-tight text-[var(--brand-dark)] sm:text-3xl lg:text-4xl">
-            What Learners{" "}
-            <span className="text-[var(--brand-primary)]">
-              Say About Us
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[var(--brand-text-muted)] sm:text-base">
-            Making calculations easier, learning precision better, and
-            simplifying science one step at a time.
-          </p>
-        </div>
-
-        {/* Testimonial Carousel */}
-        <div className="relative mx-auto flex w-full max-w-6xl items-center justify-center px-0 sm:px-5 lg:px-0">
-
-          {/* Left Preview - Desktop */}
-          <div className="pointer-events-none absolute left-0 hidden w-[36%] -translate-x-4 scale-[0.88] opacity-40 transition-all duration-700 xl:block">
-            <PreviewCard testimonial={left} />
-          </div>
-
-          {/* Right Preview - Desktop */}
-          <div className="pointer-events-none absolute right-0 hidden w-[36%] translate-x-4 scale-[0.88] opacity-40 transition-all duration-700 xl:block">
-            <PreviewCard testimonial={right} />
-          </div>
-
-          {/* Main Card */}
-          <div className="relative z-10 w-full max-w-[620px]">
-            <article
-              key={active}
-              className="testimonial-card-enter relative overflow-hidden rounded-2xl border border-[var(--brand-border)] bg-white p-5 shadow-[0_15px_45px_-15px_rgba(23,79,132,0.20)] sm:rounded-3xl sm:p-7 md:p-9"
-            >
-              {/* Decorative Quote */}
-              <span className="pointer-events-none absolute right-5 top-3 select-none font-serif text-7xl leading-none text-[var(--brand-subtle)] sm:right-8 sm:top-4 sm:text-8xl">
-                “
-              </span>
-
-              {/* Stars */}
-              <div className="relative z-10 flex gap-1 text-amber-400">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <span key={star} className="text-base sm:text-lg">
-                    ★
-                  </span>
-                ))}
-              </div>
-
-              {/* Review */}
-              <p className="relative z-10 mt-5 min-h-[110px] text-sm leading-7 text-[var(--brand-text)] sm:mt-6 sm:min-h-[120px] sm:text-base sm:leading-8">
-                {current.text}
-              </p>
-
-              {/* User */}
-              <div className="mt-5 flex items-center gap-3 border-t border-[var(--brand-border-subtle)] pt-4 sm:mt-6 sm:pt-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-blue)] text-sm font-bold text-white shadow-sm sm:h-12 sm:w-12">
-                  {current.initials}
-                </div>
-
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-bold text-[var(--brand-primary)] sm:text-base">
-                    {current.name}
-                  </h3>
-                  <p className="mt-0.5 truncate text-xs text-[var(--brand-text-muted)] sm:text-sm">
-                    {current.role}
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            {/* Controls */}
-            <div className="mt-6 flex items-center justify-center gap-4 sm:mt-7 sm:gap-5">
-
-              {/* Previous */}
-              <button
-                onClick={prev}
-                aria-label="Previous testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--brand-border)] bg-white text-[var(--brand-primary)] transition-all duration-200 hover:border-[var(--brand-primary)] hover:bg-[var(--brand-subtle)] active:scale-95 sm:h-10 sm:w-10"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="h-4 w-4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
-
-              {/* Dots */}
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                {testimonials.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setActive(index)}
-                    aria-label={`View testimonial ${index + 1}`}
-                    aria-current={active === index ? "true" : undefined}
-                    className={`h-2 rounded-full transition-all duration-500 ${
-                      active === index
-                        ? "w-6 bg-[var(--brand-primary)] sm:w-7"
-                        : "w-2 bg-[var(--brand-border)] hover:bg-[var(--brand-sky)]"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              {/* Next */}
-              <button
-                onClick={next}
-                aria-label="Next testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--brand-border)] bg-white text-[var(--brand-primary)] transition-all duration-200 hover:border-[var(--brand-primary)] hover:bg-[var(--brand-subtle)] active:scale-95 sm:h-10 sm:w-10"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="h-4 w-4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Slide indicator */}
-            <p className="mt-3 text-center text-[11px] text-[var(--brand-text-muted)]">
-              {String(active + 1).padStart(2, "0")} /{" "}
-              {String(testimonials.length).padStart(2, "0")}
-            </p>
-          </div>
+        <div className="flex gap-1 text-sm text-[#eab64b]">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <span key={star}>★</span>
+          ))}
         </div>
       </div>
 
-      {/* Component-level animation styles (no external CSS file) */}
-      <style>{`
-        .testimonial-card-enter {
-          animation: testimonialReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
+      {/* Review */}
+      <p className="flex-1 text-[15px] leading-7 text-[#53677c]">
+        {item.text}
+      </p>
 
-        @keyframes testimonialReveal {
-          from {
-            opacity: 0;
-            transform: translateY(18px) scale(0.975);
-            filter: blur(3px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            filter: blur(0);
-          }
-        }
+      {/* User Info */}
+      <div className="mt-7 flex items-center gap-4 border-t border-[#edf1f6] pt-5">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eaf3fc] text-sm font-bold text-[#2f75bd]">
+          {item.initials}
+        </div>
 
-        @media (prefers-reduced-motion: reduce) {
-          .testimonial-card-enter {
-            animation: none !important;
-          }
-        }
-      `}</style>
-    </section>
+        <div>
+          <h3 className="font-semibold text-[#102e50]">{item.name}</h3>
+          <p className="mt-1 text-sm text-[#7b8b9c]">{item.role}</p>
+        </div>
+      </div>
+    </div>
   );
 }
 
-/* Side Preview Card */
-function PreviewCard({
-  testimonial,
-}: {
-  testimonial: (typeof testimonials)[number];
-}) {
+export default function Testimonials() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState("next");
+
+  const next = () => {
+    setDirection("next");
+    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prev = () => {
+    setDirection("prev");
+    setActiveIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
+  };
+
+  const goTo = (index) => {
+    if (index === activeIndex) return;
+
+    setDirection(index > activeIndex ? "next" : "prev");
+    setActiveIndex(index);
+  };
+
+  // Desktop: 3 cards
+  const visibleTestimonials = [
+    testimonials[activeIndex],
+    testimonials[(activeIndex + 1) % testimonials.length],
+    testimonials[(activeIndex + 2) % testimonials.length],
+  ];
+
   return (
-    <article className="rounded-3xl border border-[var(--brand-border)] bg-white/90 p-6 shadow-md">
-      <div className="mb-3 flex gap-1 text-sm text-amber-400/80">
-        ★ ★ ★ ★ ★
+    <section className="relative overflow-hidden bg-[#f4f8fc] py-10">
+      {/* Decorative circles */}
+      <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full border border-[#dce8f3]" />
+      <div className="absolute -top-12 -left-12 h-44 w-44 rounded-full border border-[#dce8f3]" />
+
+      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full border border-[#dce8f3]" />
+      <div className="absolute -bottom-12 -right-12 h-44 w-44 rounded-full border border-[#dce8f3]" />
+
+      <div className="relative mx-auto max-w-7xl px-5">
+        {/* Heading */}
+        <div className="mb-12 text-center">
+          <span className="inline-block rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold tracking-[2px] text-[#2f75bd]">
+            STUDENT FEEDBACK
+          </span>
+
+          <h2 className="mt-5 text-3xl font-bold text-[#102e50] md:text-4xl">
+            What Learners Say About Us
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-[#607184]">
+            Real experiences from students and educators who use SigFigLab.
+          </p>
+        </div>
+
+        {/* Cards */}
+        <div className="overflow-hidden">
+          <div
+            key={activeIndex}
+            className={`grid grid-cols-1 gap-6 xl:grid-cols-3 ${
+              direction === "next" ? "animate-slide-next" : "animate-slide-prev"
+            }`}
+          >
+            {/* Mobile & Tablet: Only 1 card */}
+            <div className="xl:hidden">
+              <TestimonialCard item={testimonials[activeIndex]} />
+            </div>
+
+            {/* Desktop: 3 cards */}
+            <div className="hidden xl:contents">
+              {visibleTestimonials.map((item, index) => (
+                <TestimonialCard
+                  key={`${item.name}-${index}`}
+                  item={item}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Prev / Dots / Next */}
+        <div className="mt-9 flex items-center justify-center gap-4">
+          {/* Prev */}
+          <button
+            onClick={prev}
+            aria-label="Previous testimonial"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d8e4f0] bg-white text-[#174f84] transition-all duration-300 hover:bg-[#174f84] hover:text-white"
+          >
+            ←
+          </button>
+
+          {/* Small dots */}
+          <div className="flex items-center gap-1.5">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goTo(index)}
+                aria-label={`Go to testimonial ${index + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeIndex === index
+                    ? "w-5 bg-[#174f84]"
+                    : "w-1.5 bg-[#cbd9e8] hover:bg-[#7ca6ce]"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Next */}
+          <button
+            onClick={next}
+            aria-label="Next testimonial"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d8e4f0] bg-white text-[#174f84] transition-all duration-300 hover:bg-[#174f84] hover:text-white"
+          >
+            →
+          </button>
+        </div>
       </div>
 
-      <p className="line-clamp-3 min-h-[72px] text-sm leading-6 text-[var(--brand-text-muted)]">
-        “{testimonial.text}”
-      </p>
+      {/* Slide Animation */}
+      <style>{`
+        @keyframes slideNext {
+          from {
+            opacity: 0.5;
+            transform: translateX(25px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
 
-      <div className="mt-4 flex items-center gap-3 border-t border-[var(--brand-border-subtle)] pt-4">
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--brand-subtle)] text-xs font-bold text-[var(--brand-primary)]">
-          {testimonial.initials}
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[var(--brand-dark)]">
-            {testimonial.name}
-          </p>
-          <p className="truncate text-xs text-[var(--brand-text-muted)]">
-            {testimonial.role}
-          </p>
-        </div>
-      </div>
-  </article>
+        @keyframes slidePrev {
+          from {
+            opacity: 0.5;
+            transform: translateX(-25px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        .animate-slide-next {
+          animation: slideNext 0.35s ease;
+        }
+
+        .animate-slide-prev {
+          animation: slidePrev 0.35s ease;
+        }
+      `}</style>
+    </section>
   );
 }
