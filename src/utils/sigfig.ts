@@ -470,6 +470,89 @@ export function analyzeSignificantFigures(input: string): SigFigAnalysis | null 
   };
 }
 
+/**
+ * Clean, concise natural explanation steps matching the reference image.
+ */
+export function getSigFigSteps(value: string): string[] {
+  if (!isValidNumber(value)) return [];
+  const clean = normalizeNumericInput(value).replace(/^[+-]/, "");
+  const [mantissaRaw, expText] = clean.toLowerCase().split("e");
+  const hasDecimal = mantissaRaw.includes(".");
+  const firstNonZero = mantissaRaw.search(/[1-9]/);
+  const lastNonZero = mantissaRaw.search(/[1-9](?!.*[1-9])/);
+
+  const steps: string[] = [];
+
+  if (firstNonZero === -1) {
+    if (hasDecimal) {
+      const frac = mantissaRaw.split(".")[1] || "";
+      steps.push(
+        `Zeros after decimal (${frac}) show precision and are significant.`
+      );
+    } else {
+      steps.push("The single integer 0 represents 1 significant figure.");
+    }
+    return steps;
+  }
+
+  // 1. Leading zeros
+  if (firstNonZero > 0) {
+    const leadingStr = mantissaRaw.slice(0, firstNonZero);
+    steps.push(`Leading zeros (${leadingStr}) are not significant.`);
+  }
+
+  // 2. Non-zero digits
+  const nonZeros = mantissaRaw
+    .slice(firstNonZero, lastNonZero + 1)
+    .replace(/[.0]/g, "")
+    .split("");
+  const uniqueNonZeros = Array.from(new Set(nonZeros));
+  if (uniqueNonZeros.length > 0) {
+    if (uniqueNonZeros.length === 1) {
+      steps.push(`${uniqueNonZeros[0]} is a significant digit.`);
+    } else if (uniqueNonZeros.length === 2) {
+      steps.push(`${uniqueNonZeros[0]} and ${uniqueNonZeros[1]} are significant digits.`);
+    } else {
+      const last = uniqueNonZeros[uniqueNonZeros.length - 1];
+      const rest = uniqueNonZeros.slice(0, -1).join(", ");
+      steps.push(`${rest} and ${last} are significant digits.`);
+    }
+  }
+
+  // 3. Captive zeros
+  const middle = mantissaRaw.slice(firstNonZero, lastNonZero + 1);
+  const captiveZeros = (middle.replace(".", "").match(/0/g) || []).length;
+  if (captiveZeros > 0) {
+    steps.push("Captive zeros between non-zero digits are significant.");
+  }
+
+  // 4. Trailing zeros
+  const afterLastNz = mantissaRaw.slice(lastNonZero + 1);
+  const trailingZeros = (afterLastNz.replace(".", "").match(/0/g) || []).length;
+  if (trailingZeros > 0) {
+    if (hasDecimal) {
+      steps.push(
+        trailingZeros === 1
+          ? "The final zero is significant (after decimal)."
+          : `The ${trailingZeros} final zeros are significant (after decimal).`
+      );
+    } else {
+      steps.push(
+        `Trailing zeros (${trailingZeros}) without a decimal point are not significant.`
+      );
+    }
+  }
+
+  // 5. Exponent
+  if (expText !== undefined) {
+    steps.push(
+      `In scientific notation, significance is determined solely by the coefficient (10^${expText} sets scale only).`
+    );
+  }
+
+  return steps;
+}
+
 export interface RoundingDigitItem {
   char: string;
   type: "kept" | "check" | "dropped" | "symbol";

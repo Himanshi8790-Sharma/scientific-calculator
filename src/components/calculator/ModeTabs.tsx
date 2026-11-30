@@ -18,20 +18,24 @@ export function ModeTabs({ currentMode, onSelectMode, compact = false }: ModeTab
   ];
 
   return (
-    <div className={`w-full max-w-full overflow-x-auto scrollbar-none flex gap-1 ${compact ? "px-2 pt-1" : "px-3 sm:px-4 pt-2"}`}>
+    <div className="w-full max-w-full overflow-x-auto scrollbar-none flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5">
       {modes.map((item) => {
         const isActive = currentMode === item.key;
         return (
           <button
             key={item.key}
             onClick={() => onSelectMode(item.key)}
-            className={`mode-tab flex items-center gap-1.5 transition whitespace-nowrap shrink-0 ${
-              compact ? "py-1.5 px-2 text-[11px]" : "py-2 px-3 text-xs sm:text-sm"
-            } ${
-              isActive ? "active text-[#185891]" : "hover:text-slate-900"
+            className={`flex items-center gap-2 transition-all duration-200 whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ${
+              isActive
+                ? "bg-[#e2f0fc] text-[#174f84] font-semibold shadow-2xs"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             }`}
           >
-            <Icon name={item.icon} size={compact ? 12 : 14} />
+            <Icon
+              name={item.icon}
+              size={15}
+              className={isActive ? "text-[#185891]" : "text-slate-400"}
+            />
             <span>{item.label}</span>
           </button>
         );
