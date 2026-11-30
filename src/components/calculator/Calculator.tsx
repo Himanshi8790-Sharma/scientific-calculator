@@ -198,7 +198,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
             {/* Input Fields */}
             {mode === "calculate" ? (
-              <div>
+              <>
                 <label className="block text-[11px] font-medium text-slate-500 mb-1">
                   Enter equation operands
                 </label>
@@ -245,7 +245,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                     placeholder="Value B"
                   />
                 </div>
-              </div>
+              </>
             ) : (
               <div className="rounded-xl border border-slate-200/90 bg-white px-3 py-2 sm:px-3.5 sm:py-2.5 transition-all focus-within:border-blue-400 focus-within:ring-3 focus-within:ring-blue-100">
                 <label className="block text-[11px] font-medium text-slate-400 mb-0.5">
@@ -388,24 +388,24 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
           <div>
             {/* Calculation Complete Top Banner (only after Calculate Result) */}
             {showResult && !isCalculating && (
-            <div className="mb-3 flex items-center justify-between rounded-xl border border-emerald-100 bg-[#eaf8ee] px-3 py-1.5 sm:px-3.5 shadow-2xs">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
-                <span className="text-emerald-600">
-                  <Icon name="check-circle" size={16} />
-                </span>
-                <span>Calculation Complete!</span>
+              <div className="mb-3 flex items-center justify-between rounded-xl border border-emerald-100 bg-[#eaf8ee] px-3 py-1.5 sm:px-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                  <span className="text-emerald-600">
+                    <Icon name="check-circle" size={16} />
+                  </span>
+                  <span>Calculation Complete!</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={copy}
+                  disabled={!showResult || !result}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-2xs transition hover:bg-white hover:text-slate-900 disabled:opacity-40"
+                  aria-label="Copy result"
+                >
+                  <Icon name={copied ? "check" : "copy"} size={12} />
+                  <span>{copied ? "Copied!" : "Copy"}</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={copy}
-                disabled={!showResult || !result}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-2xs transition hover:bg-white hover:text-slate-900 disabled:opacity-40"
-                aria-label="Copy result"
-              >
-                <Icon name={copied ? "check" : "copy"} size={12} />
-                <span>{copied ? "Copied!" : "Copy"}</span>
-              </button>
-            </div>
             )}
 
             {/* Loading State */}
