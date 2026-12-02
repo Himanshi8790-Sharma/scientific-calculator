@@ -1,11 +1,10 @@
 import type React from "react";
 import type { Operation } from "./utils/sigfig";
 
-
 export type Page =
   | "home"
   | "calculator"
-  | "rules"
+  // | "rules"
   | "examples"
   | "how-it-works"
   | "about"
@@ -17,14 +16,13 @@ export type Page =
   | "terms"
   | "disclaimer"
   | "cookie-policy";
-
-export type Mode = "sigfig" | "count" | "round" | "calculate" | "scientific";
-
 export interface NavItem {
   label: string;
   page: Page;
-   hasDropdown?: boolean;
+  hasDropdown?: boolean;
 }
+
+export type Mode = "sigfig" | "count" | "round" | "calculate" | "scientific";
 
 export interface RuleItem {
   number: string;
@@ -34,7 +32,13 @@ export interface RuleItem {
 }
 
 export interface ExampleProblem {
-  category: "Counting" | "Rounding" | "Multiplication" | "Addition" | "Division" | "Scientific notation";
+  category:
+    | "Counting"
+    | "Rounding"
+    | "Multiplication"
+    | "Addition"
+    | "Division"
+    | "Scientific notation";
   problem: string;
   steps: string[];
   answer: string;

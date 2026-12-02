@@ -37,9 +37,8 @@ const SignificantFiguresGuide = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-12 sm:px-6 lg:py-16">
+    <section className="relative overflow-hidden bg-white px-4 py-12 sm:px-6 ">
       <div className="mx-auto max-w-6xl">
-
         {/* Heading */}
         <div className="mb-10 text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#2f75bd]">
@@ -57,16 +56,13 @@ const SignificantFiguresGuide = () => {
 
         {/* Main Card */}
         <div className="relative overflow-hidden rounded-3xl border border-[#dce7f1] bg-[#f5f9fd] p-5 sm:p-8 lg:p-10">
-
           {/* Decorative Background */}
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-200/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-indigo-100/40 blur-3xl" />
 
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-
             {/* Left: Number Visualization */}
             <div className="rounded-2xl border border-white bg-white p-5 shadow-[0_8px_30px_rgba(16,46,80,0.05)] sm:p-8">
-
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Number Breakdown
@@ -79,7 +75,6 @@ const SignificantFiguresGuide = () => {
 
               {/* Number */}
               <div className="my-12 flex items-center justify-center whitespace-nowrap font-mono text-[clamp(2.3rem,7vw,4.8rem)] font-extrabold tracking-[-0.07em] sm:my-14">
-
                 <span className="text-amber-500">0.00</span>
 
                 <span className="relative text-[#2f75bd]">
@@ -101,15 +96,12 @@ const SignificantFiguresGuide = () => {
                   0
                   <span className="absolute -bottom-3 left-1/2 h-1.5 w-full -translate-x-1/2 rounded-full bg-emerald-500" />
                 </span>
-
               </div>
 
               {/* Result */}
               <div className="flex items-center justify-between gap-3 rounded-xl bg-[#0a2b4b] px-4 py-4 sm:px-5">
                 <div>
-                  <p className="text-xs text-blue-200">
-                    Significant Figures
-                  </p>
+                  <p className="text-xs text-blue-200">Significant Figures</p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Total Count
                   </p>
@@ -119,7 +111,6 @@ const SignificantFiguresGuide = () => {
                   4
                 </div>
               </div>
-
             </div>
 
             {/* Right: Explanations */}
@@ -165,7 +156,6 @@ const SignificantFiguresGuide = () => {
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </div>

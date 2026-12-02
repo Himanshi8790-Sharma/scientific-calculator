@@ -190,3 +190,133 @@ const WhyChooseUs: React.FC = () => {
 };
 
 export default WhyChooseUs;
+// import React from "react";
+// import {
+//   ShieldCheck,
+//   ScanSearch,
+//   BookOpen,
+//   Zap,
+//   FlaskConical,
+//   Check,
+// } from "lucide-react";
+
+// const features = [
+//   {
+//     number: "01",
+//     icon: ScanSearch,
+//     title: "All-in-One Calculator",
+//     description: "Count, round and calculate significant figures in one place.",
+//   },
+//   {
+//     number: "02",
+//     icon: ShieldCheck,
+//     title: "Reliable Accuracy",
+//     description: "Get precise results using scientific rounding rules.",
+//   },
+//   {
+//     number: "03",
+//     icon: BookOpen,
+//     title: "Learn as You Calculate",
+//     description: "Understand calculations with clear step-by-step explanations.",
+//   },
+//   {
+//     number: "04",
+//     icon: Zap,
+//     title: "Fast & Simple",
+//     description: "Calculate effortlessly with an intuitive experience.",
+//   },
+// ];
+
+// const WhyChooseUs: React.FC = () => {
+//   return (
+//     <section className="relative overflow-hidden bg-[#f4f8fc] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+//       <div className="mx-auto max-w-7xl">
+
+//         {/* Heading */}
+//         <div className="mb-10 text-center">
+//           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#2f75bd]">
+//             <FlaskConical size={15} />
+//             WHY SIGFIGLAB
+//           </span>
+
+//           <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#102e50] sm:text-3xl lg:text-4xl">
+//             A Smarter Way to Understand
+//             <span className="text-[#2f75bd]"> Significant Figures</span>
+//           </h2>
+
+//           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#607184] sm:text-base">
+//             Everything you need for accurate calculations and a better
+//             understanding of significant figures.
+//           </p>
+//         </div>
+
+//         {/* Feature Showcase */}
+//         <div className="overflow-hidden rounded-3xl border border-[#dce5ed] bg-white shadow-[0_10px_35px_rgba(16,46,80,0.04)]">
+
+//           {/* Top Accent */}
+//           <div className="h-1 w-full bg-gradient-to-r from-[#102e50] via-[#2f75bd] to-[#8ec5ff]" />
+
+//           <div className="grid grid-cols-1 divide-y divide-[#e8eef4] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+
+//             {features.map((feature, index) => {
+//               const Icon = feature.icon;
+
+//               return (
+//                 <div
+//                   key={feature.number}
+//                   className="group relative px-6 py-7 transition-colors duration-300 hover:bg-[#f8fbfe] sm:px-5 lg:px-6 lg:py-9"
+//                 >
+//                   {/* Number and Icon */}
+//                   <div className="mb-8 flex items-center justify-between">
+//                     <span className="font-mono text-sm font-bold tracking-wider text-[#b5c5d5]">
+//                       {feature.number}
+//                     </span>
+
+//                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf5fc] text-[#2f75bd] transition-all duration-300 group-hover:bg-[#174f84] group-hover:text-white group-hover:shadow-lg">
+//                       <Icon size={21} strokeWidth={1.8} />
+//                     </div>
+//                   </div>
+
+//                   {/* Content */}
+//                   <h3 className="text-base font-bold text-[#102e50] transition-colors group-hover:text-[#2f75bd]">
+//                     {feature.title}
+//                   </h3>
+
+//                   <p className="mt-2 min-h-[48px] text-sm leading-6 text-[#607184]">
+//                     {feature.description}
+//                   </p>
+
+//                   {/* Bottom Indicator */}
+//                   <div className="mt-6 flex items-center gap-2">
+//                     <span className="h-1 w-7 rounded-full bg-[#2f75bd] transition-all duration-300 group-hover:w-12" />
+//                     <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+//                       Feature {index + 1}
+//                     </span>
+//                   </div>
+//                 </div>
+//               );
+//             })}
+
+//           </div>
+
+//           {/* Bottom Information Bar */}
+//           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-[#e8eef4] bg-[#f8fbfe] px-5 py-4">
+//             {["Easy to Use", "Accurate Results", "Made for Science Learners"].map(
+//               (item) => (
+//                 <div key={item} className="flex items-center gap-2">
+//                   <Check size={14} className="text-emerald-500" />
+//                   <span className="text-xs font-semibold text-[#607184]">
+//                     {item}
+//                   </span>
+//                 </div>
+//               )
+//             )}
+//           </div>
+//         </div>
+
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default WhyChooseUs;
