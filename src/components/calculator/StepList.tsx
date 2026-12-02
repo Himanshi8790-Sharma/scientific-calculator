@@ -42,15 +42,15 @@ function StepItem({
     <div
       className={`flex items-start ${
         compact ? "gap-2" : "gap-2.5"
-      } leading-relaxed break-words min-w-0 text-xs sm:text-sm`}
+      } leading-relaxed break-words min-w-0 text-xs`}
     >
       {stepNumber ? (
-        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#185891] text-[11px] font-bold text-white shadow-2xs">
+        <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#185891] text-[10px] font-semibold text-white shadow-2xs">
           {stepNumber}
         </span>
       ) : (
         <span className="mt-0.5 text-emerald-600 shrink-0">
-          <Icon name="check" size={compact ? 12 : 14} />
+          <Icon name="check" size={compact ? 12 : 13} />
         </span>
       )}
       <span className="min-w-0 flex-1 text-slate-700 font-normal">
@@ -83,16 +83,16 @@ export function StepList({
   const sigFigSteps = mode === "sigfig" ? getSigFigSteps(value) : [];
 
   return (
-    <div className="w-full min-w-0 rounded-2xl border border-blue-100/80 bg-[#f8fbfe] p-3.5 sm:p-4 transition-all">
+    <div className="w-full min-w-0 rounded-xl border border-blue-100/80 bg-[#f8fbfe] p-3 sm:p-3.5 transition-all">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between gap-2 text-left focus:outline-none"
         aria-expanded={isOpen}
       >
-        <div className="flex items-center gap-2 font-semibold text-slate-900 text-xs sm:text-sm">
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-blue-100 text-[#185891]">
-            <Icon name="lightbulb" size={13} />
+        <div className="flex items-center gap-2 font-semibold text-[#102e50] text-xs sm:text-sm">
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-blue-100 text-[#185891]">
+            <Icon name="lightbulb" size={12} />
           </span>
           <span>{mode === "sigfig" ? "Step-by-Step Explanation" : "How we got there"}</span>
         </div>
@@ -103,10 +103,10 @@ export function StepList({
 
       {isOpen && (
         <div
-          className={`mt-3 text-slate-600 ${
+          className={`mt-2.5 text-slate-600 ${
             compact
-              ? "space-y-2 text-[11px] max-h-[160px]"
-              : "space-y-2.5 text-xs sm:text-sm max-h-[240px]"
+              ? "space-y-1.5 text-[11px] max-h-[160px]"
+              : "space-y-2 text-xs max-h-[220px]"
           } overflow-y-auto pr-1 scrollbar-thin`}
         >
           {/* SigFig Tab: Numbered clear natural steps */}

@@ -25,11 +25,10 @@ export function ModeTabs({ currentMode, onSelectMode, compact = false }: ModeTab
           <button
             key={item.key}
             onClick={() => onSelectMode(item.key)}
-            className={`flex items-center gap-2 transition-all duration-200 whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ${
-              isActive
-                ? "bg-[#e2f0fc] text-[#174f84] font-semibold shadow-2xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-            }`}
+            className={`flex items-center gap-2 transition-all duration-200 whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ${isActive
+              ? "bg-[#e2f0fc] text-[#174f84] font-semibold shadow-2xs"
+              : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
           >
             <Icon
               name={item.icon}

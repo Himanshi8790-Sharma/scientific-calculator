@@ -163,7 +163,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
       <div className="grid lg:grid-cols-[1fr_1.06fr] items-stretch">
         {/* Left Input Pane */}
-        <div className="p-4 sm:p-5 lg:p-6 lg:border-r lg:border-slate-100 flex flex-col justify-between">
+        <div className="min-w-0 p-4 sm:p-5 lg:p-6 lg:border-r lg:border-slate-100 flex flex-col justify-between">
           <div>
             {/* Header: Squircle icon + title + subtitle */}
             <div className="flex items-start gap-3 mb-3.5 sm:mb-4">
@@ -171,7 +171,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                 <Icon name="calculator" size={20} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="text-sm sm:text-base font-bold text-[#0a2b4b] leading-tight">
+                <h3 className="text-sm sm:text-base font-semibold text-[#0a2b4b] leading-tight">
                   {mode === "calculate"
                     ? "Significant Figures Calculator"
                     : mode === "sigfig"
@@ -350,46 +350,47 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                 </button>
               ))}
             </div>
-
-            {/* Calculate Result Button */}
-            <div className="mt-4">
-              <button
-                type="button"
-                onClick={handleCalculate}
-                disabled={!canCalculate}
-                className="w-full justify-center rounded-xl bg-[#0a2b4b] py-2.5 px-4 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#102e50] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 flex items-center gap-2"
-              >
-                <Icon name="calculator" size={16} />
-                <span>Calculate Result</span>
-                <Icon name="arrow" size={14} />
-              </button>
-            </div>
           </div>
 
-          {/* Trust points at bottom of left pane */}
-          <div className="mt-4 pt-3 border-t border-slate-100/90 flex flex-wrap items-center justify-between gap-y-1.5 gap-x-3 text-[11px] text-slate-600 font-medium">
-            <span className="flex items-center gap-1.5">
-              <Icon name="shield" size={14} className="text-[#185891]" />
-              <span>No Sign-up Required</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Icon name="bolt" size={14} className="text-[#185891]" />
-              <span>Step-by-Step Explanation</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Icon name="lock" size={14} className="text-[#185891]" />
-              <span>100% Free & Private</span>
-            </span>
+          {/* Bottom Action & Trust Points */}
+          <div className="mt-5">
+            {/* Calculate Result Button */}
+            <button
+              type="button"
+              onClick={handleCalculate}
+              disabled={!canCalculate}
+              className="w-full justify-center rounded-xl bg-[#0a2b4b] py-2.5 px-4 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#102e50] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 flex items-center gap-2"
+            >
+              <Icon name="calculator" size={16} />
+              <span>Calculate Result</span>
+              <Icon name="arrow" size={14} />
+            </button>
+
+            {/* Trust points at bottom of left pane */}
+            <div className="mt-4 pt-3 border-t border-slate-100/90 flex flex-wrap items-center justify-between gap-y-1.5 gap-x-3 text-[11px] text-slate-600 font-medium">
+              <span className="flex items-center gap-1.5">
+                <Icon name="shield" size={14} className="text-[#185891]" />
+                <span>No Sign-up Required</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="bolt" size={14} className="text-[#185891]" />
+                <span>Step-by-Step Explanation</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="lock" size={14} className="text-[#185891]" />
+                <span>100% Free & Private</span>
+              </span>
+            </div>
           </div>
         </div>
 
         {/* Right Result Pane */}
-        <div className="p-4 sm:p-5 lg:p-6 bg-gradient-to-br from-[#f8fbff] via-[#f5f9fe] to-[#edf5fc] flex flex-col justify-between">
+        <div className="min-w-0 p-4 sm:p-5 lg:p-6 bg-gradient-to-br from-[#f8fbff] via-[#f5f9fe] to-[#edf5fc] flex flex-col justify-between">
           <div>
             {/* Calculation Complete Top Banner (only after Calculate Result) */}
             {showResult && !isCalculating && (
               <div className="mb-3 flex items-center justify-between rounded-xl border border-emerald-100 bg-[#eaf8ee] px-3 py-1.5 sm:px-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-800">
                   <span className="text-emerald-600">
                     <Icon name="check-circle" size={16} />
                   </span>
@@ -420,16 +421,16 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
               </div>
             ) : showResult ? (
               <>
-                {/* 1. SIGFIG TAB: EXACT MATCH TO REFERENCE IMAGE */}
+                {/* 1. SIGFIG TAB */}
                 {mode === "sigfig" ? (
                   <div className="space-y-2.5">
                     {/* Digit Analysis Card */}
-                    <div className="rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-2xs">
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <h4 className="text-sm font-bold text-slate-900">
+                    <div className="rounded-xl border border-slate-200/80 bg-white p-3 sm:p-3.5 shadow-2xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h4 className="text-xs sm:text-sm font-semibold text-[#102e50]">
                           Digit Analysis
                         </h4>
-                        <span className="rounded-full border border-emerald-200 bg-[#e2f9ea] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
+                        <span className="rounded-full border border-emerald-200 bg-[#e2f9ea] px-2.5 py-0.5 text-[11px] font-medium text-[#15803d]">
                           {countSignificantFigures(activeValue)} Significant Figures
                         </span>
                       </div>
@@ -438,38 +439,97 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                       <SigFigDigitTiles value={activeValue} />
                     </div>
 
-                    {/* 3 Metrics Cards */}
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 text-center shadow-2xs">
-                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600">
-                          <Icon name="table" size={12} className="text-[#2f75bd]" />
-                          <span>Sig Figs</span>
+                    {/* 3 Metrics Cards 3 tab wala */} 
+                    {/* <div className="grid grid-cols-3 gap-2">
+                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 sm:p-2.5 text-center shadow-2xs min-w-0">
+                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600 max-w-full">
+                          <Icon name="table" size={12} className="text-[#2f75bd] shrink-0" />
+                          <span className="truncate">Sig Figs</span>
                         </div>
-                        <div className="mt-0.5 text-base sm:text-xl font-bold text-slate-900">
+                        <div className="mt-0.5 text-base sm:text-lg font-semibold text-[#102e50]">
                           {countSignificantFigures(activeValue)}
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 text-center shadow-2xs">
-                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600">
-                          <Icon name="sliders" size={12} className="text-[#2f75bd]" />
-                          <span>Decimal Places</span>
+                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 sm:p-2.5 text-center shadow-2xs min-w-0">
+                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600 max-w-full">
+                          <Icon name="sliders" size={12} className="text-[#2f75bd] shrink-0" />
+                          <span className="truncate">Decimal Places</span>
                         </div>
-                        <div className="mt-0.5 text-base sm:text-xl font-bold text-slate-900">
+                        <div className="mt-0.5 text-base sm:text-lg font-semibold text-[#102e50]">
                           {decimalPlaces(activeValue)}
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 text-center shadow-2xs min-w-0">
-                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600">
-                          <Icon name="calculator" size={12} className="text-[#2f75bd]" />
-                          <span>Rounded Result</span>
+                      <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 sm:p-2.5 text-center shadow-2xs min-w-0">
+                        <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600 max-w-full">
+                          <Icon name="calculator" size={12} className="text-[#2f75bd] shrink-0" />
+                          <span className="truncate">Rounded Result</span>
                         </div>
                         <div
-                          className="mt-0.5 font-mono text-xs sm:text-sm font-semibold text-slate-900 truncate max-w-full"
+                          className="mt-0.5 font-mono text-xs sm:text-sm font-medium text-[#102e50] truncate max-w-full"
                           title={toDecimalNotation(activeValue)}
                         >
                           {toDecimalNotation(activeValue)}
+                        </div>
+                      </div>
+                    </div> */}
+
+                    {/* Result Details Section (Decimal notation, Sig figs, Decimals, Scientific, E notation) */}
+                    <div className="rounded-xl border border-slate-200/80 bg-white p-3 sm:p-3.5 shadow-2xs">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <h4 className="text-xs sm:text-sm font-semibold text-[#102e50]">
+                          Result Details
+                        </h4>
+                        <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-[#185891]">
+                          SigFig Summary
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100/90 bg-[#f8fbfe] px-3 py-1.5">
+                          <span className="shrink-0 font-normal text-slate-600">
+                            Decimal notation
+                          </span>
+                          <span className="min-w-0 break-all text-right font-mono font-medium text-[#102e50]">
+                            {toDecimalNotation(activeValue)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-blue-100/80 bg-[#edf5fc]/70 px-3 py-1.5">
+                          <span className="shrink-0 font-normal text-slate-700">
+                            Number of significant figures
+                          </span>
+                          <span className="font-mono font-semibold text-[#185891]">
+                            {countSignificantFigures(activeValue)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100/90 bg-[#f8fbfe] px-3 py-1.5">
+                          <span className="shrink-0 font-normal text-slate-600">
+                            Number of decimals
+                          </span>
+                          <span className="font-mono font-medium text-[#102e50]">
+                            {decimalPlaces(activeValue)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100/90 bg-[#f8fbfe] px-3 py-1.5">
+                          <span className="shrink-0 font-normal text-slate-600">
+                            Scientific notation
+                          </span>
+                          <span className="min-w-0 break-all text-right font-mono font-medium text-[#102e50]">
+                            {toScientificNotation(activeValue)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100/90 bg-[#f8fbfe] px-3 py-1.5">
+                          <span className="shrink-0 font-normal text-slate-600">
+                            E notation
+                          </span>
+                          <span className="min-w-0 break-all text-right font-mono font-medium text-[#102e50]">
+                            {toENotation(activeValue)}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -486,8 +546,8 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                     />
 
                     {/* Final Answer Banner */}
-                    <div className="flex items-center justify-center gap-2 rounded-xl border border-[#c6f0d3] bg-[#eaf8ee] py-2 px-4 text-center text-xs sm:text-sm font-semibold text-[#166534] shadow-2xs">
-                      <Icon name="check-circle" size={15} className="text-emerald-600" />
+                    <div className="flex items-center justify-center gap-2 rounded-xl border border-[#c6f0d3] bg-[#eaf8ee] py-2 px-4 text-center text-xs sm:text-sm font-medium text-[#166534] shadow-2xs">
+                      <Icon name="check-circle" size={15} className="text-emerald-600 shrink-0" />
                       <span>
                         Final Answer: {countSignificantFigures(activeValue)} Significant Figures
                       </span>
