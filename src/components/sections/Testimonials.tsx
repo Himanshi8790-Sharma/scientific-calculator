@@ -100,7 +100,8 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f4f8fc] py-10">
+    // <section className="relative overflow-hidden bg-[#f4f8fc] py-10">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-12">
       {/* Decorative circles */}
       <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full border border-[#dce8f3]" />
       <div className="absolute -top-12 -left-12 h-44 w-44 rounded-full border border-[#dce8f3]" />

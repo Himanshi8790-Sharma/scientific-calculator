@@ -1,20 +1,7 @@
 import type React from "react";
 import type { Operation } from "./utils/sigfig";
 
-// export type Page =
-//   | "home"
-//   | "calculator"
-//   | "rules"
-//   | "examples"
-//   | "how-it-works"
-//   | "about"
-//   | "faq"
-//   | "blog"
-//   | "blog-detail"
-//   | "contact"
-//   | "privacy"
-//   | "terms"
-//   | "disclaimer";
+
 export type Page =
   | "home"
   | "calculator"
@@ -36,6 +23,7 @@ export type Mode = "sigfig" | "count" | "round" | "calculate" | "scientific";
 export interface NavItem {
   label: string;
   page: Page;
+   hasDropdown?: boolean;
 }
 
 export interface RuleItem {

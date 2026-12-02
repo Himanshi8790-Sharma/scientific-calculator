@@ -14,9 +14,9 @@ export function CtaSection({
   subtitle = "Stop guessing. Calculate with confidence and understand the science behind every result.",
 }: CtaSectionProps) {
   return (
-    <section className="site-container my-8 sm:my-12">
+    <section className="site-container   bg-[#f4f8fc]">
+      {/* <section className="relative overflow-hidden bg-[#f4f8fc] py-8 sm:py-10"> */}
       <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px] bg-gradient-to-br from-[#0b2d4d] via-[#123d63] to-[#164b73] px-5 py-10 sm:px-12 sm:py-16 text-center text-white">
-
         {/* Decorative circles */}
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/[0.08]" />
         <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-white/[0.08]" />

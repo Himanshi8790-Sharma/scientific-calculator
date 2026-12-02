@@ -6,6 +6,7 @@ import type { Page } from "../../types";
 import { navItems } from "../../data/navigation";
 import { Logo } from "./Logo";
 import { Icon } from "./Icons";
+import { ChevronDown } from "lucide-react";
 
 interface NavbarProps {
   page: Page;
@@ -39,7 +40,11 @@ export function Navbar({ page, go }: NavbarProps) {
                 page === item.page ? "active" : ""
               }`}
             >
-              {item.label}
+              {/* {item.label} */}
+              <span className="inline-flex items-center gap-1">
+  {item.label}
+  {item.hasDropdown && <ChevronDown size={14} />}
+</span>
             </button>
           ))}
         </nav>

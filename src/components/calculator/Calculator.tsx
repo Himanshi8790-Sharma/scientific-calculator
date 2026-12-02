@@ -35,11 +35,17 @@ interface SubmittedCalculation {
 
 const initialValue = "0.004560";
 
-export function Calculator({ compact = false, initialMode = "sigfig" }: CalculatorProps) {
+export function Calculator({
+  compact = false,
+  initialMode = "sigfig",
+}: CalculatorProps) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const [value, setValue] = useState(initialValue);
-  const [submittedData, setSubmittedData] = useState<SubmittedCalculation | null>(null);
-  const [figures, setFigures] = useState(() => countSignificantFigures(initialValue) || 4);
+  const [submittedData, setSubmittedData] =
+    useState<SubmittedCalculation | null>(null);
+  const [figures, setFigures] = useState(
+    () => countSignificantFigures(initialValue) || 4,
+  );
   const [figuresInput, setFiguresInput] = useState(() =>
     String(countSignificantFigures(initialValue) || 4),
   );
@@ -55,7 +61,9 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
   const activeValue = submittedData ? submittedData.value : value;
   const activeFigures = submittedData ? submittedData.figures : figures;
-  const activeSecondValue = submittedData ? submittedData.secondValue : secondValue;
+  const activeSecondValue = submittedData
+    ? submittedData.secondValue
+    : secondValue;
   const activeOperation = submittedData ? submittedData.operation : operation;
 
   // Auto-sync significant figures count to Round and Scientific tabs whenever value changes
@@ -71,7 +79,11 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
   const calculation = useMemo(() => {
     if (!submittedData || mode !== "calculate") return null;
-    return calculateWithSigFigs(activeValue, activeOperation, activeSecondValue);
+    return calculateWithSigFigs(
+      activeValue,
+      activeOperation,
+      activeSecondValue,
+    );
   }, [submittedData, mode, activeValue, activeOperation, activeSecondValue]);
 
   const sigAnalysis = useMemo(() => {
@@ -158,7 +170,11 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
     >
       {/* Mode Tabs at Top of Calculator */}
       <div className="border-b border-slate-100 bg-white">
-        <ModeTabs currentMode={mode} onSelectMode={handleSelectMode} compact={compact} />
+        <ModeTabs
+          currentMode={mode}
+          onSelectMode={handleSelectMode}
+          compact={compact}
+        />
       </div>
 
       <div className="grid lg:grid-cols-[1fr_1.06fr] items-stretch">
@@ -302,7 +318,9 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                       ? "Significant figures to round to"
                       : "Significant figures"}
                   </label>
-                  <span className="text-[11px] text-slate-400">Integer ≥ 1</span>
+                  <span className="text-[11px] text-slate-400">
+                    Integer ≥ 1
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -367,7 +385,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
             </button>
 
             {/* Trust points at bottom of left pane */}
-            <div className="mt-4 pt-3 border-t border-slate-100/90 flex flex-wrap items-center justify-between gap-y-1.5 gap-x-3 text-[11px] text-slate-600 font-medium">
+            {/* <div className="mt-4 pt-3 border-t border-slate-100/90 flex flex-wrap items-center justify-between gap-y-1.5 gap-x-3 text-[11px] text-slate-600 font-medium">
               <span className="flex items-center gap-1.5">
                 <Icon name="shield" size={14} className="text-[#185891]" />
                 <span>No Sign-up Required</span>
@@ -379,6 +397,18 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
               <span className="flex items-center gap-1.5">
                 <Icon name="lock" size={14} className="text-[#185891]" />
                 <span>100% Free & Private</span>
+              </span>
+            </div> */}
+            {/* Trust points at bottom of left pane */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100/90 pt-3 text-[11px] font-medium text-slate-600">
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <Icon name="shield" size={14} className="text-[#185891]" />
+                No Sign-up Required
+              </span>
+
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <Icon name="bolt" size={14} className="text-[#185891]" />
+                Step-by-Step Explanation
               </span>
             </div>
           </div>
@@ -411,7 +441,10 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
             {/* Loading State */}
             {isCalculating ? (
-              <div className="grid min-h-48 place-items-center" aria-live="polite">
+              <div
+                className="grid min-h-48 place-items-center"
+                aria-live="polite"
+              >
                 <div className="text-center">
                   <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-blue-100 border-t-[#2f75bd]" />
                   <p className="mt-2 text-xs font-medium text-slate-500">
@@ -431,7 +464,8 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                           Digit Analysis
                         </h4>
                         <span className="rounded-full border border-emerald-200 bg-[#e2f9ea] px-2.5 py-0.5 text-[11px] font-medium text-[#15803d]">
-                          {countSignificantFigures(activeValue)} Significant Figures
+                          {countSignificantFigures(activeValue)} Significant
+                          Figures
                         </span>
                       </div>
 
@@ -439,7 +473,7 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                       <SigFigDigitTiles value={activeValue} />
                     </div>
 
-                    {/* 3 Metrics Cards 3 tab wala */} 
+                    {/* 3 Metrics Cards 3 tab wala */}
                     {/* <div className="grid grid-cols-3 gap-2">
                       <div className="flex flex-col items-center justify-center rounded-xl border border-slate-100/90 bg-[#f0f6fc] p-2 sm:p-2.5 text-center shadow-2xs min-w-0">
                         <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600 max-w-full">
@@ -547,9 +581,14 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
                     {/* Final Answer Banner */}
                     <div className="flex items-center justify-center gap-2 rounded-xl border border-[#c6f0d3] bg-[#eaf8ee] py-2 px-4 text-center text-xs sm:text-sm font-medium text-[#166534] shadow-2xs">
-                      <Icon name="check-circle" size={15} className="text-emerald-600 shrink-0" />
+                      <Icon
+                        name="check-circle"
+                        size={15}
+                        className="text-emerald-600 shrink-0"
+                      />
                       <span>
-                        Final Answer: {countSignificantFigures(activeValue)} Significant Figures
+                        Final Answer: {countSignificantFigures(activeValue)}{" "}
+                        Significant Figures
                       </span>
                     </div>
                   </div>
@@ -587,14 +626,18 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                       )}
 
                       {/* Count Mode Significant Digits */}
-                      {mode === "count" && sigAnalysis && sigAnalysis.significantDigits.length > 0 && (
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-                          <span className="font-medium text-slate-600">Significant digits:</span>
-                          <span className="font-mono font-semibold text-[#185891] break-all">
-                            {sigAnalysis.significantDigits.join(", ")}
-                          </span>
-                        </div>
-                      )}
+                      {mode === "count" &&
+                        sigAnalysis &&
+                        sigAnalysis.significantDigits.length > 0 && (
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                            <span className="font-medium text-slate-600">
+                              Significant digits:
+                            </span>
+                            <span className="font-mono font-semibold text-[#185891] break-all">
+                              {sigAnalysis.significantDigits.join(", ")}
+                            </span>
+                          </div>
+                        )}
 
                       {/* Count Mode Anatomy Breakdown */}
                       {mode === "count" && sigAnalysis && (
@@ -642,7 +685,10 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-slate-400">
                                 Original Number
                               </div>
-                              <div className="font-mono font-semibold text-[#102e50] truncate" title={activeValue}>
+                              <div
+                                className="font-mono font-semibold text-[#102e50] truncate"
+                                title={activeValue}
+                              >
                                 {activeValue}
                               </div>
                             </div>
@@ -666,14 +712,19 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-[#185891]">
                                 Rounded Result
                               </div>
-                              <div className="font-mono font-semibold text-[#0d559c] truncate" title={result}>
+                              <div
+                                className="font-mono font-semibold text-[#0d559c] truncate"
+                                title={result}
+                              >
                                 {result}
                               </div>
                             </div>
                           </div>
 
                           <div className="flex items-center justify-between gap-2 rounded-lg bg-[#f8fbfe] border border-slate-100/80 px-3 py-1 text-xs">
-                            <span className="font-medium text-slate-600">Scientific Notation</span>
+                            <span className="font-medium text-slate-600">
+                              Scientific Notation
+                            </span>
                             <span className="font-mono font-semibold text-[#102e50]">
                               {roundAnalysis.scientificNotation}
                             </span>
@@ -710,13 +761,20 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                                 }
                                 if (item.type === "symbol") {
                                   return (
-                                    <span key={idx} className="px-0.5 font-semibold text-slate-500">
+                                    <span
+                                      key={idx}
+                                      className="px-0.5 font-semibold text-slate-500"
+                                    >
                                       {item.char}
                                     </span>
                                   );
                                 }
                                 return (
-                                  <span key={idx} title={item.label} className="px-0.5 text-slate-400">
+                                  <span
+                                    key={idx}
+                                    title={item.label}
+                                    className="px-0.5 text-slate-400"
+                                  >
                                     {item.char}
                                   </span>
                                 );
@@ -725,14 +783,22 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
                               <span className="flex items-center gap-1">
                                 <span className="inline-block h-2 w-2 rounded-xs bg-[#d9ebff] border border-blue-200" />
-                                <span>Kept digits ({activeFigures} sig figs)</span>
+                                <span>
+                                  Kept digits ({activeFigures} sig figs)
+                                </span>
                               </span>
                               {roundAnalysis.checkDigit !== null && (
                                 <span className="flex items-center gap-1">
                                   <span className="inline-block h-2 w-2 rounded-xs bg-amber-100 border border-amber-300" />
                                   <span>
-                                    Decision digit: <strong className="text-amber-900 font-mono font-medium">{roundAnalysis.checkDigit}</strong> (
-                                    {roundAnalysis.roundedUp ? "≥ 5 → Round Up" : "< 5 → Unchanged"}
+                                    Decision digit:{" "}
+                                    <strong className="text-amber-900 font-mono font-medium">
+                                      {roundAnalysis.checkDigit}
+                                    </strong>{" "}
+                                    (
+                                    {roundAnalysis.roundedUp
+                                      ? "≥ 5 → Round Up"
+                                      : "< 5 → Unchanged"}
                                     )
                                   </span>
                                 </span>
@@ -750,7 +816,10 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-slate-400">
                                 Original Number
                               </div>
-                              <div className="font-mono font-semibold text-[#102e50] truncate" title={activeValue}>
+                              <div
+                                className="font-mono font-semibold text-[#102e50] truncate"
+                                title={activeValue}
+                              >
                                 {activeValue}
                               </div>
                             </div>
@@ -766,7 +835,10 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-slate-400">
                                 Coefficient
                               </div>
-                              <div className="font-mono font-semibold text-[#0d559c] truncate" title={sciAnalysis.coefficient}>
+                              <div
+                                className="font-mono font-semibold text-[#0d559c] truncate"
+                                title={sciAnalysis.coefficient}
+                              >
                                 {sciAnalysis.coefficient}
                               </div>
                             </div>
@@ -774,14 +846,19 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-[#185891]">
                                 Power of 10
                               </div>
-                              <div className="font-mono font-semibold text-[#0d559c] truncate" title={`10${toSuperscript(sciAnalysis.exponent)}`}>
+                              <div
+                                className="font-mono font-semibold text-[#0d559c] truncate"
+                                title={`10${toSuperscript(sciAnalysis.exponent)}`}
+                              >
                                 10{toSuperscript(sciAnalysis.exponent)}
                               </div>
                             </div>
                           </div>
 
                           <div className="flex items-center justify-between gap-2 rounded-lg bg-[#f8fbfe] border border-slate-100/80 px-3 py-1 text-xs">
-                            <span className="font-medium text-slate-600">E-Notation</span>
+                            <span className="font-medium text-slate-600">
+                              E-Notation
+                            </span>
                             <span className="font-mono font-semibold text-[#102e50]">
                               {sciAnalysis.eNotation}
                             </span>
@@ -793,9 +870,12 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                       {mode === "calculate" && calculation && (
                         <div className="mt-3 space-y-1.5 pt-2 border-t border-slate-100">
                           <div className="flex items-center justify-between gap-2 rounded-lg bg-[#f8fbfe] border border-slate-100/80 px-3 py-1 text-xs">
-                            <span className="font-medium text-slate-500">Operation</span>
+                            <span className="font-medium text-slate-500">
+                              Operation
+                            </span>
                             <span className="font-mono font-semibold text-[#102e50]">
-                              {activeValue} {activeOperation} {activeSecondValue}
+                              {activeValue} {activeOperation}{" "}
+                              {activeSecondValue}
                             </span>
                           </div>
 
@@ -804,11 +884,15 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-slate-400">
                                 Value A
                               </div>
-                              <div className="font-mono font-semibold text-[#102e50] truncate" title={activeValue}>
+                              <div
+                                className="font-mono font-semibold text-[#102e50] truncate"
+                                title={activeValue}
+                              >
                                 {activeValue}
                               </div>
                               <div className="text-[10px] text-slate-500">
-                                {activeOperation === "×" || activeOperation === "÷"
+                                {activeOperation === "×" ||
+                                activeOperation === "÷"
                                   ? `${countSignificantFigures(activeValue)} sig figs`
                                   : `${decimalPlaces(activeValue)} decimals`}
                               </div>
@@ -818,11 +902,15 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-slate-400">
                                 Value B
                               </div>
-                              <div className="font-mono font-semibold text-[#102e50] truncate" title={activeSecondValue}>
+                              <div
+                                className="font-mono font-semibold text-[#102e50] truncate"
+                                title={activeSecondValue}
+                              >
                                 {activeSecondValue}
                               </div>
                               <div className="text-[10px] text-slate-500">
-                                {activeOperation === "×" || activeOperation === "÷"
+                                {activeOperation === "×" ||
+                                activeOperation === "÷"
                                   ? `${countSignificantFigures(activeSecondValue)} sig figs`
                                   : `${decimalPlaces(activeSecondValue)} decimals`}
                               </div>
@@ -832,7 +920,10 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
                               <div className="text-[10px] uppercase font-medium text-[#185891]">
                                 Raw Exact
                               </div>
-                              <div className="font-mono font-semibold text-[#0d559c] truncate" title={String(calculation.raw)}>
+                              <div
+                                className="font-mono font-semibold text-[#0d559c] truncate"
+                                title={String(calculation.raw)}
+                              >
                                 {calculation.raw}
                               </div>
                               <div className="text-[10px] text-[#185891]">
@@ -857,7 +948,11 @@ export function Calculator({ compact = false, initialMode = "sigfig" }: Calculat
 
                     {/* Final Answer Banner */}
                     <div className="flex items-center justify-center gap-2 rounded-xl border border-[#c6f0d3] bg-[#eaf8ee] py-2 px-4 text-center text-xs sm:text-sm font-semibold text-[#166534] shadow-2xs">
-                      <Icon name="check-circle" size={15} className="text-emerald-600" />
+                      <Icon
+                        name="check-circle"
+                        size={15}
+                        className="text-emerald-600"
+                      />
                       <span>
                         Final Answer: {result}{" "}
                         {mode === "count"

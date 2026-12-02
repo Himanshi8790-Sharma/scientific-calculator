@@ -14,6 +14,10 @@ import { FaqSection } from "../components/sections/FaqSection";
 import { CtaSection } from "../components/sections/CtaSection";
 import CalculationInfo from "@/components/sections/CalculationInfo";
 import Testimonials from "@/components/sections/Testimonials";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import SignificantFiguresGuide from "./SignificantFiguresGuide";
+import KeyFeatures from "./KeyFeatures";
+import GuidesSection from "./GuidesSection";
 
 interface HomePageProps {
   go: (p: Page) => void;
@@ -23,7 +27,8 @@ export function HomePage({ go }: HomePageProps) {
   return (
     <>
       {/* Main Calculator Hero Section */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#f3f8fd] via-[#f9fcff] to-[#f4f9fd] py-8 ">
+      {/* <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#f3f8fd] via-[#f9fcff] to-[#f4f9fd] py-8 "> */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#f3f8fd] via-[#f9fcff] to-[#f4f9fd] py-8">
         {/* Background ambient decorations */}
         <div className="hero-grid absolute inset-0 opacity-25 pointer-events-none" />
         <div className="pointer-events-none absolute -top-24 -right-16 h-80 w-80 rounded-full bg-blue-200/20 blur-3xl" />
@@ -44,39 +49,65 @@ export function HomePage({ go }: HomePageProps) {
         </div>
       </section>
 
-      {/* 01 · Sig Fig Rules */}
-      <SigFigRulesSection />
-
-      {/* 02 · Trust bar */}
-      <TrustBarSection />
-
-      {/* 04 · Quick reference table */}
-      <QuickReferenceSection />
-
-      {/* 05 · How it works */}
+      {/* 02 Key features  */}
+      <KeyFeatures />
+      {/* 03 · How it works */}
       <HowItWorksSection />
 
-      {/* 06 · Common mistakes */}
-      <CommonMistakesSection />
+      {/* 04 significiant figures */}
+      <SignificantFiguresGuide />
 
+      {/* 05 why choose us ka  */}
+      <WhyChooseUs />
+
+      {/* 06 content */}
       <CalculationInfo />
 
-      {/* 07 · Who it’s for */}
-      <AudienceSection />
+      {/* 07  guide */}
+      <GuidesSection/>
+      
 
-      {/* 08 · Learn */}
-      <LearnSection go={go} />
-      {/* 03 · Features */}
-      <FeaturesSection />
+      {/* 08 faq */}
 
-      {/* 09 · FAQ */}
       <FaqSection />
 
-      {/* testimonial */}
+      {/* 09 testimonial */}
       <Testimonials />
 
-      {/* 10 · Conversion Strip */}
+      {/* 10  cta */}
+
       <CtaSection go={go} />
+      {/* 01 · Sig Fig Rules */}
+      {/* <SigFigRulesSection /> */}
+
+      {/* 02 · Trust bar */}
+      {/* <TrustBarSection /> */}
+
+      {/* 04 · Quick reference table */}
+      {/* <QuickReferenceSection /> */}
+
+      {/* 05 · How it works */}
+      {/* <HowItWorksSection /> */}
+
+      {/* 06 · Common mistakes */}
+      {/* <CommonMistakesSection /> */}
+
+      {/* 07 · Who it’s for */}
+      {/* <AudienceSection /> */}
+
+      {/* 08 · Learn */}
+      {/* <LearnSection go={go} /> */}
+      {/* 03 · Features */}
+      {/* <FeaturesSection /> */}
+
+      {/* 09 · FAQ */}
+      {/* <FaqSection /> */}
+
+      {/* testimonial */}
+      {/* <Testimonials /> */}
+
+      {/* 10 · Conversion Strip */}
+      {/* <CtaSection go={go} /> */}
     </>
   );
 }
