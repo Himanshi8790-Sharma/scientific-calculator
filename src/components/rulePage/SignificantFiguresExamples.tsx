@@ -1,12 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
   Lightbulb,
   BookOpen,
 } from "lucide-react";
+
+const LEFT_STICKY_TOP = 96; // matches lg:top-24 (6rem)
+const CARD_TOP_BASE = 96;
+const CARD_TOP_STEP = 14;
 
 const examples = [
   {
@@ -60,15 +64,51 @@ const examples = [
 ];
 
 export function SignificantFiguresExamples() {
-  return (
-    <section className="bg-white px-4 py-16 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-7xl">
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const [leftStickyMinHeight, setLeftStickyMinHeight] = useState<number | null>(null);
 
-<div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
+  useEffect(() => {
+    const updateHeight = () => {
+      const maxStickyBottom = cardRefs.current.reduce((maxBottom, el, index) => {
+        if (!el) return maxBottom;
+        const cardTop = CARD_TOP_BASE + index * CARD_TOP_STEP;
+        return Math.max(maxBottom, cardTop + el.offsetHeight);
+      }, 0);
+
+      if (maxStickyBottom > 0) {
+        setLeftStickyMinHeight(Math.max(0, maxStickyBottom - LEFT_STICKY_TOP));
+      }
+    };
+
+    updateHeight();
+
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateHeight) : null;
+    cardRefs.current.forEach((el) => {
+      if (el && observer) observer.observe(el);
+    });
+    window.addEventListener("resize", updateHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, []);
+
+  return (
+    <section className="bg-white px-4 py-16 sm:px-6 lg:py-30">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Content */}
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-
+            <div
+              className="lg:sticky lg:top-44 lg:min-h-[var(--left-sticky-h)]"
+              style={
+                leftStickyMinHeight !== null
+                  ? ({ "--left-sticky-h": `${leftStickyMinHeight}px` } as React.CSSProperties)
+                  : undefined
+              }
+            >
               <span className="inline-flex items-center gap-2 rounded-full border border-[#dce5ed] bg-[#f4f8fc] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
                 <BookOpen size={14} />
                 Learn With Examples
@@ -83,21 +123,23 @@ export function SignificantFiguresExamples() {
                 simple, step-by-step explanations. Explore practical examples
                 and learn each calculation clearly.
               </p>
-
             </div>
           </div>
 
           {/* Right Sticky Stacking Cards */}
           <div className="lg:col-span-8">
-
-            <div className="relative pb-10">
-
+            <div className="relative">
               {examples.map((example, index) => (
                 <article
                   key={example.number}
-                  className="relative mb-8 lg:sticky"
+                  ref={(el) => {
+                    cardRefs.current[index] = el;
+                  }}
+                  className={`relative lg:sticky ${
+                    index < examples.length - 1 ? "mb-8" : "mb-0"
+                  }`}
                   style={{
-                    top: `${110 + index * 20}px`,
+                    top: `${CARD_TOP_BASE + index * CARD_TOP_STEP}px`,
                     zIndex: index + 1,
                   }}
                 >
