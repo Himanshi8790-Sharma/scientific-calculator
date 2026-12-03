@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, BookOpen, Calculator, Divide, Sigma } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, Divide, Sigma, Target } from "lucide-react";
 import type { Page } from "../../types";
 
 interface AboutResourcesFoldProps {
@@ -41,12 +41,29 @@ export function AboutResourcesFold({ go }: AboutResourcesFoldProps) {
   return (
     <section className="bg-white px-4 py-12 sm:px-6 lg:py-16">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8">
+        {/* <div className="mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
             Explore Our Learning Resources
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
             Continue learning with our significant figures guides and
+            examples.
+          </p>
+        </div> */}
+        
+         <div className="mx-auto mb-6 max-w-2xl text-center ">
+         
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#185891] shadow-sm">
+            <Target size={14} />
+            Our Learning Resources
+          </span>
+
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0a2b4b] sm:text-4xl lg:text-5xl">
+            Explore Our Learning Resources
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#607184] sm:text-base">
+           Continue learning with our significant figures guides and
             examples.
           </p>
         </div>

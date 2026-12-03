@@ -1,49 +1,100 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import type { Page } from "../../types";
 
 interface AboutContactFeedbackFoldProps {
   go: (p: Page) => void;
 }
 
-export function AboutContactFeedbackFold({ go }: AboutContactFeedbackFoldProps) {
+export function AboutContactFeedbackFold({
+  go,
+}: AboutContactFeedbackFoldProps) {
   return (
-    <section className="bg-[#f8fbfe] px-4 py-12 sm:px-6 lg:py-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid items-center gap-8 rounded-3xl border border-[#dce5ed] bg-white p-6 sm:p-8 lg:p-10 shadow-2xs md:grid-cols-2 lg:gap-12">
-          {/* Left Copy & CTA */}
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-              We Value Your Feedback
-            </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#607184]">
-              Have a question, suggestion or found an issue? Get in touch with
-              us.
-            </p>
+   <section className="overflow-hidden bg-[#f8fbfe] px-4 py-10 sm:px-6 ">
+  <div className="mx-auto max-w-6xl">
+    <div className="relative overflow-hidden rounded-3xl border border-[#dce5ed] bg-white p-5 shadow-sm sm:p-8 lg:rounded-[28px] lg:p-11">
+      {/* Subtle Decorative Shape */}
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#f0f6fc] opacity-70 blur-3xl" />
 
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={() => go("contact")}
-                className="inline-flex w-full sm:w-auto min-w-[220px] items-center justify-center gap-2 rounded-xl bg-[#174f84] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5"
-              >
-                <span>Contact Us</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
+      <div className="relative grid items-center gap-10 md:grid-cols-[1fr_0.9fr] md:gap-8 lg:gap-14">
+        {/* Left Content */}
+        <div className="relative z-10">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#dce5ed] bg-[#f4f8fc] px-3.5 py-2">
+            <Sparkles size={15} className="text-[#2f75bd]" />
+            <span className="text-xs font-semibold tracking-wide text-[#185891]">
+              We'd Love to Hear From You
+            </span>
           </div>
 
-          {/* Right Workspace Photo */}
-          <div className="overflow-hidden rounded-2xl border border-[#dce5ed] bg-[#f4f8fc] shadow-sm">
+          <h2 className="max-w-lg text-3xl font-bold leading-[1.15] tracking-tight text-[#0a2b4b] sm:text-4xl lg:text-[42px]">
+            Your Feedback
+            <span className="mt-1 block text-[#2f75bd]">
+              Helps Us Improve.
+            </span>
+          </h2>
+
+          <p className="mt-5 max-w-md text-sm leading-7 text-[#607184] sm:text-base">
+            Have a question, suggestion, or noticed something that needs
+            improvement? Your feedback helps us make learning significant
+            figures easier for everyone.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => go("contact")}
+            className="group mt-7 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#0d3c6a] hover:shadow-lg sm:w-auto"
+          >
+            Contact Us
+            <ArrowRight
+              size={17}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </button>
+
+          {/* Supporting Note */}
+          <div className="mt-8 flex max-w-md items-start gap-3 border-t border-[#dce5ed] pt-6">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f0f6fc] text-[#185891]">
+              <MessageCircle size={19} />
+            </div>
+
+            <p className="pt-1 text-xs leading-6 text-[#607184] sm:text-sm">
+              Every suggestion helps us create a better learning experience.
+            </p>
+          </div>
+        </div>
+
+        {/* Right Image */}
+        <div className="relative min-w-0 pb-5 sm:pb-6 md:pb-0">
+          <div className="relative overflow-hidden rounded-2xl border border-[#dce5ed] bg-[#f4f8fc]">
             <img
               src="/images/about-contact.jpg"
-              alt="Clean modern workspace desk with laptop showing Contact Us screen"
-              className="aspect-[16/10] w-full object-cover"
+              alt="Modern workspace with a laptop and desk"
               loading="lazy"
+              className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105 sm:aspect-[5/4] md:aspect-[4/5] lg:aspect-[5/4]"
             />
+          </div>
+
+          {/* Floating Caption */}
+          <div className="absolute -bottom-1 left-3 right-3 flex items-center gap-3 rounded-xl border border-[#dce5ed] bg-white p-3 shadow-lg sm:bottom-3 sm:left-5 sm:right-5 sm:p-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf3fc] text-[#185891]">
+              <MessageCircle size={19} />
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[#0a2b4b]">
+                Let's Connect
+              </p>
+              <p className="mt-0.5 text-xs leading-5 text-[#607184]">
+                Questions and ideas are always welcome.
+              </p>
+            </div>
+
+            <ArrowRight size={17} className="ml-auto shrink-0 text-[#2f75bd]" />
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
   );
 }

@@ -18,7 +18,7 @@ export function AboutHeroFold({ go }: AboutHeroFoldProps) {
   const sciNotation = valid ? toScientificNotation(sample) : "—";
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f8fd] via-[#f8fbfe] to-white px-4 py-12 sm:px-6 lg:py-16">
+    <section className="relative flex min-h-[580px] items-center overflow-hidden bg-gradient-to-b from-[#f3f8fd] via-[#f8fbfe] to-white px-4 py-16 sm:px-6 sm:py-20 lg:min-h-[360px] lg:py-24">
       {/* Subtle Glow */}
       <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-blue-200/25 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 -left-20 h-72 w-72 rounded-full bg-sky-200/20 blur-3xl" />
