@@ -7,6 +7,9 @@ import { HomePage } from "./pages/HomePage";
 import { CalculatorPage } from "./pages/CalculatorPage";
 import { RulesPage } from "./pages/RulesPage";
 import { ExamplesPage } from "./pages/ExamplesPage";
+import { RoundingGuidePage } from "./pages/RoundingGuidePage";
+import { ScientificNotationGuidePage } from "./pages/ScientificNotationGuidePage";
+import { ArithmeticOperationsGuidePage } from "./pages/ArithmeticOperationsGuidePage";
 import { HowItWorksPage } from "./pages/HowItWorksPage";
 import { AboutPage } from "./pages/AboutPage";
 import { FaqPage } from "./pages/FaqPage";
@@ -51,6 +54,12 @@ export default function App() {
         return <RulesPage go={go} />;
       case "examples":
         return <ExamplesPage go={go} />;
+      case "significant-figures-rounding":
+        return <RoundingGuidePage go={go} />;
+      case "scientific-notation":
+        return <ScientificNotationGuidePage go={go} />;
+      case "arithmetic-operations":
+        return <ArithmeticOperationsGuidePage go={go} />;
       case "how-it-works":
         return <HowItWorksPage go={go} />;
       case "about":

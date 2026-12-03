@@ -26,14 +26,14 @@ const resources = [
     title: "Rounding Guide",
     desc: "Learn how to round correctly.",
     cta: "Read Guide",
-    target: "calculator" as Page,
+    target: "significant-figures-rounding" as Page,
   },
   {
     icon: Sigma,
     title: "Scientific Notation",
     desc: "Explore powers of ten.",
     cta: "Learn More",
-    target: "how-it-works" as Page,
+    target: "scientific-notation" as Page,
   },
 ];
 

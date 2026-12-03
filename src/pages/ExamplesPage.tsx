@@ -11,6 +11,7 @@ import { DifficultyExamplesFold } from "../components/guidePage/DifficultyExampl
 import { RelatedResourcesFold } from "../components/guidePage/RelatedResourcesFold";
 import Testimonials from "../components/sections/Testimonials";
 import { GuideFinalCtaFold } from "../components/guidePage/GuideFinalCtaFold";
+import { FaqSection } from "@/components/sections/FaqSection";
 
 interface ExamplesPageProps {
   go: (p: Page) => void;
@@ -46,8 +47,9 @@ export function ExamplesPage({ go }: ExamplesPageProps) {
       {/* Fold 9: Related Learning Resources */}
       <RelatedResourcesFold go={go} />
 
-      {/* Fold 10: Testimonials */}
-      <Testimonials />
+      {/* Fold 10: FAQ */}
+      
+            <FaqSection />
 
       {/* Fold 11: Final CTA */}
       <GuideFinalCtaFold go={go} />

@@ -108,7 +108,9 @@ export function Navbar({ page, go }: NavbarProps) {
       }
     }}
     className={`nav-link whitespace-nowrap ${
-      page === item.page ? "active" : ""
+      page === item.page || (item.hasDropdown && guideItems.some((g) => g.page === page))
+        ? "active"
+        : ""
     }`}
   >
     <span className="inline-flex items-center gap-1">
@@ -132,7 +134,11 @@ export function Navbar({ page, go }: NavbarProps) {
           <button
             key={guide.label}
             onClick={() => navigate(guide.page)}
-            className="w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-slate-700 transition hover:bg-[#edf6ff] hover:text-[#174f84]"
+            className={`w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition hover:bg-[#edf6ff] hover:text-[#174f84] ${
+              page === guide.page
+                ? "bg-[#edf6ff] text-[#174f84] font-semibold"
+                : "text-slate-700"
+            }`}
           >
             {guide.label}
           </button>

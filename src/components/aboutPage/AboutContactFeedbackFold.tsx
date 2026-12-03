@@ -10,7 +10,7 @@ export function AboutContactFeedbackFold({
   go,
 }: AboutContactFeedbackFoldProps) {
   return (
-   <section className="overflow-hidden bg-[#f8fbfe] px-4 py-10 sm:px-6 ">
+   <section className="overflow-hidden  px-4 py-10 sm:px-6 ">
   <div className="mx-auto max-w-6xl">
     <div className="relative overflow-hidden rounded-3xl border border-[#dce5ed] bg-white p-5 shadow-sm sm:p-8 lg:rounded-[28px] lg:p-11">
       {/* Subtle Decorative Shape */}

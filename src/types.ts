@@ -4,8 +4,11 @@ import type { Operation } from "./utils/sigfig";
 export type Page =
   | "home"
   | "calculator"
-  // | "rules"
+  | "rules"
   | "examples"
+  | "significant-figures-rounding"
+  | "scientific-notation"
+  | "arithmetic-operations"
   | "how-it-works"
   | "about"
   | "faq"

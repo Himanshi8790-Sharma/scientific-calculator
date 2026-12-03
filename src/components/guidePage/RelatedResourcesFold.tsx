@@ -19,21 +19,21 @@ const resources = [
     title: "Significant Figures Rounding",
     description: "Learn how to round numbers accurately.",
     cta: "Learn Rounding",
-    target: "calculator" as Page,
+    target: "significant-figures-rounding" as Page,
   },
   {
     icon: Sigma,
     title: "Scientific Notation",
     description: "Explore scientific notation and number conversion.",
     cta: "Explore Guide",
-    target: "how-it-works" as Page,
+    target: "scientific-notation" as Page,
   },
   {
     icon: Braces,
     title: "Arithmetic Operations",
     description: "Understand significant figures in calculations.",
     cta: "Explore Operations",
-    target: "rules" as Page,
+    target: "arithmetic-operations" as Page,
   },
 ];
 

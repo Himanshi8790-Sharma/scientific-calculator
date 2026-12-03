@@ -10,6 +10,7 @@ import { AboutAccuracyApproachFold } from "../components/aboutPage/AboutAccuracy
 import { AboutResourcesFold } from "../components/aboutPage/AboutResourcesFold";
 import { AboutContactFeedbackFold } from "../components/aboutPage/AboutContactFeedbackFold";
 import { AboutFinalCtaFold } from "../components/aboutPage/AboutFinalCtaFold";
+import { FaqSection } from "@/components/sections/FaqSection";
 
 interface AboutPageProps {
   go: (p: Page) => void;
@@ -44,6 +45,10 @@ export function AboutPage({ go }: AboutPageProps) {
 
       {/* Fold 9: We Value Your Feedback / Contact */}
       <AboutContactFeedbackFold go={go} />
+       {/* Fold 10: FAQ */}
+            
+                  <FaqSection />
+      
 
       {/* Fold 10: Final CTA */}
       <AboutFinalCtaFold go={go} />

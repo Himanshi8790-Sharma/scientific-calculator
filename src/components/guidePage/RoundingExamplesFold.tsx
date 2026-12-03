@@ -82,7 +82,7 @@ export function RoundingExamplesFold({ go }: RoundingExamplesFoldProps) {
         <div className="mt-8 text-center">
                   <button
                     type="button"
-                    onClick={() => go("rules" as Page)}
+                    onClick={() => go("significant-figures-rounding")}
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5"
                   >
                     <span>Explore Significant Figures Rounding</span>

@@ -50,8 +50,11 @@ import type { NavItem, Page } from "../types";
 export const pageTitles: Record<Page, string> = {
   home: "Sig Fig Calculator",
   calculator: "Significant Figures Calculator",
-  // rules: "Significant Figures Rules",
+  rules: "Significant Figures Rules",
   examples: "Worked Examples",
+  "significant-figures-rounding": "Significant Figures Rounding Guide",
+  "scientific-notation": "Scientific Notation Guide",
+  "arithmetic-operations": "Arithmetic Operations Guide",
   "how-it-works": "How It Works",
   about: "About Us",
   faq: "Frequently Asked Questions",
