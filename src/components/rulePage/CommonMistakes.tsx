@@ -30,7 +30,7 @@ const mistakes = [
 
 export default function CommonMistakes() {
   return (
-    <section className="relative overflow-hidden bg-white pb-14 sm:py-18">
+    <section className="relative overflow-hidden bg-white pb-14 ">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
@@ -131,7 +131,6 @@ export default function CommonMistakes() {
         </div>
 
         {/* Bottom CTA */}
-       
       </div>
     </section>
   );

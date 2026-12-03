@@ -42,20 +42,19 @@ const operations = [
 
 export function MathematicalOperationRules() {
   return (
-    <section className="bg-white px-4 py-12 sm:px-6 lg:py-16">
+    <section className="bg-white px-4 py-6 sm:px-6 ">
       <div className="mx-auto max-w-6xl">
-
-        {/* Heading */}
-        <div className="mb-8">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-[#2472ae]">
+         {/* Heading */}
+        <div className="mb-8 text-center">
+          <span className="mb-3 inline-block rounded-full bg-[#eaf3fc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
             Calculation Guide
-          </p>
+          </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
             Significant Figures Rules in Calculations
           </h2>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
             Learn how significant figures work in addition, subtraction,
             multiplication, and division.
           </p>
@@ -118,9 +117,6 @@ export function MathematicalOperationRules() {
             );
           })}
         </div>
-
-      
-
       </div>
     </section>
   );

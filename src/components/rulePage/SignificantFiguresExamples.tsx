@@ -63,8 +63,8 @@ export function SignificantFiguresExamples() {
   return (
     <section className="bg-white px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
 
+<div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Content */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
@@ -89,17 +89,19 @@ export function SignificantFiguresExamples() {
 
           {/* Right Sticky Stacking Cards */}
           <div className="lg:col-span-8">
-            <div className="relative pb-20">
+
+            <div className="relative pb-10">
 
               {examples.map((example, index) => (
                 <article
                   key={example.number}
-                  className="sticky mb-8"
+                  className="relative mb-8 lg:sticky"
                   style={{
-                    top: `${110 + index * 12}px`,
+                    top: `${110 + index * 20}px`,
                     zIndex: index + 1,
                   }}
                 >
+
                   <div className="overflow-hidden rounded-2xl border border-[#dce5ed] bg-white shadow-[0_8px_30px_rgba(16,46,80,0.10)]">
 
                     {/* Card Header */}

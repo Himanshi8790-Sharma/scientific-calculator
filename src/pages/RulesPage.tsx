@@ -209,18 +209,18 @@ export function RulesPage({ go }: RulesPageProps) {
       {/* 01 - Rules Hero */}
       <RulesHeroSection go={go} />
 
-      {/* 02 - All Five Rules */}
+      {/* 02 - Significant Figures Guide */}
       <BasicRules />
 
-      {/* 03 */}
+      {/* 03  Quick Reference Chart*/}
       <SignificantRulesChart />
 
-      {/* 04 mathematical */}
+      {/* 04 Calculation Guide */}
       <MathematicalOperationRules />
-      {/* 05 figuresexamples */}
+      {/* 05 Learn With Examples */}
       <SignificantFiguresExamples />
-      {/* 06  */}
-      <CommonMistakes/>
+      {/* 06 Avoid These Errors */}
+      <CommonMistakes />
 
       {/* 07 · FAQ */}
       <FaqSection />

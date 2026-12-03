@@ -62,19 +62,21 @@ export function BasicRules() {
 <section className="bg-white px-4 py-12 sm:px-6 lg:py-16">
           <div className="mx-auto max-w-6xl">
 
-        {/* Heading */}
-        <div className="mb-7">
-         <span className="mb-2 inline-block rounded-full border border-[#dce5ed] bg-[#f4f8fc] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2472ae]">
-  Significant Figures Guide
-</span>
 
-<h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
-  5 Basic Rules of Significant Figures
-</h2>
 
-<p className="mt-2 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
-  Learn how to identify significant digits using these five simple rules.
-</p>
+           {/* Heading */}
+        <div className="mb-8 text-center">
+          <span className="mb-3 inline-block rounded-full bg-[#eaf3fc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
+             Significant Figures Guide
+          </span>
+
+          <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
+           5 Basic Rules of Significant Figures
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
+            Learn how to identify significant digits using these five simple rules.
+          </p>
         </div>
 
         {/* Rules Grid */}
