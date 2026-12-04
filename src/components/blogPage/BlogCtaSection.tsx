@@ -14,7 +14,7 @@ export function BlogCtaSection({
   description = "Test any measurement, rounding target, or arithmetic expression using our Significant Figures Calculator with instant notation breakdown.",
 }: BlogCtaSectionProps) {
   return (
-    <section className="py-10 sm:py-12">
+    <section className="pt-10 ">
       <div className="relative overflow-hidden rounded-2xl border border-[#1d4f82] bg-gradient-to-br from-[#0a2b4b] via-[#102e50] to-[#174f84] p-7 text-white shadow-md sm:p-10">
         <div
           aria-hidden="true"
