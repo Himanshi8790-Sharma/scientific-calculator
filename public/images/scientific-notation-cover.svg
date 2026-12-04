@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Scientific notation coefficient and exponent illustration">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2d4d" />
+      <stop offset="55%" stop-color="#174f84" />
+      <stop offset="100%" stop-color="#2f75bd" />
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#f4f8fc" stop-opacity="0.96" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <circle cx="710" cy="80" r="140" fill="#60a5e8" fill-opacity="0.12" />
+  <circle cx="95" cy="430" r="120" fill="#ffffff" fill-opacity="0.06" />
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100" />
+    <line x1="0" y1="200" x2="800" y2="200" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="160" y1="0" x2="160" y2="500" />
+    <line x1="320" y1="0" x2="320" y2="500" />
+    <line x1="480" y1="0" x2="480" y2="500" />
+    <line x1="640" y1="0" x2="640" y2="500" />
+  </g>
+  <rect x="115" y="92" width="570" height="316" rx="26" fill="url(#card)" />
+  <rect x="155" y="130" width="176" height="32" rx="16" fill="#edf5fc" stroke="#b8dbfd" />
+  <text x="243" y="151" text-anchor="middle" fill="#174f84" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SCIENTIFIC NOTATION</text>
+  <text x="400" y="246" text-anchor="middle" fill="#0a2b4b" font-family="monospace" font-size="56" font-weight="700">
+    7.820 × 10<tspan dy="-22" font-size="34" fill="#174f84">−4</tspan>
+  </text>
+  <rect x="155" y="302" width="150" height="66" rx="14" fill="#edf5fc" stroke="#d9ebff" />
+  <text x="230" y="330" text-anchor="middle" fill="#174f84" font-family="monospace" font-size="22" font-weight="700">7.820</text>
+  <text x="230" y="352" text-anchor="middle" fill="#607184" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Coefficient (4 SF)</text>
+  <rect x="325" y="302" width="150" height="66" rx="14" fill="#f8fbfe" stroke="#dce5ed" />
+  <text x="400" y="330" text-anchor="middle" fill="#0a2b4b" font-family="monospace" font-size="22" font-weight="700">10</text>
+  <text x="400" y="352" text-anchor="middle" fill="#607184" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Base Power</text>
+  <rect x="495" y="302" width="150" height="66" rx="14" fill="#effaf3" stroke="#c6f0d3" />
+  <text x="570" y="330" text-anchor="middle" fill="#15803d" font-family="monospace" font-size="22" font-weight="700">−4</text>
+  <text x="570" y="352" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Exponent Shift</text>
+</svg>

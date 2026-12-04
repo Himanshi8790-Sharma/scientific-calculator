@@ -1,281 +1,367 @@
-import type { BlogPostItem } from "../types";
+import { BlogPostItem } from "../types";
+
+export interface BlogArticleSection {
+  id: string;
+  heading: string;
+  body: string[];
+  bullets?: string[];
+  callout?: {
+    title: string;
+    text: string;
+  };
+  mathExample?: {
+    calculation: string;
+    result: string;
+    explanation: string;
+  };
+}
 
 export interface BlogArticleContent {
   lead: string;
-  sections: {
-    heading: string;
-    body: string[];
-    callout?: {
-      title: string;
-      text: string;
-    };
-    mathExample?: {
-      calculation: string;
-      result: string;
-      explanation: string;
-    };
-  }[];
+  sections: BlogArticleSection[];
 }
+
+export const blogCategories: string[] = [
+  "All",
+  "Significant Figures",
+  "Rounding",
+  "Arithmetic Operations",
+  "Scientific Notation",
+  "Common Mistakes",
+  "Lab Skills",
+];
 
 export const posts: BlogPostItem[] = [
   {
-    tag: "Fundamentals",
+    tag: "Significant Figures",
     time: "6 min read",
     title: "Why significant figures matter in real-world science",
-    desc: "How precision communicates confidence—and why extra digits can be misleading in research and engineering.",
+    desc: "How honest precision prevents overstated confidence in laboratory reporting, clinical dosing, and engineering tolerances.",
+    image: "/images/mass-measurement.jpg",
+    author: "Dr. Elena Rostova",
+    authorRole: "Analytical Chemistry Educator",
+    date: "Nov 12, 2026",
+    updatedDate: "Dec 01, 2026",
     featured: true,
   },
   {
-    tag: "How-to",
+    tag: "Rounding",
     time: "5 min read",
     title: "A practical guide to rounding significant figures",
-    desc: "A repeatable, foolproof method for rounding any value without losing intended precision.",
+    desc: "Learn when to round up, when to keep digits unchanged, and how to handle trailing zeros cleanly in rounded values.",
+    image: "/images/about-who-we-are.jpg",
+    author: "Marcus Vance",
+    authorRole: "Physics Curriculum Specialist",
+    date: "Nov 18, 2026",
+    updatedDate: "Dec 02, 2026",
   },
   {
-    tag: "Study guide",
+    tag: "Arithmetic Operations",
     time: "7 min read",
-    title: "Sig figs in multiplication and division",
-    desc: "Learn the precision rules for arithmetic operations with clear, step-by-step examples you can follow.",
+    title: "Sig figs in addition, subtraction, multiplication, and division",
+    desc: "Understand the difference between decimal-place rules and significant-figure rules across multi-step calculations.",
+    image: "/images/length-measurement.jpg",
+    author: "Dr. Elena Rostova",
+    authorRole: "Analytical Chemistry Educator",
+    date: "Nov 22, 2026",
+    updatedDate: "Dec 03, 2026",
   },
   {
-    tag: "Common mistakes",
-    time: "4 min read",
+    tag: "Common Mistakes",
+    time: "5 min read",
     title: "Five significant-figure errors to avoid",
-    desc: "Spot and fix the most common mistakes before they cost you points on an exam or lab report.",
+    desc: "Spot the subtle rounding, zero-counting, and premature truncation habits that silently distort lab and exam answers.",
+    image: "/images/about-contact.jpg",
+    author: "Sophia Williams",
+    authorRole: "Science Pedagogy Advisor",
+    date: "Nov 25, 2026",
+    updatedDate: "Dec 03, 2026",
   },
   {
-    tag: "Scientific notation",
+    tag: "Scientific Notation",
     time: "6 min read",
     title: "Scientific notation made intuitive",
-    desc: "Move between very large astronomical numbers, tiny subatomic values, and standard decimal forms confidently.",
+    desc: "Normalize very large and very small numbers cleanly while eliminating ambiguity around trailing zeros.",
+    image: "/images/scientific-notation-cover.svg",
+    author: "Marcus Vance",
+    authorRole: "Physics Curriculum Specialist",
+    date: "Nov 28, 2026",
+    updatedDate: "Dec 04, 2026",
   },
   {
-    tag: "Lab skills",
-    time: "8 min read",
+    tag: "Lab Skills",
+    time: "5 min read",
     title: "Reporting measurements with honest precision",
-    desc: "Connect physical instrument limitations, uncertainty margins, and properly formatted experimental values.",
+    desc: "Read analog scales, digital balances, and volumetric glassware correctly so every recorded digit reflects real certainty.",
+    image: "/images/volume-measurement.jpg",
+    author: "Dr. Elena Rostova",
+    authorRole: "Analytical Chemistry Educator",
+    date: "Dec 01, 2026",
+    updatedDate: "Dec 04, 2026",
   },
 ];
 
 export const blogArticleData: Record<string, BlogArticleContent> = {
   "Why significant figures matter in real-world science": {
-    lead: "Imagine measuring a lab bench with an ordinary metric ruler and recording its length as 121.43786 centimeters. While the number looks extraordinarily sophisticated, an ordinary ruler could never justify that degree of certainty. Significant figures exist to keep our calculations scientifically honest.",
+    lead: "Every number recorded in a laboratory or engineering report carries a hidden claim about how carefully it was measured. Significant figures keep that claim honest.",
     sections: [
       {
-        heading: "1. Precision communicates measurement certainty",
+        id: "precision-as-communication",
+        heading: "Precision Is a Language Between Scientists",
         body: [
-          "Every physical measurement has an inherent uncertainty limit. The instrument mechanism, resolution, environmental factors, and observer technique all dictate how confidently a quantity is known.",
-          "Significant figures ensure that this precision is neither inflated nor lost when values pass through formulas. Communicating more digits than your apparatus can measure is equivalent to inventing data.",
+          "When you write 12.40 g instead of 12.4 g, both numbers have the same mathematical value, yet they communicate two different instruments. The extra trailing zero tells another scientist that your balance resolved hundredths of a gram.",
+          "Without significant-figure conventions, every calculation involving division or square roots would invite people to copy eight or ten digits from a calculator screen, implying accuracy that never existed in the raw data.",
+        ],
+        bullets: [
+          "12.4 g implies uncertainty around ±0.1 g (measured to tenths).",
+          "12.40 g implies uncertainty around ±0.01 g (measured to hundredths).",
+          "Copying extra calculator digits creates false confidence in downstream models.",
         ],
         callout: {
-          title: "Core Scientific Principle",
-          text: "Significant figures are not merely digits to tally for a test. They are a universal shorthand used across physics, chemistry, biology, and engineering to express measurement confidence.",
+          title: "Pro Tip",
+          text: "Treat the last retained digit as your estimated digit. Never record digits beyond what your instrument and propagation rules can defend.",
         },
       },
       {
-        heading: "2. More digits do not equal greater accuracy",
+        id: "chain-weakest-link",
+        heading: "Calculations Cannot Invent Accuracy",
         body: [
-          "A pocket calculator or computer script may spit out twelve decimal digits, but those extra decimals are mathematical artifacts rather than physical reality.",
-          "If your least precise measurement contains only two significant figures, a product or quotient derived from it cannot claim more than two significant figures.",
+          "A multi-step formula is only as reliable as its least precise measurement. If you measure a rectangular sample with a rough ruler (2.4 cm) and a micrometer (1.842 cm), multiplying them gives 4.4208 cm² on a calculator.",
+          "Reporting 4.4208 cm² claims ten-thousandths of a square centimeter of certainty, even though the ruler could easily vary by a millimeter.",
         ],
         mathExample: {
-          calculation: "4.2 cm (2 sig figs) × 3.15 cm (3 sig figs)",
-          result: "13 cm²",
+          calculation: "2.4 cm × 1.842 cm = 4.4208 cm²",
+          result: "4.4 cm² (2 significant figures)",
           explanation:
-            "The raw calculator output is 13.23, but because 4.2 has only two significant digits, the final reported answer must be rounded to 2 significant figures.",
+            "Because 2.4 has only 2 significant figures, the final area must be rounded to 2 significant figures.",
         },
       },
       {
-        heading: "3. High-stakes applications in modern engineering",
+        id: "clinical-and-engineering-impact",
+        heading: "Real Stakes Outside the Classroom",
         body: [
-          "Correct precision reporting prevents real-world disasters. From dosage titrations in pharmacology where rounding prematurely could cause toxic overdoses, to aerospace structural calculations where tolerance stack-ups can lead to mechanical failure, respecting significant figures ensures that conclusions never overstate the evidence.",
+          "In pharmaceutical compounding, aerospace machining, and civil engineering tolerances, under-rounding risks losing safety margins, while over-specifying decimal digits drives up manufacturing cost unnecessarily.",
+          "Using consistent significant-figure rules aligns lab logs, CAD tolerances, and quality assurance teams around shared uncertainty boundaries.",
         ],
-      },
-      {
-        heading: "4. The golden rule: Guard digits during calculations",
-        body: [
-          "When solving multi-step problems, carry at least two extra guard digits through all intermediate stages, and apply significant figure rounding rules only once at the very final result. This simple discipline prevents intermediate rounding errors from distorting your answer.",
+        bullets: [
+          "Keep full unrounded values during intermediate calculations.",
+          "Apply significant-figure rounding only at the final reported output.",
+          "Verify edge cases with scientific notation when trailing zeros matter.",
         ],
       },
     ],
   },
 
   "A practical guide to rounding significant figures": {
-    lead: "Rounding values to a required number of significant figures is a core laboratory skill. Done incorrectly, it can introduce systematic skew and obscure instrument precision. Here is a clear, repeatable method.",
+    lead: "Rounding to a target significant-figure count follows a repeatable four-step rhythm once you learn how to locate the first nonzero digit.",
     sections: [
       {
-        heading: "1. The four-step rounding method",
+        id: "counting-from-first-nonzero",
+        heading: "Always Start Counting at the First Nonzero Digit",
         body: [
-          "Step 1: Identify the first non-zero digit on the left—this is your first significant figure.",
-          "Step 2: Count to the right until you reach the requested number of significant figures.",
-          "Step 3: Inspect the decider digit immediately following your last desired figure.",
-          "Step 4: If the decider digit is 5 or greater, round your last figure up by 1. If it is 4 or less, leave it unchanged. Replace whole-number places with zeros if necessary.",
+          "Leading zeros never count as significant figures; they simply position the decimal point. Whether you are rounding 48,372 or 0.0048372 to three significant figures, the counting starts at the digit 4.",
+          "Once you count n digits to the right, inspect the very next digit—often called the deciding digit—to decide whether the last kept digit stays unchanged or rounds up by one.",
         ],
-        callout: {
-          title: "Preserving Place Value",
-          text: "Never drop digits before a decimal point without replacing them with placeholder zeros! Rounding 1,482 to two significant figures gives 1,500, not 15.",
-        },
+        bullets: [
+          "Ignore all leading zeros to the left of the first nonzero digit.",
+          "Count left to right until you reach your target significant-figure count.",
+          "Look only at the single immediate neighbor digit to decide rounding.",
+        ],
       },
       {
-        heading: "2. Preserving trailing zeros in rounded decimals",
+        id: "round-half-up-vs-placeholders",
+        heading: "Keeping Magnitude Intact With Placeholders",
         body: [
-          "When rounding values containing a decimal point, trailing zeros must be retained if they are part of your significant count.",
-          "For example, rounding 4.996 to three significant figures gives 5.00. The two trailing zeros prove that the measurement was accurate to the hundredths place.",
+          "When rounding large whole numbers such as 48,372 to 2 significant figures, you cannot simply drop digits—48 is a thousand times smaller than 48,372. Replaced trailing digits before the decimal point become placeholder zeros.",
+          "In contrast, digits dropped after the decimal point disappear completely unless trailing precision is required.",
         ],
         mathExample: {
-          calculation: "Round 18.376 to 4 significant figures",
-          result: "18.38",
+          calculation: "Round 48,372 to 2 significant figures",
+          result: "48,000 (or 4.8 × 10⁴)",
           explanation:
-            "The first four significant digits are 1, 8, 3, and 7. The decider digit is 6 (which is ≥ 5), so 7 rounds up to 8.",
+            "Keep 4 and 8, check the next digit (3 < 5, so keep 8), and replace 3, 7, 2 with placeholder zeros.",
         },
       },
       {
-        heading: "3. Rounding in multi-step coursework",
+        id: "handling-carry-overs-and-nines",
+        heading: "Watch Out for Carry-Over Nines",
         body: [
-          "Keep unrounded numbers in your scientific calculator or scratchpad during intermediate formulas. Rounding too early compounds errors and leads to discrepancies on exams and problem sets.",
+          "Rounding up a 9 cascades left just like regular addition. For example, rounding 0.0998 to 2 significant figures requires keeping the first two nonzero digits (9 and 9) while checking the deciding digit 8.",
+          "Because 8 ≥ 5, the hundredths digit increases by one and carries over, yielding 0.10—making sure to keep the trailing zero so two significant figures remain visible.",
         ],
+        callout: {
+          title: "Useful Tip",
+          text: "If rounding produces an ambiguous trailing zero in a whole number (like 200 to 2 sig figs), express the answer in scientific notation (2.0 × 10²) so every retained digit is unmistakable.",
+        },
       },
     ],
   },
 
-  "Sig figs in multiplication and division": {
-    lead: "Multiplication and division follow a fundamentally different rule from addition and subtraction. Understanding why this happens makes scientific precision intuitive.",
+  "Sig figs in addition, subtraction, multiplication, and division": {
+    lead: "The single biggest source of confusion in stoichiometry and physics homework is mixing up the two arithmetic precision rules.",
     sections: [
       {
-        heading: "1. The Least Significant Factor Rule",
+        id: "addition-subtraction-decimal-rule",
+        heading: "Addition and Subtraction Track Decimal Places",
         body: [
-          "When multiplying or dividing measured quantities, the final reported answer must have the same number of significant figures as the measurement with the fewest significant figures.",
-          "Unlike addition, which is bounded by decimal positions, multiplication distributes relative uncertainty across the entire product.",
-        ],
-        callout: {
-          title: "Relative vs. Absolute Uncertainty",
-          text: "Multiplication and division compound percentage (relative) uncertainties. Therefore, the total number of significant figures dictates the final uncertainty.",
-        },
-      },
-      {
-        heading: "2. Worked multiplication example",
-        body: [
-          "Suppose you measure the sides of an experimental solar cell as 3.42 cm and 1.6 cm.",
+          "When adding or subtracting measurements, total significant-figure counts do NOT control the answer. Instead, align the numbers by their decimal points and round to the fewest decimal places (largest place value of uncertainty).",
+          "Imagine adding 12.11 g to 0.3 g. Even though 0.3 has only 1 significant figure while 12.11 has 4, the result 12.4 g has 3 significant figures—limited to the tenths column.",
         ],
         mathExample: {
-          calculation: "3.42 cm (3 sig figs) × 1.6 cm (2 sig figs)",
-          result: "5.5 cm²",
+          calculation: "12.11 + 18.0 + 1.013 = 31.123",
+          result: "31.1 (rounded to 1 decimal place)",
           explanation:
-            "The raw product is 5.472 cm². Because 1.6 cm has only 2 significant figures, the final reported answer is rounded to 2 significant figures: 5.5 cm².",
+            "18.0 stops at the tenths place (1 decimal place), which is less precise than hundredths or thousandths.",
         },
       },
       {
-        heading: "3. Exact numbers never limit precision",
+        id: "multiplication-division-sigfig-rule",
+        heading: "Multiplication and Division Track Total Sig Figs",
         body: [
-          "Counted items (e.g., 6 test tubes) and exact unit definitions (e.g., exactly 1,000 meters in a kilometer, or 2.54 cm in an inch) have infinite precision. Never reduce your answer's sig figs based on an exact conversion factor.",
+          "For multiplication and division, relative uncertainty governs the result. Count the significant figures in every measured factor, and round the product or quotient to match the factor with the smallest significant-figure count.",
+          "Exact definitions—such as 60 seconds per minute or counting 3 trials—have infinite precision and never restrict your final significant figures.",
         ],
+        bullets: [
+          "Addition / Subtraction → fewest decimal places (or least precise place column).",
+          "Multiplication / Division → fewest total significant figures.",
+          "Exact constants (e.g., 1000 m/km, π in calculators) → never limit sig figs.",
+        ],
+      },
+      {
+        id: "mixed-multi-step-order",
+        heading: "Handling Mixed Operations Without Intermediate Rounding",
+        body: [
+          "In formulas like (14.25 − 12.1) × 3.468, evaluate the subtraction first to find how many sig figs survive the intermediate step—without rounding away extra digits on your calculator yet.",
+          "Here 14.25 − 12.1 = 2.15, which is valid only to the tenths place (2.2 → 2 sig figs). Keeping 2.15 in memory and multiplying by 3.468 gives 7.4562, which you finally round to 2 sig figs: 7.5.",
+        ],
+        callout: {
+          title: "Workflow Rule",
+          text: "Track precision step-by-step using underlines or notes, carry at least 2 guard digits during intermediate math, and round once at the very end.",
+        },
       },
     ],
   },
 
   "Five significant-figure errors to avoid": {
-    lead: "Significant figure errors are among the most frequent reasons students lose points on chemistry and physics exams. Here are the five most common traps and how to avoid them.",
+    lead: "Even experienced students lose points on predictable edge cases. Eliminate these five habits and your precision reporting becomes automatic.",
     sections: [
       {
-        heading: "1. Counting leading zeros as significant",
+        id: "error-1-leading-zeros",
+        heading: "1. Counting Leading Zeros in Small Decimals",
         body: [
-          "Mistake: Thinking 0.0042 has four significant figures. Leading zeros only position the decimal point. Only '4' and '2' are significant (2 sig figs).",
-          "Mistake: Dropping trailing zeros in decimals. Writing 8.2 instead of 8.20 removes the precision indicated by a calibrated lab scale.",
+          "In 0.00052, all four zeros before the 5 merely convert units (for example, expressing 0.52 mg in grams). Converting units never creates extra precision, so 0.00052 still has only 2 significant figures.",
         ],
-        callout: {
-          title: "The Pacific / Atlantic Memory Rule",
-          text: "If the decimal is Present, count from the Pacific (left) starting at the first non-zero digit. If the decimal is Absent, count from the Atlantic (right) starting at the first non-zero digit.",
-        },
       },
       {
-        heading: "2. Applying multiplication rules to addition",
+        id: "error-2-dropping-trailing-decimal-zeros",
+        heading: "2. Deleting Trailing Zeros After a Decimal Point",
         body: [
-          "Addition and subtraction depend strictly on decimal places, not the total count of significant figures. Adding 12.11 (2 decimal places) and 0.3 (1 decimal place) gives 12.4 (1 decimal place), which happens to have 3 sig figs.",
+          "Calculators automatically strip trailing zeros, turning 4.50 into 4.5. In scientific reporting, however, 4.50 indicates hundredths-place precision (3 sig figs) whereas 4.5 indicates tenths-place precision (2 sig figs).",
         ],
         mathExample: {
-          calculation: "12.11 + 0.3",
-          result: "12.4",
+          calculation: "Round 3.996 to 3 significant figures",
+          result: "4.00 (not 4)",
           explanation:
-            "The raw sum is 12.41. The value with the fewest decimal places is 0.3 (one decimal place), so the answer rounds to one decimal place.",
+            "Keep both trailing zeros after the decimal point so the reported value preserves 3 significant figures.",
         },
       },
       {
-        heading: "3. Premature intermediate rounding",
+        id: "error-3-and-4-rounding-and-exact-numbers",
+        heading: "3. Premature Rounding & Limiting by Exact Numbers",
         body: [
-          "Rounding at every step of a multi-variable physics formula causes rounding drift. Store intermediate numbers in calculator memory and round only once at the conclusion.",
+          "Rounding intermediate results too early causes cumulative drift across multi-step equations. Likewise, treating an exact conversion factor such as 2.54 cm/in or 12 items as a limiting measurement artificially destroys valid digits.",
         ],
+        bullets: [
+          "Do not round after every button press on a calculator; carry guard digits.",
+          "Do not let exact definitions (e.g., 100 cm = 1 m) restrict significant figures.",
+          "Do not apply the multiplication rule to addition or subtraction problems.",
+        ],
+        callout: {
+          title: "Quick Check",
+          text: "Before finalizing any answer, ask two questions: Is it an exact count/conversion? Did the last step involve adding/subtracting or multiplying/dividing?",
+        },
       },
     ],
   },
 
   "Scientific notation made intuitive": {
-    lead: "Scientific notation is science's most elegant tool for eliminating ambiguity. It allows scientists to express astronomical distances and microscopic wavelengths without losing track of precision.",
+    lead: "Scientific notation splits every measurement into two clean parts: what the digits are (significand) and how big the number is (power of ten).",
     sections: [
       {
-        heading: "1. Eliminating the trailing-zero ambiguity",
+        id: "anatomy-of-scientific-notation",
+        heading: "The Two Parts: Coefficient and Exponent",
         body: [
-          "In conventional notation, writing 1,200 meters leaves ambiguity: are the zeros measured or merely placeholders? Scientific notation resolves this completely:",
-          "• 1.2 × 10³ m = 2 significant figures",
-          "• 1.20 × 10³ m = 3 significant figures (hundreds and tens measured)",
-          "• 1.200 × 10³ m = 4 significant figures (measured down to the single meter)",
+          "Normalized scientific notation always writes a single nonzero digit before the decimal point: a × 10ⁿ where 1 ≤ |a| < 10 and n is an integer.",
+          "Every digit written inside the coefficient a is automatically significant. Placeholder zeros vanish into the exponent 10ⁿ, ending all ambiguity once and for all.",
         ],
-        callout: {
-          title: "The Structure of Scientific Form",
-          text: "In m × 10ⁿ, the coefficient m must be between 1 and 10 (1 ≤ |m| < 10). Every single digit written in the coefficient is always significant.",
-        },
+        bullets: [
+          "Move decimal left → positive exponent (numbers ≥ 10).",
+          "Move decimal right → negative exponent (numbers between 0 and 1).",
+          "Every digit inside the coefficient is significant—including trailing zeros.",
+        ],
       },
       {
-        heading: "2. Converting small decimals to scientific form",
+        id: "solving-ambiguous-trailing-zeros",
+        heading: "Why Scientists Prefer 4.50 × 10³ Over 4,500",
         body: [
-          "When moving the decimal point to the right, the exponent is negative. Always keep all measured trailing zeros in your coefficient.",
+          "Look at the whole number 4,500. Without context, a reader cannot tell whether it was measured to the nearest thousand, hundred (2 sig figs), ten (3 sig figs), or one (4 sig figs).",
+          "Scientific notation settles the question immediately: 4.5 × 10³ has 2 sig figs, 4.50 × 10³ has 3 sig figs, and 4.500 × 10³ has 4 sig figs.",
         ],
         mathExample: {
-          calculation: "Convert 0.0007820 into scientific notation",
-          result: "7.820 × 10⁻⁴",
+          calculation: "Convert 0.0007820 to scientific notation",
+          result: "7.820 × 10⁻⁴ (4 significant figures)",
           explanation:
-            "Move the decimal 4 places to the right. Retain the trailing zero because it represents measured precision.",
+            "Shift the decimal 4 places right past the 7. Drop the 4 leading placeholder zeros and keep the trailing zero because it was measured.",
         },
       },
       {
-        heading: "3. Multiplying and dividing exponential numbers",
+        id: "e-notation-in-computing",
+        heading: "From Scientific Notation to E-Notation",
         body: [
-          "Multiply coefficients and add exponents: (2.0 × 10³) × (3.0 × 10⁴) = 6.0 × 10⁷. Check that your coefficient retains the correct number of significant figures.",
+          "Spreadsheets, programming languages, and scientific calculators replace '× 10^' with the letter E (for exponent). Thus 7.820 × 10⁻⁴ becomes 7.820e-4.",
+          "Both formats represent the exact same number and preserve the exact same significant-figure count.",
         ],
+        callout: {
+          title: "Notation Tip",
+          text: "Whenever a standard whole number ends in zeros and you must preserve an exact sig-fig count, convert to scientific notation before submitting your work.",
+        },
       },
     ],
   },
 
   "Reporting measurements with honest precision": {
-    lead: "A number without an understanding of instrument precision is scientifically incomplete. Learn how to record analog and digital measurements honestly according to standard laboratory protocol.",
+    lead: "Good significant-figure habits begin at the lab bench—reading instruments properly ensures the digits entering your notebook are trustworthy.",
     sections: [
       {
-        heading: "1. The estimated final digit principle",
+        id: "analog-scale-estimation",
+        heading: "Reading Analog Glassware and Rulers",
         body: [
-          "On every analog measurement tool (graduated cylinders, metric rulers, glass burettes), you record all certain digits indicated by the etched markings, plus one final estimated digit between markings.",
-          "For example, with a ruler marked in millimeters, you can report down to tenths of a millimeter (e.g. 14.3 mm).",
+          "On any analog instrument—such as a graduated cylinder, burette, or metric ruler—record all digits marked by the graduation lines PLUS one estimated digit between the smallest divisions.",
+          "If a 50 mL graduated cylinder has 1 mL tick marks and the bottom of the meniscus sits slightly above 24 mL, you can legitimately estimate 24.3 mL (3 significant figures).",
         ],
-        callout: {
-          title: "The Golden Rule of Measurement",
-          text: "A measurement contains all certain digits plus exactly one estimated digit. That estimated digit is scientifically significant and carries meaningful information.",
-        },
+        bullets: [
+          "Read eye-level at the bottom of a concave aqueous meniscus.",
+          "Always include exactly one estimated digit beyond the finest tick mark.",
+          "If the meniscus lands squarely on 24 mL, record 24.0 mL—not 24 mL.",
+        ],
       },
       {
-        heading: "2. Digital balances and lab instruments",
+        id: "digital-display-precision",
+        heading: "Reading Digital Balances and Meters",
         body: [
-          "Digital lab balances already estimate the final fluctuating digit. If an analytical balance displays 25.400 g, you must record all three trailing zeros. Omitting them loses two orders of magnitude of instrument precision.",
+          "Digital instruments perform the final-digit estimation internally. Record every digit shown on the display—including trailing zeros—because the instrument hardware has already accounted for its resolution.",
+          "If an analytical balance reads 5.200 g, dropping the zeros to write 5.2 g discards valuable instrumental certainty.",
         ],
         mathExample: {
-          calculation: "Reading a 50 mL buret with 0.1 mL graduations",
-          result: "32.45 mL (4 sig figs)",
+          calculation: "Density = 24.30 g ÷ 12.5 mL",
+          result: "1.94 g/mL (3 significant figures)",
           explanation:
-            "32.4 mL is certain from the tick lines; the final '5' is estimated between 32.4 and 32.5 mL. All 4 digits are significant.",
+            "The analytical balance gives 4 sig figs (24.30 g), while the graduated cylinder gives 3 sig figs (12.5 mL), limiting density to 3 sig figs.",
         },
-      },
-      {
-        heading: "3. Scientific integrity in research reports",
-        body: [
-          "Over-reporting precision is viewed as academic dishonesty or sloppiness in peer-reviewed scientific journals. Adhering to significant figure conventions demonstrates professional rigor.",
-        ],
+        callout: {
+          title: "Lab Notebook Habit",
+          text: "Write raw instrument readings with their full decimal precision and unit before performing any rounding or unit conversions.",
+        },
       },
     ],
   },
