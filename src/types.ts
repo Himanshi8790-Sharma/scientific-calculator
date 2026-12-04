@@ -65,7 +65,15 @@ export interface BlogPostItem {
   featured?: boolean;
 }
 
+export type LegalKind = "privacy" | "terms" | "disclaimer" | "cookie-policy";
+
+export interface LegalSectionItem {
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
 export interface LegalDocument {
   intro: string;
-  sections: [string, string][];
+  sections: LegalSectionItem[];
 }

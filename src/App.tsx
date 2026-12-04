@@ -75,6 +75,7 @@ export default function App() {
       case "privacy":
       case "terms":
       case "disclaimer":
+      case "cookie-policy":
         return <LegalPage kind={page} go={go} />;
       default:
         return <HomePage go={go} />;

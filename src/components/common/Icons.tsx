@@ -169,6 +169,16 @@ export function Icon({ name, size = 20, className = "" }: IconProps) {
         <polyline points="22 4 12 14.01 9 11.01" />
       </>
     ),
+    cookie: (
+      <>
+        <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+        <path d="M8.5 8.5v.01" />
+        <path d="M16 15.5v.01" />
+        <path d="M12 12v.01" />
+        <path d="M11 17v.01" />
+        <path d="M7 14v.01" />
+      </>
+    ),
   };
 
   return (
