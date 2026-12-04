@@ -52,7 +52,7 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
               <button
                 type="button"
-                onClick={() => go("calculator")}
+                onClick={() => go("home")}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
               >
                 <Calculator size={17} />
@@ -60,14 +60,14 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
                 <ArrowRight size={16} />
               </button>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={scrollToWorkflow}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cfdce7] bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-[#102e50] transition hover:border-[#2f75bd] hover:bg-[#edf5fc]"
               >
                 <span>Explore Workflow</span>
                 <ArrowDown size={15} />
-              </button>
+              </button> */}
             </div>
 
             {/* Trust Highlights */}
