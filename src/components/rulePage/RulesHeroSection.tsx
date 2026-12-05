@@ -113,7 +113,7 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
         {/* Buttons */}
         <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
 
-          <button
+          {/* <button
             onClick={() =>
               document.getElementById("rules-grid")?.scrollIntoView({
                 behavior: "smooth",
@@ -126,11 +126,11 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
-          </button>
+          </button> */}
 
           <button
               onClick={() => go("home")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#174f84]/30 bg-white px-5 py-2.5 text-sm font-semibold text-[#174f84] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#174f84] hover:bg-[#f0f6fc] hover:shadow-md"
+            className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#174f84] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#174f84]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#102e50] hover:shadow-lg"
           >
             Try Calculator
             <span>↗</span>

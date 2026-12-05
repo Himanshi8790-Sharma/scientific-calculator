@@ -73,7 +73,7 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
                 <ArrowDown size={16} />
               </button>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={() => go("home")}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cfdce7] bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-[#102e50] transition hover:border-[#2f75bd] hover:bg-[#edf5fc]"
@@ -81,7 +81,7 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
                 <Calculator size={16} className="text-[#185891]" />
                 <span>Open Calculator</span>
                 <ArrowRight size={15} />
-              </button>
+              </button> */}
             </div>
           </div>
 

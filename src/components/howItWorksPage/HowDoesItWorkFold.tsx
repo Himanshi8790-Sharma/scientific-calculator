@@ -94,7 +94,7 @@ export function HowDoesItWorkFold() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-3">
+                {/* <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-3">
                   <span className="rounded-md bg-[#edf5fc] px-2.5 py-0.5 text-[11px] font-semibold text-[#185891]">
                     {stage.tag}
                   </span>
@@ -104,7 +104,7 @@ export function HowDoesItWorkFold() {
                       className="hidden lg:block text-[#8da2b5]"
                     />
                   )}
-                </div>
+                </div> */}
               </div>
             );
           })}

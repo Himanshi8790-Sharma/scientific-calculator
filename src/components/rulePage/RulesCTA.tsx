@@ -61,7 +61,7 @@ export function RulesCTA({ go }: RulesCTAProps) {
         </button>
 
         {/* Features */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-blue-100/70">
+        {/* <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-blue-100/70">
 
           <span className="flex items-center gap-2">
             <Icon name="check" size={13} />
@@ -82,7 +82,7 @@ export function RulesCTA({ go }: RulesCTAProps) {
             Build calculation confidence
           </span>
 
-        </div>
+        </div> */}
       </div>
     </section>
   );

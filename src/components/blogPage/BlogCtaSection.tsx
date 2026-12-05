@@ -47,14 +47,14 @@ export function BlogCtaSection({
               <ArrowRight className="h-4 w-4" />
             </button>
 
-            <button
+            {/* <button
               type="button"
               onClick={() => go("rules")}
               className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/20"
             >
               <BookOpen className="h-4 w-4" />
               <span>Explore Rules</span>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

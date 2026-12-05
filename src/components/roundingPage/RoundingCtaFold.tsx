@@ -55,11 +55,11 @@ export function RoundingCtaFold({ go }: RoundingCtaFoldProps) {
 
           <div className="mx-auto mt-5 h-px max-w-xs bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-          <p className="mt-3 text-[10px] font-medium tracking-wide text-blue-100/60 sm:text-xs">
+          {/* <p className="mt-3 text-[10px] font-medium tracking-wide text-blue-100/60 sm:text-xs">
             Simple to use <span className="mx-1.5">•</span>
             Clear explanations <span className="mx-1.5">•</span>
             Accurate results
-          </p>
+          </p> */}
 
         </div>
       </div>

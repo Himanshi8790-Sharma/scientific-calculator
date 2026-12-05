@@ -46,21 +46,21 @@ export function HowFinalCtaFold({ go }: HowFinalCtaFoldProps) {
               className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-[#102e50] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50"
             >
               <Calculator size={16} />
-              <span>Open Calculator</span>
+              <span>Try the SigFig Calculator</span>
               <ArrowRight
                 size={15}
                 className="transition-transform group-hover:translate-x-1"
               />
             </button>
 
-            <button
+            {/* <button
               type="button"
               onClick={() => go("examples")}
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/20"
             >
               <BookOpen size={16} />
               <span>Explore Worked Examples</span>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

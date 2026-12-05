@@ -82,7 +82,7 @@ export function AboutWhoWeAreFold() {
       <div className="relative mx-auto max-w-6xl">
 
         {/* Section Label */}
-        <div className="about-label mb-10 flex justify-center lg:mb-12 lg:justify-start">
+        <div className="about-label mb-3 flex justify-center lg:justify-start">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-[#edf5fc] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#185891] sm:text-xs">
             <Users size={15} />
             Who We Are

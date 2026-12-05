@@ -104,7 +104,7 @@ export function AboutWhoWeHelpFold() {
             </p>
 
             {/* Bottom Detail */}
-            <div className="mt-7 flex items-center justify-between">
+            {/* <div className="mt-7 flex items-center justify-between">
               <span className="text-[11px] font-medium text-[#9aabba]">
                 Learning made accessible
               </span>
@@ -113,7 +113,7 @@ export function AboutWhoWeHelpFold() {
                 size={19}
                 className="text-[#2f75bd] transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1"
               />
-            </div>
+            </div> */}
           </div>
         );
       })}

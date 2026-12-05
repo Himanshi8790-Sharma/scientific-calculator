@@ -226,31 +226,7 @@ export function GuideCalculatorFold() {
 
     </div>
 
-    {/* Bottom Buttons */}
-    <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-
-      {/* Try Calculator */}
-      <a
-        href="/home"
-        className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#174f84] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#174f84]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#102e50] hover:shadow-lg"
-      >
-        Try Full Calculator
-
-        <span className="transition-transform duration-300 group-hover:translate-x-1">
-          →
-        </span>
-      </a>
-
-      {/* Information */}
-      <div className="flex items-center gap-2 px-1 py-2 text-xs font-medium text-[#607184]">
-
-        <Sparkles size={15} className="shrink-0 text-[#2f75bd]" />
-
-        Learn and practice significant figures easily.
-
-      </div>
-
-    </div>
+   
 
   </div>
 </section>
