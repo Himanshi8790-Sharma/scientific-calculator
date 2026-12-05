@@ -88,73 +88,8 @@ export function LegalPage({ kind, go }: LegalPageProps) {
         icon={<Icon name={currentIcon} size={15} />}
       />
 
-      <main className="site-container -mt-6 pb-8">
-        {/* Document Switcher & Utility Toolbar */}
-        <div className="mb-8 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:mb-10 sm:p-5">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            {/* Quick Document Navigation Tabs */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 hidden text-xs font-semibold uppercase tracking-wider text-slate-400 sm:inline-block">
-                Document:
-              </span>
-              {legalTabs.map((tab) => {
-                const isActive = tab.kind === kind;
-                return (
-                  <button
-                    key={tab.kind}
-                    type="button"
-                    onClick={() => {
-                      if (go) {
-                        go(tab.kind);
-                      } else {
-                        window.history.pushState({}, "", `/${tab.kind}`);
-                        window.location.href = `/${tab.kind}`;
-                      }
-                    }}
-                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
-                      isActive
-                        ? "bg-[#0a2b4b] text-white shadow-xs"
-                        : "border border-slate-200/60 bg-slate-50 text-slate-600 hover:bg-[#eff6fd] hover:text-[#174f84]"
-                    }`}
-                  >
-                    <Icon
-                      name={tab.icon}
-                      size={13}
-                      className={isActive ? "text-blue-300" : "text-slate-400"}
-                    />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Quick Actions (Share & Print) */}
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 md:border-0 md:pt-0">
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                title="Copy direct link to document"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-[#eff6fd] hover:text-[#174f84]"
-              >
-                <Icon
-                  name={copiedLink ? "check" : "copy"}
-                  size={13}
-                  className={copiedLink ? "text-emerald-600" : ""}
-                />
-                <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handlePrint}
-                title="Print document for records"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-[#eff6fd] hover:text-[#174f84]"
-              >
-                <Icon name="book" size={13} />
-                <span>Print / PDF</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <main className="site-container -mt-6 pt-12">
+        
 
         {/* Main Content Layout */}
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
@@ -239,10 +174,10 @@ export function LegalPage({ kind, go }: LegalPageProps) {
                   Last updated &amp; verified: <strong>May 15, 2025</strong>
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400">
+              {/* <span className="text-[11px] text-slate-400">
                 Standard Revision Reference ID:{" "}
                 <code className="font-mono font-semibold text-slate-600">SFL-LEG-2025A</code>
-              </span>
+              </span> */}
             </div>
 
             {/* Document Sections */}

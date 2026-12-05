@@ -54,7 +54,7 @@ export const legalContent: Record<LegalKind, LegalDocument> = {
   },
   terms: {
     intro:
-      "These terms govern your access to and use of SigFig Calculator and its educational tools.",
+ "These terms explain the rules and conditions that apply when you access or use SigFig Calculator, including its calculation features, educational resources, and other available tools.",
     sections: [
       {
         title: "Using the service",
