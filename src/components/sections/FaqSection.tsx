@@ -8,56 +8,59 @@ interface FaqItem {
 
 const faqData: FaqItem[] = [
   {
-    question: "How many significant figures are in 0.004560?",
+    question: "How many significant figures are in 0.008030?",
     answer:
-      "4. Leading zeros are ignored, 4, 5 and 6 count, and the last zero counts because it comes after a decimal point.",
+      "There are 4 significant figures. Leading zeros are not significant, but zeros between non-zero digits and trailing zeros after a decimal point are significant. In 0.008030, the digits 8, 0, 3, and the final 0 count. Paste the number into our Sig Fig Calculator to see each significant digit highlighted.",
   },
   {
-    question: "Are trailing zeros significant?",
+    question: "Do trailing zeros count as significant?",
     answer:
-      "Only when the number has a decimal point. 2.50 has 3 sig figs, 1200 has 2, and 1200. has 4.",
+      "It depends on how the number is written. In 2,500, the trailing zeros can be ambiguous because there is no decimal point. Writing the number as 2.5 × 10³ clearly indicates 2 significant figures. Decimal notation can also make the intended precision clear.",
   },
   {
-    question: "How do I round to significant figures?",
+    question: "How do I round to a set number of significant figures?",
     answer:
-      "Keep the first n significant digits. If the next digit is 5 or more, round the last kept digit up.",
+      "Keep the number of significant digits you want and check the next digit. If the next digit is 5 or greater, round up the last retained digit. If it is less than 5, leave the retained digit unchanged. Our Round tab does this automatically and displays the rounded answer.",
   },
   {
     question: "What are exact numbers?",
     answer:
-      "Counted or defined values, like 12 eggs or 1 m = 100 cm. They have unlimited significant figures.",
+      "Exact numbers come from counting or defined measurements, such as 12 eggs in a dozen or 100 centimetres in a metre. They have unlimited significant figures and do not limit the precision of a calculation.",
   },
 ];
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleIndex = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (
-    // <section className="site-container py-12 ">
     <section className="relative overflow-hidden bg-[#f4f8fc] py-10 sm:py-12">
       <div className="mx-auto max-w-4xl">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="mx-auto max-w-2xl text-center">
           <div className="eyebrow mx-auto mb-2.5">
             <Icon name="info" size={12} />
             <span>COMMON QUESTIONS</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0a2b4b]">
-            Frequently asked questions
+
+          <h2 className="text-2xl font-bold tracking-tight text-[#0a2b4b] sm:text-3xl lg:text-4xl">
+            Frequently Asked Questions
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-500">
-            Quick clarity on common significant figure rules and edge cases.
+
+          <p className="mt-2 text-sm text-slate-500 sm:text-base">
+            Quick answers to common questions about significant figures and
+            measurement precision.
           </p>
         </div>
 
-        {/* FAQ Accordion Cards */}
+        {/* FAQ Accordion */}
         <div className="mt-10 space-y-3.5">
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
+
             return (
               <div
                 key={item.question}
@@ -70,21 +73,25 @@ export function FaqSection() {
                 <button
                   type="button"
                   onClick={() => toggleIndex(index)}
-                  className="group flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer transition-colors"
+                  className="group flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left transition-colors sm:p-6"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
                 >
                   <span
-                    className={`text-sm sm:text-base font-bold transition-colors ${
-                      isOpen ? "text-[#174f84]" : "text-[#0a2b4b] group-hover:text-[#174f84]"
+                    className={`text-sm font-bold transition-colors sm:text-base ${
+                      isOpen
+                        ? "text-[#174f84]"
+                        : "text-[#0a2b4b] group-hover:text-[#174f84]"
                     }`}
                   >
                     {item.question}
                   </span>
+
                   <span
-                    className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 shadow-xs ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 sm:h-9 sm:w-9 ${
                       isOpen
-                        ? "rotate-180 bg-[#174f84] text-white border-[#174f84] shadow-blue-900/20"
-                        : "bg-[#edf5fc] text-[#174f84] border-blue-200 group-hover:bg-[#d9ebff] group-hover:border-blue-300"
+                        ? "rotate-180 border-[#174f84] bg-[#174f84] text-white shadow-blue-900/20"
+                        : "border-blue-200 bg-[#edf5fc] text-[#174f84] group-hover:border-blue-300 group-hover:bg-[#d9ebff]"
                     }`}
                   >
                     <Icon name="down" size={16} />
@@ -92,7 +99,10 @@ export function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-slate-100 bg-[#fbfdff] px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <div
+                    id={`faq-answer-${index}`}
+                    className="border-t border-slate-100 bg-[#fbfdff] px-5 pb-5 pt-3.5 text-xs leading-relaxed text-slate-600 sm:px-6 sm:pb-6 sm:text-sm"
+                  >
                     {item.answer}
                   </div>
                 )}

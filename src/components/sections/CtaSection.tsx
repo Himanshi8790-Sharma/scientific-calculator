@@ -10,8 +10,8 @@ interface CtaSectionProps {
 
 export function CtaSection({
   go,
-  title = "Make every digit count.",
-  subtitle = "Stop guessing. Calculate with confidence and understand the science behind every result.",
+  title = "Every Digit Deserves a Reason!",
+  subtitle = " Stop second-guessing your rounding. Run your number through the sig fig calculator and see the logic behind every answer.",
 }: CtaSectionProps) {
   return (
     <section className="site-container   bg-[#f4f8fc]">
@@ -34,7 +34,7 @@ export function CtaSection({
           {/* Label */}
           <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium tracking-wide text-blue-100">
             <Icon name="atom" size={14} />
-            <span>Precision starts here</span>
+            <span>Start now</span>
           </div>
 
           {/* Heading */}
@@ -53,7 +53,7 @@ export function CtaSection({
             className="group mt-6 sm:mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-[#103454] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-[#123d63]"
           >
             <Icon name="calculator" size={17} />
-            <span>Explore the calculator</span>
+            <span>Try the Calculator</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               <Icon name="arrow" size={17} />
             </span>
@@ -63,7 +63,7 @@ export function CtaSection({
           <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-blue-100/70">
             <span className="flex items-center gap-2">
               <Icon name="check" size={14} />
-              Accurate calculations
+              Correct counts 
             </span>
 
             <span className="hidden h-1 w-1 rounded-full bg-white/30 sm:block" />
@@ -77,7 +77,8 @@ export function CtaSection({
 
             <span className="flex items-center gap-2">
               <Icon name="check" size={14} />
-              Learn as you calculate
+              Learn while you work
+
             </span>
           </div>
         </div>

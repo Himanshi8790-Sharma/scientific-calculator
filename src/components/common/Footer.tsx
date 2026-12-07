@@ -54,8 +54,7 @@ export function Footer({ go }: FooterProps) {
             </div>
 
             <p className="max-w-xs text-sm leading-6 text-slate-300/75">
-              Making significant figures simple, accurate, and easy to
-              understand for every learner.
+              Making significant figures easier to understand with accurate calculations, simple explanations, and smarter learning tools for every student.
             </p>
           </div>
 

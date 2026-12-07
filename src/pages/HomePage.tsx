@@ -159,7 +159,7 @@ export function HomePage({ go }: HomePageProps) {
           </div>
 
           {/* Subtle Helper Callout Below Calculator */}
-          <div className="mx-auto mt-4 flex max-w-2xl items-center justify-center">
+          {/* <div className="mx-auto mt-4 flex max-w-2xl items-center justify-center">
             <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#cfe0f0] bg-white/90 px-4 py-2 text-center shadow-2xs backdrop-blur-xs sm:rounded-full sm:px-5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#174f84]">
                 <Zap className="h-3.5 w-3.5 text-amber-500" />
@@ -169,7 +169,7 @@ export function HomePage({ go }: HomePageProps) {
                 Type in a number and calculate to discover its interesting digits, step by step!
               </span>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 

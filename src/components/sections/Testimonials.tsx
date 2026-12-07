@@ -5,32 +5,32 @@ const testimonials = [
     name: "Emily Carter",
     role: "Chemistry Student",
     initials: "EC",
-    text: "This calculator made significant figures much easier to understand. I can check my answers and actually learn why certain digits count.",
+    text: "I used to lose marks on lab reports for wrong rounding only until now, when the reasoning was included next to the answers did the rules make sense to me.",
   },
   {
     name: "Daniel Brooks",
     role: "Physics Student",
     initials: "DB",
-    text: "I use it regularly for physics problems. The step-by-step explanations make rounding and measurement precision much easier to understand.",
+    text: "I review my multiple-choice quizzes here before handing them in this way, the explanation of each answer is more than a mere answer checker.",
   },
   {
     name: "Sophia Williams",
     role: "Science Educator",
     initials: "SW",
-    text: "A simple and useful tool for explaining significant figures. It makes calculation rules and measurement precision much easier for students to follow.",
+    text: "When in class, I put this up on the projector and have the students follow along and ask more questions as to why the Zero counts.",
   },
-  {
-    name: "James Miller",
-    role: "University Student",
-    initials: "JM",
-    text: "Having significant figures, rounding, and scientific notation in one place saves time. Everything is easy to find and simple to use.",
-  },
-  {
-    name: "Olivia Wilson",
-    role: "Laboratory Student",
-    initials: "OW",
-    text: "The precision breakdown is my favorite feature. It helps me understand which digits matter when recording measurements and doing lab calculations.",
-  },
+  // {
+  //   name: "James Miller",
+  //   role: "University Student",
+  //   initials: "JM",
+  //   text: "Having significant figures, rounding, and scientific notation in one place saves time. Everything is easy to find and simple to use.",
+  // },
+  // {
+  //   name: "Olivia Wilson",
+  //   role: "Laboratory Student",
+  //   initials: "OW",
+  //   text: "The precision breakdown is my favorite feature. It helps me understand which digits matter when recording measurements and doing lab calculations.",
+  // },
 ];
 
 function TestimonialCard({ item }) {
@@ -113,15 +113,15 @@ export default function Testimonials() {
         {/* Heading */}
         <div className="mb-12 text-center">
           <span className="inline-block rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold tracking-[2px] text-[#2f75bd]">
-            STUDENT FEEDBACK
+            Reviews
           </span>
 
           <h2 className="mt-5 text-3xl font-bold text-[#102e50] md:text-4xl">
-            What Learners Say About Us
+            Hear It from Our Learning Community
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-[#607184]">
-            Real experiences from students and educators who use SigFigLab.
+            Notes from students and teachers who use SigFigLab.
           </p>
         </div>
 

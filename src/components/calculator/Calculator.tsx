@@ -971,12 +971,12 @@ export function Calculator({
                     <Icon name="calculator" size={20} />
                   </div>
                   <h3 className="text-sm font-semibold text-slate-800">
-                    Ready to calculate
+                    Your Answer is Just a Click Away!
                   </h3>
                   <p className="mt-1 text-xs leading-5 text-slate-500">
                     {mode === "calculate"
                       ? 'Enter both numbers, choose an operation, and click "Calculate Result".'
-                      : 'Enter your values and click "Calculate Result" to view the complete calculation and breakdown.'}
+                      : 'Type in a number and calculate to discover its interesting digits, step by step!'}
                   </p>
                 </div>
               </div>
