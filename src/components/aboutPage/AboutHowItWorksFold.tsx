@@ -16,20 +16,30 @@ const steps = [
   {
     number: "01",
     icon: Hash,
-    title: "Enter Your Number",
-    desc: "Type a number or supported mathematical expression into the calculator to get started.",
+    title: "Input Your Values",
+    desc: "Type in any number or valid mathematical statement to start computing.",
+    exampleLabel: "Example Input",
+    exampleValue: "0.007825",
   },
   {
     number: "02",
     icon: ScanSearch,
-    title: "Apply the Relevant Rules",
-    desc: "The calculator examines the digits and number format according to significant figure rules.",
+    title: "Analyze Number Precision",
+    desc: "The calculator identifies significant digits, recognizes patterns in numbers and applies the rules of significant figures.",
+    exampleLabel: "Rules Identified",
+    bullets: [
+      "Leading Zeros",
+      "Significant Digits",
+      "Trailing Zeros",
+    ],
   },
   {
     number: "03",
     icon: CheckCircle2,
-    title: "Review Your Result",
-    desc: "View the calculated result along with a clear explanation to understand how it was determined.",
+    title: "Get Your Answer",
+    desc: "Get your calculated answer and a well-explained description of the significant figures in your calculation and how you arrived at the final answer.",
+    exampleLabel: "Calculation Result",
+    exampleValue: "Significant Figures: 4",
   },
 ];
 
@@ -42,19 +52,18 @@ export function AboutHowItWorksFold({ go }: AboutHowItWorksFoldProps) {
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12 lg:mb-14">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#185891] shadow-sm sm:px-4 sm:text-xs">
             <Target size={15} />
-            How We Work
+            How It Works
           </span>
 
           <h2 className="mt-5 text-[27px] font-bold leading-tight tracking-tight text-[#0a2b4b] sm:text-3xl md:text-4xl lg:text-[42px]">
-            How Our Significant Figures
+           Know how each 
             <span className="block text-[#2f75bd]">
-              Calculator Works
+              calculation was made
             </span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-[13px] leading-7 text-[#607184] sm:text-sm sm:leading-8 md:text-base">
-            A simple process helps you understand numerical results
-            with clarity and confidence.
+            Know how we use our calculator to simplify the significant figures in an easy way, obtaining accurate results, and learning the reasoning behind the results.
           </p>
         </div>
 
@@ -145,10 +154,10 @@ export function AboutHowItWorksFold({ go }: AboutHowItWorksFoldProps) {
         <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-[#dce5ed] bg-white p-5 shadow-sm sm:mt-10 sm:flex-row sm:p-7 lg:p-8">
           <div className="text-center sm:text-left">
             <h3 className="text-base font-bold text-[#0a2b4b] sm:text-lg">
-              Ready to try it yourself?
+              Set to explore accurate calculations?
             </h3>
             <p className="mt-1 text-xs leading-6 text-[#607184] sm:text-sm">
-              Enter a number and explore how significant figures work.
+              Test your number skills and find out how easy it is to work out significant figure calculations.
             </p>
           </div>
 
@@ -157,7 +166,7 @@ export function AboutHowItWorksFold({ go }: AboutHowItWorksFoldProps) {
             onClick={() => go("home")}
             className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0d3c6a] sm:w-auto"
           >
-            Use Our Calculator
+           Use Our Sig Fig Calculator
             <ArrowRight size={17} />
           </button>
         </div>

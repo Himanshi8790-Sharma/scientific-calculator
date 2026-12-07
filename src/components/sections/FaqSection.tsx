@@ -15,31 +15,32 @@ interface FaqSectionProps {
 
 const faqData: FaqItem[] = [
   {
-    question: "How many significant figures are in 0.008030?",
+    question: "01. What is the purpose of significant figures?",
     answer:
-      "There are 4 significant figures. Leading zeros are not significant, but zeros between non-zero digits and trailing zeros after a decimal point are significant. In 0.008030, the digits 8, 0, 3, and the final 0 count. Paste the number into our Sig Fig Calculator to see each significant digit highlighted.",
+      "Significant figures indicate the precision of a measured or calculated value. They help communicate how accurately a number is represented.",
   },
   {
-    question: "Do trailing zeros count as significant?",
+    question: "02. Do leading zeros count as significant figures?",
     answer:
-      "It depends on how the number is written. In 2,500, the trailing zeros can be ambiguous because there is no decimal point. Writing the number as 2.5 × 10³ clearly indicates 2 significant figures. Decimal notation can also make the intended precision clear.",
+      "No. Zeros before the first non-zero digit only indicate the position of the decimal point and are not counted as significant.",
   },
   {
-    question: "How do I round to a set number of significant figures?",
+    question: "03. When should a number be rounded?",
     answer:
-      "Keep the number of significant digits you want and check the next digit. If the next digit is 5 or greater, round up the last retained digit. If it is less than 5, leave the retained digit unchanged. Our Round tab does this automatically and displays the rounded answer.",
+      "A number should be rounded according to the required level of precision. The final result depends on the significant figure rules relevant to the calculation.",
   },
   {
-    question: "What are exact numbers?",
+    question:
+      "04. How do significant figures work in multiplication and division?",
     answer:
-      "Exact numbers come from counting or defined measurements, such as 12 eggs in a dozen or 100 centimetres in a metre. They have unlimited significant figures and do not limit the precision of a calculation.",
+      "For multiplication and division, the final answer generally follows the same number of significant figures as the value with the fewest significant figures.",
   },
 ];
 
 export function FaqSection({
   badge = "COMMON QUESTIONS",
   title = "Frequently Asked Questions",
-  subtitle = "Quick answers to common questions about significant figures and measurement precision.",
+  subtitle = "Here are some frequently asked questions explained in detail:",
   items = faqData,
 }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

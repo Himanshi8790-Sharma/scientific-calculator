@@ -9,30 +9,30 @@ interface AboutResourcesFoldProps {
 const resources = [
   {
     icon: BookOpen,
-    title: "Significant Figures Rules",
-    desc: "Understand the basic rules.",
-    cta: "Read Guide",
+    title: "Understanding Significant Digits",
+    desc: "Explore what significant figures mean and understand the significance of digits in a number.",
+    cta: "Explore Guide",
     target: "rules" as Page,
   },
   {
     icon: Calculator,
-    title: "Significant Figures Examples",
-    desc: "Learn with worked examples.",
-    cta: "View Examples",
+    title: "Rules for Mathematical Operations",
+    desc: "Understand how significant figures are used in addition, subtraction, multiplication and division.",
+    cta: "Learn the Rules",
     target: "examples" as Page,
   },
   {
     icon: Divide,
-    title: "Rounding Guide",
-    desc: "Learn how to round correctly.",
+    title: "Mastering Number Approximation",
+    desc: "Learn rounding methods and how to approximate values to the appropriate degree of accuracy.",
     cta: "Read Guide",
     target: "significant-figures-rounding" as Page,
   },
   {
     icon: Sigma,
-    title: "Scientific Notation",
-    desc: "Explore powers of ten.",
-    cta: "Learn More",
+    title: "Working with Scientific Values",
+    desc: "Become familiar with scientific notation and working with very large and very small numbers.",
+    cta: "Explore More",
     target: "scientific-notation" as Page,
   },
 ];
@@ -41,36 +41,26 @@ export function AboutResourcesFold({ go }: AboutResourcesFoldProps) {
   return (
     <section className="bg-white px-4 py-12 sm:px-6 lg:py-16">
       <div className="mx-auto max-w-6xl">
-        {/* <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Explore Our Learning Resources
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            Continue learning with our significant figures guides and
-            examples.
-          </p>
-        </div> */}
-        
-         <div className="mx-auto mb-6 max-w-2xl text-center ">
-         
+        <div className="mx-auto mb-6 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#185891] shadow-sm">
             <Target size={14} />
-            Our Learning Resources
+            Learning Hub
           </span>
 
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0a2b4b] sm:text-4xl lg:text-5xl">
-            Explore Our Learning Resources
+            Discover New Ways to Master Numerical Precision
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#607184] sm:text-base">
-           Continue learning with our significant figures guides and
-            examples.
+            Develop significant figures skills using engaging resources,
+            clear explanations and step-by-step guides.
           </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          {resources.map((item) => {
+          {resources.map((item, index) => {
             const LucideIcon = item.icon;
+
             return (
               <div
                 key={item.title}
@@ -85,19 +75,19 @@ export function AboutResourcesFold({ go }: AboutResourcesFoldProps) {
                 }}
                 className="group cursor-pointer rounded-2xl border border-[#dce5ed] bg-[#f8fbfe] p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-md"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-blue-100 text-[#185891] transition-colors group-hover:bg-[#174f84] group-hover:text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#185891] transition-colors group-hover:bg-[#174f84] group-hover:text-white">
                   <LucideIcon size={18} />
                 </div>
 
-                <h3 className="mt-4 text-base sm:text-lg font-semibold text-[#0a2b4b]">
+                <h3 className="mt-4 text-base font-semibold text-[#0a2b4b] sm:text-lg">
                   {item.title}
                 </h3>
 
-                <p className="mt-1.5 text-xs sm:text-sm text-[#607184]">
+                <p className="mt-1.5 text-xs text-[#607184] sm:text-sm">
                   {item.desc}
                 </p>
 
-                <div className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2f75bd] group-hover:text-[#174f84]">
+                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2f75bd] group-hover:text-[#174f84] sm:text-sm">
                   <span>{item.cta}</span>
                   <ArrowRight
                     size={14}

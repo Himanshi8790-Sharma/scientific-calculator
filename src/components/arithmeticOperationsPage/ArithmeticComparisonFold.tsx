@@ -26,8 +26,7 @@ export function ArithmeticComparisonFold() {
         <SectionHeading
   badge="Addition vs. Multiplication Difference"
   title="Addition vs. Multiplication: What&apos;s the Difference?"
-  description=" Although both operations use significant figures, their rounding
-            rules are different."
+  description="Both operations are significant figure rules but rounding is different. Review the key rules and examples below, to see how each operation works."
 />
 
         {/* Comparison Table */}

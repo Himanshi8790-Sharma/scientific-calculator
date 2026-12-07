@@ -26,15 +26,14 @@ export function AboutFinalCtaFold({ go }: AboutFinalCtaFoldProps) {
       </span>
 
       <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
-        Make Your Calculations
+        Bring More Clarity to Every 
         <span className="block text-blue-200 sm:inline sm:pl-2">
-          Easier
+          Number
         </span>
       </h2>
 
       <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100/80 sm:text-base">
-        Explore our significant figures calculator and learn how to work
-        with numerical precision.
+       Make significant figure calculations easier with simple tools and helpful explanations. Explore a smarter way to understand numerical precision and get reliable results.
       </p>
 
       <button
@@ -42,7 +41,7 @@ export function AboutFinalCtaFold({ go }: AboutFinalCtaFoldProps) {
         onClick={() => go("home")}
         className="group/btn mt-7 inline-flex w-full max-w-xs items-center justify-center gap-3 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-[#102e50] shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-xl active:translate-y-0 sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
       >
-        Try Sig Fig Calculator
+        Use the Calculator 
         <ArrowRight
           size={18}
           className="transition-transform duration-300 group-hover/btn:translate-x-1"

@@ -15,12 +15,11 @@ export function ArithmeticCtaFold({ go }: ArithmeticCtaFoldProps) {
 
         <div className="relative z-10 mx-auto max-w-2xl">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Calculate Significant Figures with Confidence
+           Ready to Solve Math Problems Faster?
           </h2>
 
           <p className="mx-auto mt-2.5 max-w-xl text-xs sm:text-base text-blue-100/80">
-            Use our Significant Figures Calculator to check your numbers and get
-            accurate results.
+           Simplify addition, subtraction, multiplication, and division with an easy-to-use calculator. Get started and calculate with confidence.
           </p>
 
           <div className="mt-6">
@@ -30,7 +29,7 @@ export function ArithmeticCtaFold({ go }: ArithmeticCtaFoldProps) {
               className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-[#102e50] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-xl"
             >
               <Calculator size={17} />
-              <span>Try the Calculator</span>
+              <span>Start Calculating</span>
               <ArrowRight
                 size={16}
                 className="transition-transform group-hover:translate-x-1"

@@ -21,7 +21,9 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
   const analysis = valid ? analyzeScientificNotation(sample, sigCount) : null;
 
   const scrollToGuide = () => {
-    document.getElementById("what-is-sci")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("what-is-sci")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -43,7 +45,9 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Learn how to express very large and very small numbers using powers of 10, understand the standard format, and solve examples with ease.
+              Learn how to express very large and very small numbers using
+              powers of 10, understand the standard format, and solve examples
+              with ease.
             </p>
 
             {/* Formula Box */}
@@ -65,11 +69,11 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
               <button
                 type="button"
-                onClick={scrollToGuide}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
+                onClick={() => go("home")}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0d3c6a] hover:shadow-md sm:text-base"
               >
-                <span>Explore the Guide</span>
-                <ArrowDown size={16} />
+                <span>Use Our Calculator</span>
+                <ArrowRight size={16} />
               </button>
 
               {/* <button
@@ -162,10 +166,12 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
                 </div>
               )}
             </div>
-         
-         <p className="mt-4 text-xs sm:text-sm text-[#607184] text-center">
-  <span className="font-semibold text-[#174f84]">Note:</span> Keep the converter values and result aligned in the same clean, minimal style as the reference.
-</p>
+
+            <p className="mt-4 text-xs sm:text-sm text-[#607184] text-center">
+              <span className="font-semibold text-[#174f84]">Note:</span> Keep
+              the converter values and result aligned in the same clean, minimal
+              style as the reference.
+            </p>
           </div>
         </div>
       </div>

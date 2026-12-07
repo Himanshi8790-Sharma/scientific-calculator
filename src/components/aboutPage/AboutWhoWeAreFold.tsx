@@ -84,8 +84,8 @@ export function AboutWhoWeAreFold() {
         {/* Section Label */}
         <div className="about-label mb-3 flex justify-center lg:justify-start">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-[#edf5fc] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#185891] sm:text-xs">
-            <Users size={15} />
-            Who We Are
+            {/* <Users size={15} /> */}
+            ✧ Simplifying Numbers Through Better Learning
           </span>
         </div>
 
@@ -160,30 +160,24 @@ export function AboutWhoWeAreFold() {
 
             {/* Heading */}
             <h2 className="max-w-xl text-[28px] font-bold leading-[1.2] tracking-tight text-[#0a2b4b] sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px]">
-              A Learning-Focused
+              Focused Scientific Calculator Tool Used
               <span className="mt-1 block text-[#2f75bd]">
-                Calculator Resource
+                 For Better Calculations
               </span>
             </h2>
 
             {/* Description */}
             <div className="mt-5 space-y-3 text-[13px] leading-7 text-[#607184] sm:mt-6 sm:space-y-4 sm:text-sm sm:leading-7 lg:text-[15px] lg:leading-8">
               <p>
-                Sig Fig Calculator is an educational website focused on
-                helping users work with significant figures and understand
-                numerical precision.
+                The aim of Sig Fig Calculator is to make working with significant figures easy, understandable and accessible for all. The aim is to give users the confidence they need in understanding the concepts of numerical accuracy and numerical precision.
               </p>
 
               <p>
-                We bring together an easy-to-use calculator, clear
-                explanations, practical examples and learning resources in
-                one place.
+               Look for an easy-to-use, easily explained calculator, real-life examples, and useful tips and tricks to learn—all in one place.
               </p>
 
               <p>
-                Our aim is to make common significant figure tasks easier
-                to understand, whether someone is studying a science topic
-                or checking a calculation.
+              Scientific concepts or standard calculations in everyday life are easier and more convenient to understand with us.
               </p>
             </div>
 
@@ -199,9 +193,7 @@ export function AboutWhoWeAreFold() {
                 </h3>
 
                 <p className="mt-1 text-xs leading-6 text-[#607184] sm:text-sm sm:leading-7">
-                  Every calculation is an opportunity to learn. We focus on
-                  making significant figures easier to understand through
-                  accurate results, clear explanations, and practical learning.
+                 We feel that all numbers are stories. We do this because, for us, reliable calculations are important, and easy explanations and practical examples are equally important to help the user develop an understanding of significant figures and numerical precision.
                 </p>
               </div>
             </div>

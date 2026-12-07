@@ -8,7 +8,7 @@ const examples = [
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     title: "Addition with Significant Figures",
     description:
-      "When adding measured values, the answer should have the same number of decimal places as the measurement with the fewest decimal places.",
+      "If measured values are added together the final answer should be rounded to the same number of decimal places as the value that has the least decimal places.",
     expression: "12.11 + 18.0 + 1.013",
     steps: [
       { label: "Step 1 – Calculate the exact sum", value: "12.11 + 18.0 + 1.013 = 31.123" },
@@ -22,7 +22,7 @@ const examples = [
     badgeClass: "bg-blue-50 text-[#174f84] border-blue-200",
     title: "Subtraction with Significant Figures",
     description:
-      "Subtraction follows the same decimal-place rule as addition. The final answer must be rounded to the fewest decimal places in the original measurements.",
+      "Subtraction will be done in the same way as addition; place value will be used. Use the number of decimal places of the original measurements to round the final answer.",
     expression: "45.67 − 2.3",
     steps: [
       { label: "Step 1 – Subtract the numbers", value: "45.67 − 2.3 = 43.37" },

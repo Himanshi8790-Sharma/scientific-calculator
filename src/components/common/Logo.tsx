@@ -12,13 +12,11 @@ export function Logo({ onClick, dark = false }: LogoProps) {
       className="flex items-center gap-2.5 group focus:outline-none"
       aria-label="SigFig Calculator Home"
     >
-      <span
-        className={`grid h-9 w-9 place-items-center rounded-xl transition duration-200 shadow-sm group-hover:-rotate-3 ${
-          dark ? "bg-white text-[#123f73]" : "bg-[#123f73] text-white"
-        }`}
-      >
-        <span className="font-bold text-[15px] tracking-tight">Sf</span>
-      </span>
+    <img
+  src="/images/logo.webp"
+  alt="SigFigLab Logo"
+  className="h-9 w-9 rounded-xl object-contain "
+/>
       <div className="flex flex-col text-left">
         <span
           className={`text-[19px] font-semibold tracking-[-.03em] ${

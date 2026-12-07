@@ -6,25 +6,25 @@ const operationCards = [
   {
     icon: Plus,
     title: "Addition",
-    rule: "Least decimal places",
+    rule: "Round the result to the fewest decimal places among the given numbers.",
     accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
   {
     icon: Minus,
     title: "Subtraction",
-    rule: "Least decimal places",
+    rule: "Match the final answer to the least number of decimal places.",
     accent: "bg-blue-50 text-[#174f84] border-blue-200",
   },
   {
     icon: X,
     title: "Multiplication",
-    rule: "Fewest significant figures",
+    rule: "Round the answer to the fewest significant figures in the given numbers.",
     accent: "bg-indigo-50 text-indigo-700 border-indigo-200",
   },
   {
     icon: Divide,
     title: "Division",
-    rule: "Fewest significant figures",
+    rule: "The final answer follows the fewest significant figures among the values.",
     accent: "bg-amber-50 text-amber-700 border-amber-200",
   },
 ];
@@ -33,23 +33,12 @@ export function ArithmeticIntroFold() {
   return (
     <section className="bg-white px-4 py-10 sm:px-6 ">
       <div className="mx-auto max-w-6xl">
-        {/* <div className="mb-8 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            What Are Arithmetic Operations with Significant Figures?
-          </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#607184]">
-            Arithmetic operations with significant figures are calculations where
-            the final answer must reflect the precision of the numbers used.
-            The rounding rule depends on the type of operation.
-          </p>
-        </div> */}
+       
 
          <SectionHeading
                   badge=" Arithmetic Operations"
                   title="What Are Arithmetic Operations with Significant Figures?"
-                  description="Arithmetic operations with significant figures are calculations where
-            the final answer must reflect the precision of the numbers used.
-            The rounding rule depends on the type of operation.."
+                  description="Calculations of significant figures ensure that calculated values have the appropriate level of precision. There are mathematical rules to follow for each mathematical operation that ensure that results are accurate and reliable."
                 />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

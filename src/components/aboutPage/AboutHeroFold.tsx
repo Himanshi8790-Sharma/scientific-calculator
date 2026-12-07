@@ -33,12 +33,11 @@ export function AboutHeroFold({ go }: AboutHeroFoldProps) {
             </span>
 
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight tracking-tight text-[#0a2b4b]">
-              Making Significant Figures Easier
+              Making Complex Calculations Simple with Sig Fig Calculator
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Understand significant figures with simple tools, clear examples,
-              and step-by-step explanations.
+              Learn about significant figures using simple tools, clear examples and step-by-step explanations.
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -100,9 +99,9 @@ export function AboutHeroFold({ go }: AboutHeroFoldProps) {
               </p>
             </div>
 
-            <p className="mt-3 text-xs text-[#607184]">
+            {/* <p className="mt-3 text-xs text-[#607184]">
               Interactive calculator preview
-            </p>
+            </p> */}
           </div>
         </div>
       </div>

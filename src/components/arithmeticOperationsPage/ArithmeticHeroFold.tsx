@@ -45,37 +45,20 @@ export function ArithmeticHeroFold({ go }: ArithmeticHeroFoldProps) {
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Learn how to add, subtract, multiply, and divide numbers while
-              keeping the correct number of significant figures. Understand the
-              rules with simple explanations and step-by-step examples.
+        Understand the rules for significant figures when adding, subtracting, multiplying and dividing numbers. Learn how to be accurate in mathematical calculations with easy to understand explanations, examples and step by step solutions.
             </p>
 
-            {/* Scope Card */}
-            {/* <div className="mt-5 rounded-2xl border border-[#dce5ed] bg-white px-5 py-3.5 shadow-2xs max-w-md">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#185891]">
-                In this guide
-              </p>
-              <p className="mt-1 text-xs sm:text-sm font-medium text-[#102e50]">
-                Addition · Subtraction · Multiplication · Division
-              </p>
-            </div> */}
+          
 
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
-              {/* <button
-                type="button"
-                onClick={scrollToRules}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <span>Explore the Rules</span>
-                <ArrowDown size={16} />
-              </button> */}
+             
 
               <button
                 type="button"
                 onClick={() => go("home")}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span>Open Calculator</span>
+                <span>Use our Calculator </span>
                 <ArrowRight size={15} />
               </button>
             </div>

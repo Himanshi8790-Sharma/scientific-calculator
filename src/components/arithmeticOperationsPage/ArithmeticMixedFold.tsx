@@ -11,24 +11,12 @@ export function ArithmeticMixedFold() {
   return (
     <section className="bg-[#f8fbfe] px-4 py-12 sm:px-6 lg:py-16">
       <div className="mx-auto max-w-5xl">
-        {/* <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Significant Figures in Mixed Arithmetic Operations
-          </h2>
-          <p className="mt-2.5 max-w-3xl text-sm sm:text-base leading-relaxed text-[#607184]">
-            Some calculations involve more than one arithmetic operation. In
-            these cases, follow the order of operations and keep extra digits
-            during intermediate steps. Round the final answer only.
-          </p>
-        </div> */}
-
+      
 
            <SectionHeading
           badge="Significant Figures in Mixed Arithmetic Operations"
           title="Significant Figures in Mixed Arithmetic Operation"
-          description="Some calculations involve more than one arithmetic operation. In
-            these cases, follow the order of operations and keep extra digits
-            during intermediate steps. Round the final answer only"
+          description="Other calculations require several arithmetic processes. Use the proper order of operation, carry extra digits throughout the process and only round the answer to the desired number of significant figures at the end to remain accurate."
         />
 
         <div className="rounded-3xl border border-[#dce5ed] bg-white p-6 sm:p-8 shadow-2xs">

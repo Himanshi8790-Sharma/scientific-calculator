@@ -3,50 +3,54 @@ import { ChevronDown, Info } from "lucide-react";
 
 const arithmeticFaqs = [
   {
-    question: "1. Why do addition and subtraction use decimal places instead of significant figures?",
+    question: "1. What are the four basic arithmetic operations?",
     answer:
-      "When aligning numbers by place value in addition or subtraction, the least precise decimal position determines where experimental uncertainty begins—regardless of how many digits appear to the left.",
+      "The four fundamental arithmetic skills are addition, subtraction, multiplication and division. They assist us in solving day-to-day mathematical problems and calculations.",
   },
   {
-    question: "2. How do multiplication and division determine significant figures?",
+    question: "2. What is the difference between addition and subtraction?",
     answer:
-      "Count the significant figures in each operand. The rounded answer must carry the same total number of significant figures as the factor with the fewest significant figures.",
+      "Addition is the process of finding the total of two or more numbers, while subtraction is finding the difference between two numbers.",
   },
   {
-    question: "3. Should I round after every step in a multi-step calculation?",
+    question: "3. What is the difference between multiplication and division?",
     answer:
-      "No. Always retain extra guard digits during intermediate steps and apply significant-figure rounding only to the final reported answer.",
+      "Multiplication is the process of determining the sum of like groups, while division is the process of determining the number of parts or groups in a number. For example, 6 × 4 = 24, whereas 24 ÷ 4 = 6.",
   },
   {
-    question: "4. Do exact numbers like 2 or 100 cm/m affect the rounding limit?",
+    question: "4. How is an arithmetic calculator useful in doing calculations?",
     answer:
-      "No. Counted items and exact defined conversion factors are treated as having infinite significant figures, so only measured quantities limit precision.",
+      "The Arithmetic Calculator assists you in adding, subtracting, multiplying and dividing quickly. It saves the time and effort of manual calculations and simplifies daily computations.",
   },
 ];
 
 export function ArithmeticFaqFold() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-[#f8fbfe] px-4 py-12 sm:px-6 lg:py-16">
+    <section className="bg-[#f8fbfe] px-4 py-12 sm:px-6 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-8 text-center max-w-2xl mx-auto">
+        {/* Heading */}
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <Info size={13} />
             Common Questions
           </span>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
+
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0a2b4b] sm:text-3xl lg:text-4xl">
             Frequently Asked Questions
           </h2>
         </div>
 
+        {/* FAQ Accordion */}
         <div className="space-y-3">
           {arithmeticFaqs.map((item, index) => {
             const isOpen = openIndex === index;
+
             return (
               <div
                 key={item.question}
-                className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
+                className={`overflow-hidden rounded-xl border transition-all duration-200 sm:rounded-2xl ${
                   isOpen
                     ? "border-blue-300 bg-white shadow-sm ring-1 ring-blue-100"
                     : "border-[#dce5ed] bg-white hover:border-blue-200"
@@ -55,14 +59,15 @@ export function ArithmeticFaqFold() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                  className="flex w-full items-center justify-between gap-3 p-4 text-left sm:gap-4 sm:p-5"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#0a2b4b]">
+                  <span className="text-sm font-semibold leading-relaxed text-[#0a2b4b] sm:text-base">
                     {item.question}
                   </span>
+
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 ${
                       isOpen
                         ? "rotate-180 border-[#174f84] bg-[#174f84] text-white"
                         : "border-blue-200 bg-[#f8fbfe] text-[#174f84]"
@@ -73,7 +78,7 @@ export function ArithmeticFaqFold() {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-slate-100 bg-[#fbfdff] px-5 pb-5 pt-3.5 text-xs sm:text-sm leading-relaxed text-[#607184]">
+                  <div className="border-t border-slate-100 bg-[#fbfdff] px-4 pb-4 pt-3.5 text-xs leading-relaxed text-[#607184] sm:px-5 sm:pb-5 sm:text-sm">
                     {item.answer}
                   </div>
                 )}

@@ -6,7 +6,6 @@ import {
   Calculator,
   Eye,
   GraduationCap,
-  ArrowUpRight,
   Target,
 } from "lucide-react";
 import gsap from "gsap";
@@ -18,26 +17,26 @@ const missionPillars = [
   {
     number: "01",
     icon: BookOpen,
-    title: "Make Learning Easier",
-    desc: "Break down significant figure rules into simple explanations that are easy to follow and understand.",
+    title: "Build Strong Foundations",
+    desc: "Explain significant figure concepts with simple rules, clear explanations and easy examples to help users understand the fundamentals.",
   },
   {
     number: "02",
     icon: Calculator,
-    title: "Simplify Calculations",
-    desc: "Provide reliable calculation tools that make working with numerical precision easier and understand.",
+    title: "Deliver Accurate Results",
+    desc: "Provide convenient numerical calculation tools that make working with significant figures easier and more accurate.",
   },
   {
     number: "03",
     icon: GraduationCap,
-    title: "Support Students",
-    desc: "Offer practical examples and learning resources to support students in their studies and practice.",
+    title: "Make Learning Practical",
+    desc: "Connect theory with real-life examples so learners can apply significant figure rules in practical calculations.",
   },
   {
     number: "04",
     icon: Eye,
-    title: "Encourage Clarity",
-    desc: "Explain how results are determined so users can understand the rules behind every calculation.",
+    title: "Promote Better Understanding",
+    desc: "Present calculations and results clearly and accurately so users understand how and why numerical precision matters.",
   },
 ];
 
@@ -65,17 +64,6 @@ export function AboutMissionFold() {
         }
       )
         .fromTo(
-          ".mission-banner",
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-          },
-          "-=0.35"
-        )
-        .fromTo(
           ".mission-card",
           { opacity: 0, y: 35 },
           {
@@ -95,14 +83,13 @@ export function AboutMissionFold() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#f7fafd] px-4 py-10 sm:px-6 "
+      className="relative overflow-hidden bg-[#f7fafd] px-4 py-10 sm:px-6 sm:py-14 lg:py-16"
     >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-sky-100/60 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl">
-
         {/* Section Heading */}
         <div className="mission-heading mb-9 text-center sm:mb-12">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#185891] shadow-sm">
@@ -111,20 +98,21 @@ export function AboutMissionFold() {
           </span>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#0a2b4b] sm:text-4xl lg:text-[42px]">
-            The Mission Behind
+            The Vision Behind
             <span className="text-[#2f75bd]"> SigFigLab</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#607184] sm:text-base">
-            Our mission is to make significant figures easier to
-                calculate and understand through accessible tools,
-                straightforward explanations and useful educational content.
-                We aim to help users approach every calculation with greater
-                clarity and confidence.
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-[#607184] sm:text-base">
+            Our mission at SigFigLab is to make understanding and using
+            significant figures easy. We aim to reduce confusion around
+            numerical precision by making helpful tools easily accessible
+            and learning resources readily available.
+            <br className="hidden sm:block" />
+            We help people work with numbers more confidently, perform
+            accurate calculations and develop a better understanding
+            of important concepts.
           </p>
         </div>
-
-       
 
         {/* Mission Cards */}
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
@@ -148,14 +136,13 @@ export function AboutMissionFold() {
                 </div>
 
                 {/* Content */}
-                <h4 className="mt-6 text-lg font-bold leading-snug text-[#0a2b4b]">
+                <h3 className="mt-6 text-lg font-bold leading-snug text-[#0a2b4b]">
                   {item.title}
-                </h4>
+                </h3>
 
                 <p className="mt-2 text-sm leading-7 text-[#607184]">
                   {item.desc}
                 </p>
-               
 
                 {/* Hover Accent */}
                 <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#2f75bd] transition-all duration-500 group-hover:w-full" />

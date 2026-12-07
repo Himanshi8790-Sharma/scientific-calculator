@@ -8,12 +8,15 @@ const examples = [
     badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
     title: "Multiplication with Significant Figures",
     description:
-      "When multiplying numbers, the final answer should contain the same number of significant figures as the factor with the fewest significant figures.",
+      "If multiplying numbers, the answer should have the same number of significant figures as the factor with the least number of significant figures.",
     expression: "4.56 × 1.4",
     step1Label: "Step 1 – Multiply the numbers",
     step1Value: "4.56 × 1.4 = 6.384",
     step2Label: "Step 2 – Count significant figures",
-    bullets: ["4.56 = 3 significant figures", "1.4 = 2 significant figures"],
+    bullets: [
+      "4.56 = 3 significant figures",
+      "1.4 = 2 significant figures",
+    ],
     step3Label: "Step 3 – Round to 2 significant figures",
     finalAnswer: "6.4",
   },
@@ -22,12 +25,15 @@ const examples = [
     badgeClass: "bg-sky-50 text-[#174f84] border-blue-200",
     title: "Division with Significant Figures",
     description:
-      "Division follows the same rule as multiplication. The result must have the same number of significant figures as the number with the fewest significant figures.",
+      "The rule of division is the same as that of multiplication. The answer should contain the same number of significant figures as the value with the least number of significant figures.",
     expression: "9.876 ÷ 1.2",
     step1Label: "Step 1 – Divide the numbers",
     step1Value: "9.876 ÷ 1.2 = 8.23",
     step2Label: "Step 2 – Count significant figures",
-    bullets: ["9.876 = 4 significant figures", "1.2 = 2 significant figures"],
+    bullets: [
+      "9.876 = 4 significant figures",
+      "1.2 = 2 significant figures",
+    ],
     step3Label: "Step 3 – Round to 2 significant figures",
     finalAnswer: "8.2",
   },
@@ -40,7 +46,7 @@ export function ArithmeticMulDivFold() {
 
        <SectionHeading
   badge="Multiplication and Division"
-  title="Understanding Significant Figure Rules for Multiplication and Division"
+  title="Significant Figure Rules for Multiplication and Division"
 />
         <div className="grid gap-6 lg:grid-cols-2">
           {examples.map((item) => {

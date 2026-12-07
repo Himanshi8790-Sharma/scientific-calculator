@@ -17,32 +17,32 @@ const features = [
   {
     number: "01",
     icon: Hash,
-    title: "Count Significant Figures",
-    desc: "Identify meaningful digits in a number and understand how significant figures are counted.",
-    cta: "Try Calculator",
+    title: "Identify Significant Digits",
+    desc: "Determine the number of significant digits in any value and identify which of its digits are significant.",
+    cta: "Explore Tool",
     target: "home" as Page,
   },
   {
     number: "02",
     icon: Calculator,
-    title: "Round Numbers",
-    desc: "Round numerical values to your required number of significant figures with clear results.",
-    cta: "Try Calculator",
+    title: "Number Rounding Tool",
+    desc: "Round numerical values to a desired number of decimal places or significant figures with greater clarity.",
+    cta: "Explore Tool",
     target: "calculator" as Page,
   },
   {
     number: "03",
     icon: Divide,
-    title: "Calculate Expressions",
-    desc: "Perform mathematical operations while applying the appropriate significant figure rules.",
+    title: "Mathematical Operations",
+    desc: "Use addition, subtraction, multiplication and division while following significant figure rules.",
     cta: "Try Calculator",
     target: "calculator" as Page,
   },
   {
     number: "04",
     icon: Sigma,
-    title: "Scientific Notation",
-    desc: "Convert and understand very large or small numbers using powers of ten.",
+    title: "Scientific Number Converter",
+    desc: "Use scientific notation to represent very large and very small numbers.",
     cta: "Learn More",
     target: "examples" as Page,
   },
@@ -67,22 +67,20 @@ export function AboutCalculatorOffersFold({
             {/* Label */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#dceaf7] bg-[#f8fbfe] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.13em] text-[#185891] sm:px-4 sm:text-xs">
               <Calculator size={15} />
-              Our Calculator
+              OUR TOOLS
             </div>
 
             {/* Heading */}
             <h2 className="mt-5 max-w-lg text-[28px] font-bold leading-[1.2] tracking-tight text-[#0a2b4b] sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px]">
-              Everything You Need for
+              Smart Tools for 
               <span className="mt-1 block text-[#2f75bd]">
-                Significant Figures
+                Accurate Calculations
               </span>
             </h2>
 
             {/* Description */}
             <p className="mt-5 max-w-md text-[13px] leading-7 text-[#607184] sm:text-sm sm:leading-8 lg:text-base">
-              From counting significant digits to performing calculations
-              and working with scientific notation, our tools help make
-              numerical precision easier to understand.
+              Need to know how to count significant figures, streamline numerical calculations or handle scientific notation? SigFigLab has the tools you need to simplify and make any calculation easier to understand.
             </p>
 
             {/* Highlight */}
@@ -95,7 +93,7 @@ export function AboutCalculatorOffersFold({
 
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-[#0a2b4b] sm:text-base">
-                    Simple & Practical
+                   Easy Tools & Clear Results
                   </h3>
                   <p className="mt-1 text-xs leading-5 text-[#607184]">
                     Designed for everyday learning.
@@ -105,9 +103,7 @@ export function AboutCalculatorOffersFold({
 
               <div className="p-4 sm:p-5">
                 <p className="text-xs leading-6 text-[#607184] sm:text-sm sm:leading-7">
-                  Get clear results, understand calculation steps and
-                  explore examples that help you build confidence with
-                  significant figures.
+                 Developed to provide ease of understanding for numerical precision. Practice safe and confident calculation with significant figures, getting accurate answers and following simple explanations, as well as exploring useful features in the calculator to help you work with significant figures.
                 </p>
               </div>
             </div>
@@ -116,7 +112,7 @@ export function AboutCalculatorOffersFold({
             <div className="mt-6 flex items-start gap-2 text-xs leading-6 text-[#607184] sm:items-center sm:text-sm">
               <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#2f75bd] sm:mt-0" />
               <span>
-                One place for essential significant figure tools.
+                The essential tools for smarter numerical calculations are:
               </span>
             </div>
           </div>

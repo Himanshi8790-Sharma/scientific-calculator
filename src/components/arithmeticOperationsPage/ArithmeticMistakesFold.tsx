@@ -3,20 +3,20 @@ import { AlertCircle, CircleX } from "lucide-react";
 
 const mistakes = [
   {
-    title: "Using significant figures for addition",
-    desc: "Addition and subtraction use decimal places, not the fewest significant figures.",
+    title: "Using Significant Figures for Addition",
+    desc: "Addition and subtraction obey decimal place rules, rather than the fewest significant figures rules.",
   },
   {
-    title: "Using decimal places for multiplication",
-    desc: "Multiplication and division use the fewest significant figures.",
+    title: "Using Decimal Places when Multiplying",
+    desc: "Multiplication and division follow the fewest significant figures rule, not decimal places.",
   },
   {
-    title: "Rounding too early",
-    desc: "Keep extra digits in intermediate steps and round the final answer.",
+    title: "Rounding Figures Too Early",
+    desc: "Do not round during intermediate calculations. Record additional digits and round only the final answer.",
   },
   {
-    title: "Ignoring exact numbers",
-    desc: "Counted or defined exact values do not limit significant figures.",
+    title: "Ignoring Exact Numbers",
+    desc: "Counted or defined numbers have unlimited significant figures and do not affect the rounding of the final answer.",
   },
 ];
 
