@@ -11,20 +11,20 @@ const mistakes = [
   {
     id: 1,
     title: "Counting Leading Zeros",
-    wrong: "0.0045 = 5",
-    correct: "0.0045 = 2",
-    wrongText: "Counting leading zeros as significant digits.",
-    correctText: "Only 4 and 5 count as significant digits.",
-    tip: "Zeros before the first non-zero digit are never significant.",
+    wrong: "0.00093 = 5",
+    correct: "0.00093 = 2",
+    wrongText: "5 significant figures (zeros were counted).",
+    correctText: "2 significant figures.",
+    tip: "Zeros before the first non-zero digit only mark the decimal place.",
   },
   {
     id: 2,
-    title: "Incorrect Decimal Places",
-    wrong: "12.1 + 1.72 = 13.82",
-    correct: "13.8",
-    wrongText: "Keeping too many decimal places in the result.",
-    correctText: "Round to one decimal place.",
-    tip: "For addition and subtraction, follow the least number of decimal places.",
+    title: "Using the Wrong Rule for Addition",
+    wrong: "0.52 + 14.3 = 15",
+    correct: "0.52 + 14.3 = 14.82 → 14.8",
+    wrongText: "Rounded by sig figs instead of decimal places.",
+    correctText: "Follow decimal places to round cleanly to 14.8.",
+    tip: "Addition and subtraction go by decimal places, not by the count of sig figs.",
   },
 ];
 
@@ -36,17 +36,17 @@ export default function CommonMistakes() {
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-600">
             <AlertCircle size={15} />
-            Avoid These Errors
+            WATCH OUT
           </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl lg:text-4xl">
-            Common Significant Figures{" "}
-            <span className="text-[#2876b9]">Mistakes</span>
+            Common Mistakes With{" "}
+            <span className="text-[#2876b9]">Significant Figures Rules</span>
           </h2>
 
           <p className="mt-4 text-sm leading-7 text-[#607184] sm:text-base">
-            Learn from common mistakes and understand the correct way to count,
-            calculate, and round significant figures.
+            Most lost marks come from a handful of habits. Here are the two that
+            show up most.
           </p>
         </div>
 

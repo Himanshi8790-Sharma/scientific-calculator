@@ -15,50 +15,50 @@ const CARD_TOP_STEP = 14;
 const examples = [
   {
     number: "01",
-    title: "Rounding to 3 Significant Figures",
-    question: "Round 45.678 to 3 significant figures",
-    original: "45.678",
-    result: "45.7",
+    title: "Rounding Down",
+    question: "Round 6.8349 to 3 significant figures.",
+    original: "6.8349",
+    result: "6.83",
     steps: [
-      "Identify the first three digits: 4, 5, and 6.",
-      "Look at the next digit, which is 7.",
-      "Since 7 is greater than 5, round 6 up to 7.",
+      "The first three digits are 6, 8 and 3.",
+      "The next number is: 4",
+      "If the 4 is less than the 5, don't change the third digit.",
     ],
   },
   {
     number: "02",
-    title: "Rounding Decimal Numbers",
-    question: "Round 0.006789 to 2 significant figures",
-    original: "0.006789",
-    result: "0.0068",
+    title: "Rounding a Small Decimal",
+    question: "Round 0.0020578 to 2 significant figures.",
+    original: "0.0020578",
+    result: "0.0021",
     steps: [
-      "Ignore the leading zeros because they are not significant.",
-      "The first two significant digits are 6 and 7.",
-      "The next digit is 8, so round 7 up to 8.",
+      "Ignore leading zeros (which won't affect the result).",
+      "The first non zero digit is 2 and the first digit is 2.",
+      "The next digit is 5 (and more digits follow), round 0 up to 1.",
     ],
   },
   {
     number: "03",
-    title: "Rounding Whole Numbers",
-    question: "Round 8765 to 2 significant figures",
-    original: "8765",
-    result: "8.8 × 10³",
+    title: "Rounding a Large Number",
+    question: "Round 54,820 to 3 significant figures.",
+    original: "54,820",
+    result: "5.48 × 10⁴",
     steps: [
-      "Identify the first two significant digits: 8 and 7.",
-      "The next digit is 6.",
-      "Round 7 up to 8 and express the result in scientific notation.",
+      "The first three significant digits are 5, 4 and 8.",
+      "The next digit is 2, so 8 remains unchanged.",
+      "Write the result in scientific notation to keep the precision clear.",
     ],
   },
   {
     number: "04",
-    title: "Identifying Trailing Zeros",
-    question: "How many significant figures are in 12.300?",
-    original: "12.300",
-    result: "5 Significant Figures",
+    title: "Counting Zeros",
+    question: "How many significant figures are in 400.0?",
+    original: "400.0",
+    result: "4 Significant Figures",
     steps: [
-      "Count all non-zero digits: 1, 2, and 3.",
-      "The two zeros at the end are after the decimal point.",
-      "Trailing decimal zeros are significant, giving a total of 5.",
+      "The number 4 is non-zero and so it counts.",
+      "The two zeros at the end of the 4 are significant because they are between 4 and the ending zero before the decimal point.",
+      "The final zero is at the end after the decimal place, and counts. Total: 4.",
     ],
   },
 ];
@@ -111,17 +111,16 @@ export function SignificantFiguresExamples() {
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-[#dce5ed] bg-[#f4f8fc] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
                 <BookOpen size={14} />
-                Learn With Examples
+                LEARN BY DOING
               </span>
 
               <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-[#142c44] sm:text-4xl">
-                Significant Figures Examples
+                Worked Examples of Significant Figures Rules
               </h2>
 
               <p className="mt-5 text-base leading-8 text-[#607184]">
-                Understand how to solve significant figures problems with
-                simple, step-by-step explanations. Explore practical examples
-                and learn each calculation clearly.
+                Follow each short solution to see the rules for significant
+                figures applied one step at a time.
               </p>
             </div>
           </div>

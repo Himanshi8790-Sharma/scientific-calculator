@@ -5,38 +5,38 @@ const operations = [
   {
     title: "Addition",
     icon: Plus,
-    example: "12.1 + 1.72",
-    result: "13.8",
+    example: "8.4 + 0.256 + 3.12",
+    result: "11.8",
     rule: "Decimal Places",
     description:
-      "Round the final answer to the same number of decimal places as the number with the fewest decimal places.",
+      "The significant figures rule for addition is simple: add normally, then round to match the number with the fewest decimal places (here, 8.4 has one).",
   },
   {
     title: "Subtraction",
     icon: Minus,
-    example: "15.6 − 2.34",
-    result: "13.3",
+    example: "52.37 − 8.9",
+    result: "43.5",
     rule: "Decimal Places",
     description:
-      "The answer should have the same number of decimal places as the measurement with the fewest decimal places.",
+      "The significant figures addition rules apply to subtraction too. Your answer cannot show more decimals than the least precise value.",
   },
   {
     title: "Multiplication",
     icon: X,
-    example: "2.5 × 3.42",
-    result: "8.6",
+    example: "4.6 × 2.318",
+    result: "11",
     rule: "Significant Figures",
     description:
-      "Round the result to the same number of significant figures as the factor with the fewest significant figures.",
+      "Under the significant figures rules for multiplication, count the sig figs in each factor and round to the smallest count (4.6 has two).",
   },
   {
     title: "Division",
     icon: Divide,
-    example: "12.0 ÷ 4.0",
-    result: "3.0",
+    example: "9.80 ÷ 2.5",
+    result: "3.9",
     rule: "Significant Figures",
     description:
-      "The result must contain the same number of significant figures as the value with the fewest significant figures.",
+      "Division follows the same idea: the result has as many sig figs as the value with the fewest.",
   },
 ];
 
@@ -47,16 +47,16 @@ export function MathematicalOperationRules() {
          {/* Heading */}
         <div className="mb-8 text-center">
           <span className="mb-3 inline-block rounded-full bg-[#eaf3fc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
-            Calculation Guide
+            MATH WITH SIG FIGS
           </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
-            Significant Figures Rules in Calculations
+            Significant Figures Rules for Calculations
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
-            Learn how significant figures work in addition, subtraction,
-            multiplication, and division.
+            Addition and subtraction work one way; multiplication and division
+            work another. Here is the quick version of both sets.
           </p>
         </div>
 

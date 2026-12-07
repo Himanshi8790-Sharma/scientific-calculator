@@ -4,36 +4,36 @@ const rules = [
   {
     no: "01",
     rule: "Non-zero digits",
-    example: "456",
-    explanation: "All non-zero digits are significant.",
-    count: "3",
+    example: "6359",
+    explanation: "Each non-zero digit counts.",
+    count: "4",
   },
   {
     no: "02",
     rule: "Captive zeros",
-    example: "1005",
-    explanation: "Zeros between non-zero digits are significant.",
-    count: "4",
+    example: "3.0071",
+    explanation: "Zeros between non-zero digits count.",
+    count: "5",
   },
   {
     no: "03",
     rule: "Leading zeros",
-    example: "0.0045",
-    explanation: "Zeros before the first non-zero digit are not significant.",
+    example: "0.0082",
+    explanation: "Zeros before the first non-zero digit do not count.",
     count: "2",
   },
   {
     no: "04",
     rule: "Trailing decimal zeros",
-    example: "12.300",
-    explanation: "Zeros at the end of a decimal number are significant.",
-    count: "5",
+    example: "8.500",
+    explanation: "Closing zeros after a decimal point count.",
+    count: "4",
   },
   {
     no: "05",
     rule: "Trailing zeros in whole numbers",
-    example: "1500",
-    explanation: "Trailing zeros in whole numbers without a decimal point are ambiguous.",
+    example: "3200",
+    explanation: "Zeros without a decimal point may or may not count.",
     count: "Ambiguous",
   },
 ];
@@ -46,7 +46,7 @@ export function SignificantRulesChart() {
         {/* Heading */}
         <div className="mb-8 text-center">
           <span className="mb-3 inline-block rounded-full bg-[#eaf3fc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
-            Quick Reference Chart
+            HANDY CHEAT SHEET
           </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
@@ -54,8 +54,7 @@ export function SignificantRulesChart() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
-            Use this quick reference chart to understand how each rule
-            determines the number of significant figures.
+            Keep this table nearby when you need to check any of the significant figures rules in a hurry.
           </p>
         </div>
 
@@ -67,7 +66,7 @@ export function SignificantRulesChart() {
             <div className="col-span-1">No.</div>
             <div className="col-span-3">Rule</div>
             <div className="col-span-2">Example</div>
-            <div className="col-span-4">Explanation</div>
+            <div className="col-span-4">What It Means</div>
             <div className="col-span-2">Result</div>
           </div>
 
@@ -129,9 +128,9 @@ export function SignificantRulesChart() {
         <div className="mt-5 flex gap-3 rounded-xl border border-[#dce5ed] bg-[#f4f8fc] p-4">
           <span className="text-lg">💡</span>
           <p className="text-sm leading-6 text-[#607184]">
-            <strong className="text-[#142c44]">Remember:</strong> When trailing
-            zeros in whole numbers are ambiguous, scientific notation can
-            clarify the intended precision.
+            <strong className="text-[#142c44]">Tip:</strong> If a whole number
+            ends in zeros, use scientific notation or add a decimal point (3200.)
+            to make your precision clear.
           </p>
         </div>
 

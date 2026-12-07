@@ -18,21 +18,22 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
         {/* Label */}
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#dce5ed] bg-white px-3 py-1 shadow-sm">
           <span className="h-2 w-2 rounded-full bg-[#2f75bd]" />
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2472ae]">
-            Sig Fig Learning Guide
-          </span>
-        </div>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2472ae]">
+              SIG FIG RULES MADE EASY
+            </span>
+          </div>
 
-        {/* Heading */}
-        <h1 className="max-w-4xl text-2xl font-bold leading-tight tracking-tight text-[#102e50] sm:text-3xl lg:text-[36px]">
-          Significant Figures Rules: Complete Guide With Examples
-        </h1>
+          {/* Heading */}
+          <h1 className="max-w-4xl text-2xl font-bold leading-tight tracking-tight text-[#102e50] sm:text-3xl lg:text-[36px]">
+            Significant Figures Rules Made Simple, With Clear Examples
+          </h1>
 
-        {/* Description */}
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-[#607184] sm:text-base">
-          Understand the essential rules of significant figures, learn
-          rounding methods, and solve calculations with simple examples.
-        </p>
+          {/* Description */}
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#607184] sm:text-base">
+            Gain a perfect understanding of the Significant Figures rules, and
+            familiarise yourself with actual rounding and take some short examples
+            you will be able to follow in mere seconds.
+          </p>
 
         {/* Quick Example Card */}
         <div className="mt-5 overflow-hidden rounded-2xl border border-[#dce5ed] bg-white shadow-[0_8px_25px_rgba(16,46,80,0.06)]">
@@ -63,11 +64,11 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
               </p>
 
               <p className="mt-1.5 font-mono text-2xl font-bold tracking-tight text-[#102e50] sm:text-3xl">
-                0.004560
+                0.03070
               </p>
 
               <p className="mt-1 text-[11px] leading-5 text-[#607184]">
-                Leading zeros are not significant.
+                The zeros preceding 3 are placeholders marking the decimal point.
               </p>
             </div>
 
@@ -100,12 +101,12 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
           <div className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-[#e8eef4] bg-[#f8fbfe] px-4 py-2.5 sm:px-5">
             <span className="flex items-center gap-2 text-[11px] font-medium text-[#607184]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#2f75bd]" />
-              4 significant digits
+              3, 0, 7, and 0 are counted
             </span>
 
             <span className="flex items-center gap-2 text-[11px] font-medium text-[#607184]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#2f75bd]" />
-              Trailing zero is significant
+              The final zero counts because of the decimal point
             </span>
           </div>
         </div>
@@ -132,7 +133,7 @@ export function RulesHeroSection({ go }: RulesHeroSectionProps) {
               onClick={() => go("home")}
             className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#174f84] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#174f84]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#102e50] hover:shadow-lg"
           >
-            Try Calculator
+            Open Calculator
             <span>↗</span>
           </button>
 

@@ -6,6 +6,13 @@ interface FaqItem {
   answer: string;
 }
 
+interface FaqSectionProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  items?: FaqItem[];
+}
+
 const faqData: FaqItem[] = [
   {
     question: "How many significant figures are in 0.008030?",
@@ -29,7 +36,12 @@ const faqData: FaqItem[] = [
   },
 ];
 
-export function FaqSection() {
+export function FaqSection({
+  badge = "COMMON QUESTIONS",
+  title = "Frequently Asked Questions",
+  subtitle = "Quick answers to common questions about significant figures and measurement precision.",
+  items = faqData,
+}: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleIndex = (index: number) => {
@@ -43,22 +55,23 @@ export function FaqSection() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="eyebrow mx-auto mb-2.5">
             <Icon name="info" size={12} />
-            <span>COMMON QUESTIONS</span>
+            <span>{badge}</span>
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#0a2b4b] sm:text-3xl lg:text-4xl">
-            Frequently Asked Questions
+            {title}
           </h2>
 
-          <p className="mt-2 text-sm text-slate-500 sm:text-base">
-            Quick answers to common questions about significant figures and
-            measurement precision.
-          </p>
+          {subtitle && (
+            <p className="mt-2 text-sm text-slate-500 sm:text-base">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         {/* FAQ Accordion */}
         <div className="mt-10 space-y-3.5">
-          {faqData.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (

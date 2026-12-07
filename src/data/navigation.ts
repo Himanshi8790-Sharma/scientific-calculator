@@ -5,7 +5,7 @@
 // export const pageTitles: Record<Page, string> = {
 //   home: "Sig Fig Calculator",
 //   calculator: "Significant Figures Calculator",
-//   rules: "Significant Figures Rules",
+//   rules: "Significant Figures Rules Explained With Easy Examples",
 //   examples: "Worked Examples",
 //   "how-it-works": "How It Works",
 //   about: "About Us",
@@ -50,7 +50,7 @@ import type { NavItem, Page } from "../types";
 export const pageTitles: Record<Page, string> = {
   home: "Sig Fig Calculator",
   calculator: "Significant Figures Calculator",
-  rules: "Significant Figures Rules",
+  rules: "Significant Figures Rules Explained With Easy Examples",
   examples: "Worked Examples",
   "significant-figures-rounding": "Significant Figures Rounding Guide",
   "scientific-notation": "Scientific Notation Guide",
@@ -78,6 +78,12 @@ export const navItems: NavItem[] = [
   { label: "FAQ", page: "faq" },
   { label: "Contact", page: "contact" },
 ];
+
+export const pageDescriptions: Partial<Record<Page, string>> = {
+  home: "Use our free sig fig calculator to count, round, and calculate significant figures with clear step-by-step explanations. No sign-up needed.",
+  rules:
+    "Learn significant figures rules with easy examples. See rules for significant figures in addition and multiplication, plus a chart and common mistakes.",
+};
 
 export const guideItems = [
   { label: "Significant Figures Rules", page: "rules" as Page },

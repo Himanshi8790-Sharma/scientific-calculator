@@ -4,9 +4,9 @@ const basicRules = [
   {
     number: "01",
     title: "Non-zero digits",
-    example: "456",
-    description: "All non-zero digits are significant.",
-    result: "3 Significant Figures",
+    example: "7284",
+    description: "Every digit from 1 to 9 is counted, wherever it sits.",
+    result: "4 Significant Figures",
     color: "blue",
     bg: "bg-[#eef6ff]",
     badge: "bg-[#dceeff] text-[#2472bd]",
@@ -15,8 +15,8 @@ const basicRules = [
   {
     number: "02",
     title: "Captive zeros",
-    example: "1005",
-    description: "Zeros between non-zero digits count.",
+    example: "20.08",
+    description: "A zero trapped between two non-zero digits is counted.",
     result: "4 Significant Figures",
     color: "green",
     bg: "bg-[#eafbf3]",
@@ -26,8 +26,8 @@ const basicRules = [
   {
     number: "03",
     title: "Leading zeros",
-    example: "0.0045",
-    description: "Zeros before the first non-zero digit don't count.",
+    example: "0.00093",
+    description: "Zeros that sit in front of the first non-zero digit are ignored.",
     result: "2 Significant Figures",
     color: "orange",
     bg: "bg-[#fff7e9]",
@@ -37,8 +37,8 @@ const basicRules = [
   {
     number: "04",
     title: "Trailing decimal zeros",
-    example: "12.300",
-    description: "Ending zeros after a decimal count.",
+    example: "5.2000",
+    description: "Zeros at the end of a number with a decimal point show measured precision.",
     result: "5 Significant Figures",
     bg: "bg-[#f4f0ff]",
     badge: "bg-[#e8ddff] text-[#8960d8]",
@@ -47,9 +47,9 @@ const basicRules = [
   {
     number: "05",
     title: "Trailing zeros in whole numbers",
-    example: "1500",
+    example: "7400",
     description:
-      "Without additional notation, the precision of trailing zeros may be unclear.",
+      "With no decimal point, it is not clear if the zeros were measured or are just filling space. Write 7.4 × 10³ for 2 figures or 7.400 × 10³ for 4 figures.",
     result: "",
     bg: "bg-[#fff0f1]",
     badge: "bg-[#ffe0e3] text-[#e45c70]",
@@ -67,15 +67,15 @@ export function BasicRules() {
            {/* Heading */}
         <div className="mb-8 text-center">
           <span className="mb-3 inline-block rounded-full bg-[#eaf3fc] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#2472ae]">
-             Significant Figures Guide
+             THE FIVE RULES
           </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#142c44] sm:text-3xl">
-           5 Basic Rules of Significant Figures
+           5 Core Rules for Significant Figures
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#607184] sm:text-base">
-            Learn how to identify significant digits using these five simple rules.
+            These rules for significant figures allow you to determine which digits in a measurement are significant, and which are not.
           </p>
         </div>
 

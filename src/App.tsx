@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Page } from "./types";
-import { pageTitles } from "./data/navigation";
+import { pageDescriptions, pageTitles } from "./data/navigation";
 import { Navbar } from "./components/common/Navbar";
 import { Footer } from "./components/common/Footer";
 import { HomePage } from "./pages/HomePage";
@@ -41,7 +41,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${pageTitles[page] || "SigFigLab"} | SigFigLab`;
+    document.title =
+      page === "rules"
+        ? pageTitles.rules
+        : `${pageTitles[page] || "SigFigLab"} | SigFigLab`;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        pageDescriptions[page] ||
+          "Use our free sig fig calculator to count, round, and calculate significant figures with clear step-by-step explanations. No sign-up needed.",
+      );
+    }
   }, [page]);
 
   const renderContent = () => {

@@ -29,21 +29,21 @@ export function RulesCTA({ go }: RulesCTAProps) {
         {/* Label */}
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium tracking-wide text-blue-100">
           <Icon name="spark" size={13} />
-          <span>Practice what you learned</span>
+          <span>TEST YOURSELF</span>
         </div>
 
         {/* Heading */}
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Know the rules.
+          Learned the Rules?
           <br />
-          Now put them to work.
+          Now Try Them Out.
         </h2>
 
         {/* Description */}
         <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-blue-100/75">
-          Test your understanding with real numbers. Use the interactive
-          calculator to count significant figures, round measurements, and
-          explore scientific notation.
+          Enter any number in our interactive calculator to count significant
+          figures, round to the precision you need, and check your work in
+          scientific notation.
         </p>
 
         {/* CTA Button */}
@@ -53,7 +53,7 @@ export function RulesCTA({ go }: RulesCTAProps) {
         >
           <Icon name="calculator" size={16} />
 
-          <span>Try the calculator</span>
+          <span>Try the Calculator</span>
 
           <span className="transition-transform duration-300 group-hover:translate-x-1">
             <Icon name="arrow" size={16} />
@@ -61,28 +61,28 @@ export function RulesCTA({ go }: RulesCTAProps) {
         </button>
 
         {/* Features */}
-        {/* <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-blue-100/70">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-blue-100/70">
 
           <span className="flex items-center gap-2">
             <Icon name="check" size={13} />
-            Understand significant figures
+            Learn the rules
           </span>
 
           <span className="hidden h-1 w-1 rounded-full bg-white/30 sm:block" />
 
           <span className="flex items-center gap-2">
             <Icon name="check" size={13} />
-            Practice with real numbers
+            Practise with real numbers
           </span>
 
           <span className="hidden h-1 w-1 rounded-full bg-white/30 sm:block" />
 
           <span className="flex items-center gap-2">
             <Icon name="check" size={13} />
-            Build calculation confidence
+            Calculate with confidence
           </span>
 
-        </div> */}
+        </div>
       </div>
     </section>
   );
