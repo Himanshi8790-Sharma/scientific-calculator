@@ -4,19 +4,19 @@ import { AlertCircle, CircleX } from "lucide-react";
 const mistakes = [
   {
     title: "Using Significant Figures for Addition",
-    desc: "Addition and subtraction obey decimal place rules, rather than the fewest significant figures rules.",
+    desc: "Addition and subtraction obey decimal place rules, rather than fewest significant figures rules.",
   },
   {
     title: "Using Decimal Places when Multiplying",
-    desc: "Multiplication and division follow the fewest significant figures rule, not decimal places.",
+    desc: "The rule for multiplication and division is the fewest significant figures, not the decimal places.",
   },
   {
     title: "Rounding Figures Too Early",
-    desc: "Do not round during intermediate calculations. Record additional digits and round only the final answer.",
+    desc: "Do not round in between calculations. Record additional digits and round only the final answer.",
   },
   {
     title: "Ignoring Exact Numbers",
-    desc: "Counted or defined numbers have unlimited significant figures and do not affect the rounding of the final answer.",
+    desc: "If there are any counted or defined numbers, they will have unlimited significant places and will not change the answer of the rounding.",
   },
 ];
 
@@ -30,7 +30,7 @@ export function ArithmeticMistakesFold() {
             Avoid These Errors
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Common Mistakes When Using Significant Figures in Calculations
+            Common Mistakes While Using Significant Figures in Calculations
           </h2>
         </div>
 
