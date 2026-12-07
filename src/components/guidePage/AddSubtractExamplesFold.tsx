@@ -9,15 +9,15 @@ interface AddSubtractExamplesFoldProps {
 const operations = [
   {
     type: "Addition",
-    expression: "12.1 + 1.72",
-    result: "13.8",
-    note: "Rounded to one decimal place.",
+    expression: "25.4 + 3.762",
+    result: "29.2",
+    note: "25.4 + 3.762 = 29.162, which rounds to 29.2 (one decimal place).",
   },
   {
     type: "Subtraction",
-    expression: "15.6 − 2.34",
-    result: "13.3",
-    note: "Rounded to one decimal place.",
+    expression: "40.18 − 6.8",
+    result: "33.4",
+    note: "40.18 − 6.8 = 33.38, which rounds to 33.4 (one decimal place).",
   },
 ];
 
@@ -28,13 +28,13 @@ export function AddSubtractExamplesFold({ go }: AddSubtractExamplesFoldProps) {
         {/* Heading */}
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891]">
-            Decimal Precision
+            Addition &amp; Subtraction Examples
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Addition &amp; Subtraction Examples
+            Addition and Subtraction: Match the Decimal Places
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            Round the result to match the measurement with the fewest decimal places.
+            Here the answer goes after the number that has the least decimal places because your result is only as precise as your least precise measure.
           </p>
         </div>
 

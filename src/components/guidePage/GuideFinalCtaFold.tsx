@@ -26,15 +26,15 @@ export function GuideFinalCtaFold({ go }: GuideFinalCtaFoldProps) {
       </span>
 
       <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
-        Ready to Check Your
-        <span className="block text-blue-200 sm:inline sm:pl-2">
-          Significant Figures?
+        Ready to Practice{" "}
+        <span className="block text-blue-200 sm:inline">
+          Significant Figures Examples?
         </span>
       </h2>
 
       <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100/80 sm:text-base">
-        Count, round and verify significant figures with ease.
-        Get clear results and understand every calculation.
+        Check any number, round it correctly, and see the reasoning behind
+        every answer.
       </p>
 
       <div className="mt-7 flex justify-center">

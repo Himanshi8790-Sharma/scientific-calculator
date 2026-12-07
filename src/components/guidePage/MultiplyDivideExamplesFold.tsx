@@ -13,13 +13,13 @@ export function MultiplyDivideExamplesFold({ go }: MultiplyDivideExamplesFoldPro
         {/* Heading */}
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-[#edf5fc] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891]">
-            Significant Digit Count
+            Multiplication &amp; Division Examples
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Multiplication &amp; Division Examples
+            Multiplication and Division: Match the Sig Figs
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            Round the result to match the input value with the fewest significant figures.
+            Count the number of significant figures in each and round the answer to the lowest count.
           </p>
         </div>
 
@@ -31,21 +31,21 @@ export function MultiplyDivideExamplesFold({ go }: MultiplyDivideExamplesFoldPro
               Multiplication
             </p>
             <p className="mt-2 font-mono text-2xl sm:text-3xl font-bold text-[#0a2b4b]">
-              2.5 × 3.42
+              4.6 × 2.318
             </p>
 
             <div className="mt-5 space-y-2.5">
               <div className="flex items-center justify-between rounded-xl border border-[#e4ebf2] bg-white px-4 py-2.5 text-sm">
                 <span className="text-[#607184]">Unrounded result</span>
                 <span className="font-mono font-semibold text-[#102e50]">
-                  8.55
+                  10.6628
                 </span>
               </div>
 
               <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-[#effaf3] px-4 py-2.5 text-sm">
                 <span className="font-medium text-[#166534]">Final answer</span>
                 <span className="font-mono text-xl font-bold text-[#15803d]">
-                  8.6
+                  11
                 </span>
               </div>
             </div>
@@ -59,7 +59,7 @@ export function MultiplyDivideExamplesFold({ go }: MultiplyDivideExamplesFoldPro
               Division
             </p>
             <p className="mt-2 font-mono text-2xl sm:text-3xl font-bold text-[#0a2b4b]">
-              12.0 ÷ 4.0
+              9.60 ÷ 3.2
             </p>
 
             <div className="mt-5 flex items-center justify-between rounded-xl border border-emerald-200 bg-[#effaf3] px-4 py-2.5 text-sm">
@@ -70,8 +70,7 @@ export function MultiplyDivideExamplesFold({ go }: MultiplyDivideExamplesFoldPro
             </div>
 
             <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#607184]">
-              In multiplication and division, the final answer is rounded to
-              match the input value with the fewest significant figures.
+              9.60 has 3 sig figs, and 3.2 has 2, so the answer keeps 2: 3.0.
             </p>
           </div>
         </div>

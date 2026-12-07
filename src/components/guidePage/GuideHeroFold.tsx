@@ -24,12 +24,13 @@ export function GuideHeroFold({ go }: GuideHeroFoldProps) {
           </div>
 
           <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0a2b4b]">
-            Significant Figures Examples
+            Examples of Significant Figures Made Simple
           </h2>
 
           <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#607184]">
-            Learn how to identify, count, and round significant figures with
-            simple examples and step-by-step explanations.
+            Good examples of significant figures are more effective than lengthy
+            definitions. This Guide shows you how to count, round, and make
+            calculations from short problems with clear answers.
           </p>
 
           {/* Action Buttons */}
@@ -60,17 +61,18 @@ export function GuideHeroFold({ go }: GuideHeroFoldProps) {
                 Quick Example
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#e2f9ea] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803d]">
-                <CheckCircle2 size={12} />4 Significant Figures
+                <CheckCircle2 size={12} />3 Significant Figures
               </span>
             </div>
 
             <p className="mt-2 font-mono text-xl sm:text-2xl font-bold text-[#159765]">
-              0.004560 = 4 SF
+              0.00720 = 3 SF
             </p>
 
             <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#607184]">
-              Leading zeros are not significant, but the final zero after the
-              decimal digits is significant.
+              The zeros before 7 only show the decimal position, so they
+              don&apos;t count. The last zero is put after the decimal point and
+              is counted.
             </p>
           </div>
         </div>

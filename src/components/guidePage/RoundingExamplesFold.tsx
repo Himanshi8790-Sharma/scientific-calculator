@@ -8,22 +8,22 @@ interface RoundingExamplesFoldProps {
 
 const roundingExamples = [
   {
-    title: "Example 1: Round 45.678 to 3 significant figures",
-    original: "45.678",
-    rounded: "45.7",
-    note: "The fourth significant digit is 7, so the third digit rounds up.",
+    title: "Example 1: Round 8.4763 to 3 significant figures",
+    original: "8.4763",
+    rounded: "8.48",
+    note: "The 4th Digit is 6, (7) is transformed into 8.",
   },
   {
-    title: "Example 2: Round 0.006789 to 2 significant figures",
-    original: "0.006789",
-    rounded: "0.0068",
-    note: "Ignore leading zeros; the third significant digit is 8, so 7 rounds up to 8.",
+    title: "Example 2: Round 0.0052149 to 2 significant figures",
+    original: "0.0052149",
+    rounded: "0.0052",
+    note: "The next digit is 1 which remains the same.",
   },
   {
-    title: "Example 3: Round 12345 to 3 significant figures",
-    original: "12345",
-    rounded: "1.23 × 10⁴",
-    note: "Scientific notation makes the precision unambiguous.",
+    title: "Example 3: Round 48,762 to 2 significant figures",
+    original: "48,762",
+    rounded: "4.9 × 10⁴",
+    note: "The next digit is 7, so 8 rounds up to 9, and scientific notation retains the precision.",
   },
 ];
 
@@ -35,13 +35,13 @@ export function RoundingExamplesFold({ go }: RoundingExamplesFoldProps) {
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-[#edf5fc] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <RefreshCw size={13} />
-            Rounding Practice
+            Rounding Significant Figures Examples
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Rounding Significant Figures Examples
+            Rounding Significant Figures: Worked Examples
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            See how the decision digit determines whether to round up or keep the last kept digit unchanged.
+            Look at the digit right after your last kept digit. If it is 5 or more, round up. If it is 4 or less, leave the kept digit alone.
           </p>
         </div>
 

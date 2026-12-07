@@ -9,27 +9,27 @@ interface CountingExamplesFoldProps {
 const countingExamples = [
   {
     label: "Example 1",
-    number: "456.78",
+    number: "7284.6",
     badge: "5 Significant Figures",
-    note: "All five digits are significant.",
+    note: "Every non-zero digit counts, so all five digits are significant.",
   },
   {
     label: "Example 2",
-    number: "0.00450",
+    number: "0.000390",
     badge: "3 Significant Figures",
-    note: "Leading zeros are not significant.",
+    note: "The zeros before 3 only hold the decimal place, but the final zero after 9 counts.",
   },
   {
     label: "Example 3",
-    number: "1005",
-    badge: "4 Significant Figures",
-    note: "Zeros between non-zero digits count.",
+    number: "20075",
+    badge: "5 Significant Figures",
+    note: "The zeros sitting between non-zero digits are always significant.",
   },
   {
     label: "Example 4",
-    number: "12.300",
-    badge: "5 Significant Figures",
-    note: "Trailing decimal zeros are significant.",
+    number: "64.2000",
+    badge: "6 Significant Figures",
+    note: "Trailing zeros written after a decimal point show measured precision, so they count.",
   },
 ];
 
@@ -41,13 +41,13 @@ export function CountingExamplesFold({ go }: CountingExamplesFoldProps) {
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <Hash size={13} />
-            Counting Rules
+            Counting Significant Figures Examples
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
             Counting Significant Figures Examples
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            Practice recognizing non-zero digits, captive zeros, leading zeros, and trailing decimal zeros.
+            Work through these examples of significant figures to spot non-zero digits, sandwiched zeros, leading zeros, and trailing zeros after a decimal point.
           </p>
         </div>
 

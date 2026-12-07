@@ -42,8 +42,8 @@ export default function App() {
 
   useEffect(() => {
     document.title =
-      page === "rules"
-        ? pageTitles.rules
+      page === "rules" || page === "examples"
+        ? pageTitles[page]
         : `${pageTitles[page] || "SigFigLab"} | SigFigLab`;
 
     const metaDesc = document.querySelector('meta[name="description"]');

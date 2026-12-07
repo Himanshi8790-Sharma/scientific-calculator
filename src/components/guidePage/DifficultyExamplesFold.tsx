@@ -5,23 +5,23 @@ const difficultyLevels = [
   {
     level: "Easy",
     badgeStyle: "border-emerald-200 bg-[#e2f9ea] text-[#15803d]",
-    title: "Basic Examples",
-    examples: "456, 0.0050, 12.30",
+    title: "Counting digits",
+    examples: "812 → 3 · 0.0060 → 2 · 15.40 → 4",
     focus: "Counting digits",
   },
   {
     level: "Medium",
     badgeStyle: "border-amber-200 bg-amber-50 text-amber-800",
-    title: "Intermediate",
-    examples: "45.678, 2.5 × 3.42",
-    focus: "Rounding and calculations",
+    title: "Rounding and basic calculations",
+    examples: "Round 63.489 to 3 sig figs → 63.5 · 3.2 × 1.45 = 4.64 → 4.6",
+    focus: "Rounding and basic calculations",
   },
   {
     level: "Advanced",
     badgeStyle: "border-rose-200 bg-rose-50 text-rose-700",
-    title: "Complex Examples",
-    examples: "Scientific notation and multi-step operations",
-    focus: "Combined calculations",
+    title: "Scientific notation and multi-step",
+    examples: "(2.5 × 10⁴) × (3.2 × 10⁻²) → 8.0 × 10² · (12.5 + 3.75) × 2.4 → 39",
+    focus: "Scientific notation and multi-step",
   },
 ];
 
@@ -33,13 +33,13 @@ export function DifficultyExamplesFold() {
         <div className="mb-8 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-[#edf5fc] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <Layers size={13} />
-            Progressive Practice
+            Significant Figures Examples with Answers (by Difficulty)
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
             Significant Figures Examples by Difficulty
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#607184]">
-            Start with fundamental digit counting and progress to multi-step scientific calculations.
+            Attempt each problem once, before checking the answer.
           </p>
         </div>
 

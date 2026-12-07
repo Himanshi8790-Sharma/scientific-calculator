@@ -17,6 +17,29 @@ interface ExamplesPageProps {
   go: (p: Page) => void;
 }
 
+const examplesFaqItems = [
+  {
+    question: "How many significant figures are in 100.0?",
+    answer:
+      "Four. The decimal point indicates that there were two zeros at the end that were measured.",
+  },
+  {
+    question: "Are trailing zeros always significant?",
+    answer:
+      "No. They count if there is a decimal point (3 in 2.50). Normally, they do not without one, as in 2500.",
+  },
+  {
+    question: "What is the easiest way to round to significant figures?",
+    answer:
+      "Look after the end of the last valued digit. Round: if 5 or more, round up or leave alone if less than 5. If the result does contain any zeros, then use scientific notation.",
+  },
+  {
+    question: "What are exact numbers?",
+    answer:
+      "Counted or defined values such as 12 eggs or 100 cm = 1 m. They have unlimited significant figures and never limit your answer.",
+  },
+];
+
 export function ExamplesPage({ go }: ExamplesPageProps) {
   return (
     <main className="bg-white">
@@ -48,8 +71,7 @@ export function ExamplesPage({ go }: ExamplesPageProps) {
       <RelatedResourcesFold go={go} />
 
       {/* Fold 10: FAQ */}
-      
-            <FaqSection />
+      <FaqSection items={examplesFaqItems} />
 
       {/* Fold 11: Final CTA */}
       <GuideFinalCtaFold go={go} />
