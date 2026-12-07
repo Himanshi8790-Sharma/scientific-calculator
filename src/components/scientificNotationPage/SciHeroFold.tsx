@@ -35,16 +35,15 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891] shadow-2xs">
               <Atom size={13} />
-              Learning Resource · Scientific Notation
+              LEARNING RESOURCE · SCIENTIFIC NOTATION
             </span>
 
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight tracking-tight text-[#0a2b4b]">
-              Scientific Notation: A Simple Guide to Writing Large and Small Numbers
+              Scientific Notation: Understanding Large and Small Numbers
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Learn how to convert numbers into scientific notation, understand
-              powers of 10, and solve examples step by step.
+              Learn how to express very large and very small numbers using powers of 10, understand the standard format, and solve examples with ease.
             </p>
 
             {/* Formula Box */}
@@ -97,7 +96,7 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
                 </h2>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {["950104", "4500000", "0.00032"].map((preset) => (
+                {["725000", "3600000", "0.00045"].map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -163,6 +162,10 @@ export function SciHeroFold({ go }: SciHeroFoldProps) {
                 </div>
               )}
             </div>
+         
+         <p className="mt-4 text-xs sm:text-sm text-[#607184] text-center">
+  <span className="font-semibold text-[#174f84]">Note:</span> Keep the converter values and result aligned in the same clean, minimal style as the reference.
+</p>
           </div>
         </div>
       </div>

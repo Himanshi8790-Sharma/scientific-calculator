@@ -3,10 +3,10 @@ import { ArrowDown } from "lucide-react";
 import { SectionHeading } from "../common/SectionHeading";
 
 const moreExamples = [
-  { standard: "72,000", scientific: "7.2 × 10⁴" },
-  { standard: "890,000", scientific: "8.9 × 10⁵" },
-  { standard: "0.0056", scientific: "5.6 × 10⁻³" },
-  { standard: "0.00045", scientific: "4.5 × 10⁻⁴" },
+  { standard: "350,000", scientific: "3.5 × 10⁵" },
+  { standard: "920,000", scientific: "9.2 × 10⁵" },
+  { standard: "0.0081", scientific: "8.1 × 10⁻³" },
+  { standard: "0.00063", scientific: "6.3 × 10⁻⁴" },
 ];
 
 export function SciExamplesFold() {
@@ -30,8 +30,7 @@ export function SciExamplesFold() {
         <SectionHeading
           badge="Scientific Notation Examples"
           title="Scientific Notation Examples"
-          description="Scientific notation can represent both large and small numbers. Here
-            are some simple examples to help you understand how it works."
+          description="Use scientific notation to make numbers easier to understand and easier to write large and small numbers."
         />
         
 
@@ -42,11 +41,11 @@ export function SciExamplesFold() {
               Large Number
             </span>
             <p className="mt-4 font-mono text-2xl sm:text-3xl font-bold text-[#0a2b4b]">
-              4500000
+              6800000
             </p>
             <div className="my-4 border-t border-slate-100" />
             <p className="font-mono text-2xl sm:text-3xl font-bold text-[#15803d]">
-              4.5 × 10⁶
+              6.8 × 10⁶
             </p>
             <p className="mt-1.5 text-xs sm:text-sm text-[#607184]">
               Decimal moves 6 places left.
@@ -58,11 +57,11 @@ export function SciExamplesFold() {
               Small Number
             </span>
             <p className="mt-4 font-mono text-2xl sm:text-3xl font-bold text-[#0a2b4b]">
-              0.00032
+              0.00057
             </p>
             <div className="my-4 border-t border-slate-100" />
             <p className="font-mono text-2xl sm:text-3xl font-bold text-[#174f84]">
-              3.2 × 10⁻⁴
+              5.7 × 10⁻⁴
             </p>
             <p className="mt-1.5 text-xs sm:text-sm text-[#607184]">
               Decimal moves 4 places right.

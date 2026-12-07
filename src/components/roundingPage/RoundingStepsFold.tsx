@@ -4,22 +4,22 @@ const steps = [
   {
     step: "1",
     title: "Identify Significant Digits",
-    highlight: "45.678",
-    detail: "Select the first three meaningful digits: 4, 5, 6.",
+    highlight: "72.846",
+    detail: "Select the first three significant digits: 7, 2, 8.",
     accent: "text-[#0a2b4b] bg-[#f4f8fc] border-[#dce5ed]",
   },
   {
     step: "2",
     title: "Check the Next Digit",
-    highlight: "7",
-    detail: "Since 7 is greater than or equal to 5, increase the last selected digit.",
+    highlight: "4",
+    detail: "Since 4 is less than 5, keep the last selected digit unchanged.",
     accent: "text-amber-800 bg-amber-50 border-amber-200",
   },
   {
     step: "3",
     title: "Write the Final Answer",
-    highlight: "45.7",
-    detail: "Final result – 3 significant figures",
+    highlight: "72.8",
+    detail: "Final result – 3 significant figures.",
     accent: "text-[#15803d] bg-[#effaf3] border-[#c6f0d3]",
   },
 ];
@@ -33,8 +33,11 @@ export function RoundingStepsFold() {
             Step-by-Step Method
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            How to Round to Significant Figures
+            How to Round to Significant Figures?
           </h2>
+          <p className="mt-2.5 text-sm sm:text-base text-[#607184]">
+            Follow these three simple steps to round numbers accurately.
+          </p>
         </div>
 
         {/* 3-Column Classic Progression */}

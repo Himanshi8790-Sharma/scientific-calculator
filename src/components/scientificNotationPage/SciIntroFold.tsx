@@ -1,9 +1,9 @@
 import React from "react";
 
 const parts = [
-  { value: "4.5", label: "Coefficient", hint: "Between 1 and 10" },
+  { value: "7.2", label: "Coefficient", hint: "Between 1 and 10" },
   { value: "10", label: "Base", hint: "Power of ten" },
-  { value: "6", label: "Exponent", hint: "Places decimal moved" },
+  { value: "6", label: "Exponent", hint: "Decimal places moved" },
 ];
 
 export function SciIntroFold() {
@@ -16,16 +16,14 @@ export function SciIntroFold() {
           </h2>
 
           <p className="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-[#607184]">
-            Scientific notation is a simple way to write very large or very
-            small numbers using powers of 10. Instead of writing many zeros, you
-            can express a number in a shorter and easier format.
+            The exponents of 10 are used in a simple manner to represent very small and very large numbers, this is called scientific notation. It helps to read, write and calculate long numbers.
           </p>
 
           {/* Equation Showcase */}
           <div className="mt-7 rounded-2xl border border-[#dce5ed] bg-white px-6 py-7 text-center shadow-2xs">
             <p className="font-mono text-2xl sm:text-4xl font-bold tracking-tight text-[#0a2b4b]">
-              4,500,000 ={" "}
-              <span className="text-[#174f84]">4.5 × 10⁶</span>
+              7,200,000 ={" "}
+              <span className="text-[#174f84]">7.2 × 10⁶</span>
             </p>
             <p className="mt-2 text-xs sm:text-sm text-[#607184]">
               A large number written in scientific notation

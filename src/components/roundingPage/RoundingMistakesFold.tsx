@@ -3,20 +3,20 @@ import { AlertCircle, CircleX } from "lucide-react";
 
 const mistakes = [
   {
-    title: "Counting Leading Zeros",
-    desc: "Leading zeros are not significant digits.",
+    title: "Miscounting Leading Zeros",
+    desc: "Assuming zeros at the beginning of a number are significant.",
   },
   {
-    title: "Ignoring the Next Digit",
-    desc: "Always check the digit after the last required significant figure.",
+    title: "Overlooking the Next Digit",
+    desc: "Rounding a number without checking the digit that follows.",
   },
   {
-    title: "Confusing Decimal Places",
-    desc: "Significant figures and decimal places are different concepts.",
+    title: "Mixing Up Decimal Places and Significant Figures",
+    desc: "Treating decimal places and significant figures as the same thing.",
   },
   {
-    title: "Rounding Too Early",
-    desc: "Keep extra digits during intermediate calculations.",
+    title: "Rounding Numbers Too Soon",
+    desc: "Removing extra digits before completing all calculation steps.",
   },
 ];
 
@@ -30,7 +30,7 @@ export function RoundingMistakesFold() {
             Watch Out For
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Common Mistakes in Significant Figures Rounding
+            Common Rounding Errors to Watch Out For
           </h2>
         </div>
 

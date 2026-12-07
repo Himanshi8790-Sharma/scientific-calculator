@@ -6,30 +6,30 @@ const numberTypes = [
   {
     icon: Hash,
     title: "Whole Numbers",
-    original: "45678",
+    original: "58246",
     precision: "3 significant figures",
-    result: "45700",
+    result: "58200",
   },
   {
     icon: Calculator,
     title: "Decimals",
-    original: "12.678",
+    original: "36.849",
     precision: "3 significant figures",
-    result: "12.7",
+    result: "36.8",
   },
   {
     icon: Divide,
     title: "Leading Zeros",
-    original: "0.003456",
+    original: "0.007284",
     precision: "2 significant figures",
-    result: "0.0035",
+    result: "0.0073",
   },
   {
     icon: Sigma,
     title: "Scientific Notation",
-    original: "4.567 × 10⁵",
+    original: "6.384 × 10⁴",
     precision: "3 significant figures",
-    result: "4.57 × 10⁵",
+    result: "6.38 × 10⁴",
   },
 ];
 
@@ -48,9 +48,8 @@ export function RoundingNumberTypesFold() {
         </div> */}
         <SectionHeading
   badge="Different Types of number"
-  title="Rounding Different Types of Numbers"
-  description="Apply the same significant-digit principles across integers,
-            decimals, small measurements, and scientific notation."
+  title="Types of Numbers and How to Round Them"
+  description="Learn how to round different numbers using significant figures."
 />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

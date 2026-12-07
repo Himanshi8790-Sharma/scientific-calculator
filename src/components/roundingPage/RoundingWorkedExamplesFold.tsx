@@ -5,27 +5,27 @@ import { SectionHeading } from "../common/SectionHeading";
 const workedExamples = [
   {
     label: "Example 1",
-    number: "456.78",
+    number: "638.52",
     sigFigs: "3 Significant Figures",
-    answer: "457",
+    answer: "639",
   },
   {
     label: "Example 2",
-    number: "23.456",
+    number: "14.738",
     sigFigs: "4 Significant Figures",
-    answer: "23.46",
+    answer: "14.74",
   },
   {
     label: "Example 3",
-    number: "0.007856",
+    number: "0.006482",
     sigFigs: "2 Significant Figures",
-    answer: "0.0079",
+    answer: "0.0065",
   },
   {
     label: "Example 4",
-    number: "9876",
+    number: "7642",
     sigFigs: "2 Significant Figures",
-    answer: "9.9 × 10³",
+    answer: "7.6 × 10³",
   },
 ];
 
@@ -43,8 +43,8 @@ export function RoundingWorkedExamplesFold() {
         </div> */}
         <SectionHeading
   badge="Rounding Examples"
-  title="Worked Rounding Examples"
-  description=" Practice rounding whole numbers, decimals, and small values step by step."
+  title="Rounding Examples Explained"
+  description="Practice rounding different numbers with simple examples."
 />
 
         {/* 2x2 Cards */}

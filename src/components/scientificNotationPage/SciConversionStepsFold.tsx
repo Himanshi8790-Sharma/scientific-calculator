@@ -5,20 +5,20 @@ import { SectionHeading } from "../common/SectionHeading";
 const steps = [
   {
     step: "Step 1: Write the Number",
-    desc: "Start with the original number, such as 56,000.",
-    badge: "56,000.",
+    desc: "Start with the original number, such as 820,000.",
+    badge: "820,000",
     accent: "bg-[#f4f8fc] text-[#0a2b4b] border-[#dce5ed]",
   },
   {
     step: "Step 2: Move the Decimal Point",
-    desc: "Place the decimal after the first non-zero digit to get 5.6.",
-    badge: "5.6000",
+    desc: "Place the decimal after the first non-zero digit to get 8.2.",
+    badge: "8.20000",
     accent: "bg-[#edf5fc] text-[#174f84] border-blue-200",
   },
   {
     step: "Step 3: Count the Places",
-    desc: "The decimal point moves 4 places to the left.",
-    badge: "4 places left",
+    desc: "The decimal point moves 5 places to the left.",
+    badge: "5 places left",
     accent: "bg-amber-50 text-amber-800 border-amber-200",
     hasLeftArrow: true,
   },
@@ -70,19 +70,21 @@ export function SciConversionStepsFold() {
             </div>
           ))}
 
-          {/* Step 4 Final Result Banner */}
-          <div className="rounded-2xl border border-[#c6f0d3] bg-[#effaf3] p-6 shadow-2xs">
-            <h3 className="text-base sm:text-lg font-bold text-[#166534]">
-              Step 4: Write the Final Answer
-            </h3>
-            <p className="mt-2 font-mono text-2xl sm:text-3xl font-bold text-[#15803d]">
-              56,000 = 5.6 × 10⁴
-            </p>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#166534]">
-              The exponent is positive because the original number is greater
-              than 10.
-            </p>
-          </div>
+         {/* Step 4 Final Result Banner */}
+<div className="rounded-2xl border border-[#c6f0d3] bg-[#effaf3] p-6 shadow-2xs">
+  <h3 className="text-base sm:text-lg font-bold text-[#166534]">
+    Step 4: Write the Final Answer
+  </h3>
+
+  <p className="mt-2 font-mono text-2xl sm:text-3xl font-bold text-[#15803d]">
+    820,000 = 8.2 × 10⁵
+  </p>
+
+  <p className="mt-1.5 text-xs sm:text-sm text-[#166534]">
+    The exponent is positive because the original number is greater
+    than 10.
+  </p>
+</div>
         </div>
       </div>
     </section>

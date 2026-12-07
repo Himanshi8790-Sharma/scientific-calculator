@@ -7,39 +7,39 @@ const roundingRules = [
     icon: ArrowDown,
     iconBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
     title: "Round Down",
-    original: "6.243",
+    original: "7.432",
     precision: "3 significant figures",
-    result: "6.24",
-    badge: "Next digit 3",
+    result: "7.43",
+    badge: "Next digit 2",
     badgeStyle: "bg-[#e2f9ea] text-[#15803d] border-emerald-200",
   },
   {
     icon: ArrowUp,
     iconBg: "bg-blue-50 text-[#174f84] border-blue-200",
     title: "Round Up",
-    original: "8.267",
+    original: "5.678",
     precision: "3 significant figures",
-    result: "8.27",
-    badge: "Next digit 7",
+    result: "5.68",
+    badge: "Next digit 8",
     badgeStyle: "bg-[#e2f9ea] text-[#15803d] border-emerald-200",
   },
   {
     icon: CircleDot,
     iconBg: "bg-amber-50 text-amber-700 border-amber-200",
     title: "Leading Zeros",
-    original: "0.004567",
+    original: "0.003846",
     precision: "2 significant figures",
-    result: "0.0046",
-    badge: "Skip leading zeros",
+    result: "0.0038",
+    badge: "Ignore leading zeros",
     badgeStyle: "bg-amber-50 text-amber-800 border-amber-200",
   },
   {
     icon: RefreshCw,
     iconBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
     title: "Carry Over",
-    original: "9.96",
+    original: "4.998",
     precision: "2 significant figures",
-    result: "10.",
+    result: "5.0",
     badge: "9 carries over",
     badgeStyle: "bg-[#edf5fc] text-[#174f84] border-blue-200",
   },
@@ -58,9 +58,9 @@ export function RoundingRulesFold() {
           </p>
         </div> */}
         <SectionHeading
-  badge="Rounding  Rules "
+  badge="Rounding Rules"
   title="Significant Figures Rounding Rules"
-  description=" Understand the basic rules with simple visual examples."
+  description="Learn the basic rounding rules with easy examples."
 />
 
         {/* 2x2 Cards Grid */}
@@ -115,8 +115,8 @@ export function RoundingRulesFold() {
           <Info size={17} className="mt-0.5 shrink-0 text-[#2f75bd]" />
           <p>
             <strong className="font-semibold text-[#0a2b4b]">Note: </strong>
-            Use scientific notation when trailing zeros need to show the exact
-            precision.
+            Use scientific notation when trailing zeros are needed to show the
+            exact precision.
           </p>
         </div>
       </div>

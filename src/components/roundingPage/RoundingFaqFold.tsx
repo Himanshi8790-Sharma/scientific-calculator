@@ -3,33 +3,25 @@ import { ChevronDown, Info } from "lucide-react";
 
 const roundingFaqs = [
   {
-    question: "1. What is significant figures rounding?",
+    question: "1. How to round to 3 significant figures?",
     answer:
-      "It is the process of simplifying a number while retaining a specified number of meaningful digits.",
+      "Measure the first three digits, then take a further measurement of the fourth digit. If it is 5 or higher, round up the last number that was retained. Otherwise, leave it unchanged. For example, 8.746 becomes 8.75.",
   },
   {
-    question: "2. How do you round to 3 significant figures?",
+    question: "2. Are leading zeros significant figures?",
     answer:
-      "Keep the first three significant digits and check the next digit to decide whether to round up or down.",
-  },
-  {
-    question: "3. Does 5 round up or down?",
-    answer: "In the common school convention, 5 rounds up.",
-  },
-  {
-    question: "4. Are leading zeros significant?",
-    answer: "No, zeros before the first non-zero digit are not significant.",
-  },
-  {
-    question: "5. What is 4567 rounded to 2 significant figures?",
-    answer:
-      "It is 4600, or 4.6 × 10³ to show two significant figures clearly.",
+      "Zeros to the left of the first non-zero digit are NOT significant. For instance, the following numbers have three significant figures: 0.00482.",
   },
   {
     question:
-      "6. What is the difference between significant figures and decimal places?",
+      "3. What is the difference between significant figures and decimal places?",
     answer:
-      "Significant figures count meaningful digits, while decimal places count digits after the decimal point.",
+      "Significant figures count digits that are meaningful in a number and decimal places count digits after the decimal point. For instance, 8.456 rounded to 2 significant figures is 8.5, but the same number rounded to 2 decimal places is 8.46.",
+  },
+  {
+    question: "4. Do I need to round numbers in between calculations?",
+    answer:
+      "It is preferable to retain additional digits in intermediate calculations, and only round to the desired degree of accuracy in the final step. This will minimize rounding error and accuracy.",
   },
 ];
 

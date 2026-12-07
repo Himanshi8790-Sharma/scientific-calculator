@@ -8,7 +8,7 @@ interface RoundingHeroFoldProps {
 }
 
 export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
-  const [sample, setSample] = useState("45.678");
+  const [sample, setSample] = useState("8,746.32");
   const [sigFigs, setSigFigs] = useState(3);
 
   const valid = isValidNumber(sample);
@@ -30,7 +30,7 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891] shadow-2xs">
               <Sparkles size={13} />
-              Learning Guide · Rounding Precision
+              Learning Guide · Rounding Made Easy
             </span>
 
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[44px] font-bold leading-tight tracking-tight text-[#0a2b4b]">
@@ -38,8 +38,9 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Learn how to round numbers to the correct number of significant
-              figures with simple rules and examples.
+              Learn how to round numbers to the correct significant figures with
+              easy rules and clear examples. Make every calculation simple and
+              accurate!
             </p>
 
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -49,7 +50,7 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
               >
                 <Calculator size={17} />
-                <span>Try Calculator</span>
+                <span>Try Rounding Calculator</span>
                 <ArrowRight size={16} />
               </button>
 
@@ -69,7 +70,7 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
             <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#185891]">
-                  Interactive Preview
+                  Live Preview
                 </p>
                 <h2 className="text-base font-bold text-[#0a2b4b]">
                   Rounding Sandbox
@@ -77,7 +78,7 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { label: "45.678", sf: 3 },
+                  { label: "8,746.32", sf: 3 },
                   { label: "0.00450", sf: 2 },
                   { label: "9876", sf: 2 },
                 ].map((preset) => (
@@ -110,7 +111,7 @@ export function RoundingHeroFold({ go }: RoundingHeroFoldProps) {
                   value={sample}
                   onChange={(e) => setSample(e.target.value)}
                   className="mt-0.5 w-full bg-transparent font-mono text-lg font-bold text-[#0a2b4b] outline-none"
-                  placeholder="45.678"
+                  placeholder="8,746.32"
                 />
               </div>
 

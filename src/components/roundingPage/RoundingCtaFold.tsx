@@ -27,15 +27,15 @@ export function RoundingCtaFold({ go }: RoundingCtaFoldProps) {
           </span>
 
           <h2 className="mt-3 text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
-            Ready to Round Numbers
+            Significant Figures –
             <span className="block text-blue-200">
-              With Confidence?
+              On the Go?
             </span>
           </h2>
 
           <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-blue-100/80 sm:text-sm sm:leading-6">
-            Use our interactive Significant Figures Calculator to round values,
-            identify decision digits and understand every calculation with ease.
+            Round numbers, highlight significant figures and receive precise
+            results in seconds with our Significant Figures Calculator.
           </p>
 
           <div className="mt-5 flex justify-center">
@@ -45,7 +45,7 @@ export function RoundingCtaFold({ go }: RoundingCtaFoldProps) {
               className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#102e50] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-xl sm:w-auto sm:px-6 sm:text-sm"
             >
               <Calculator size={16} />
-              <span>Try Significant Figures Calculator</span>
+              <span>Use Significant Figures Calculator</span>
               <ArrowRight
                 size={16}
                 className="transition-transform duration-300 group-hover/btn:translate-x-1"

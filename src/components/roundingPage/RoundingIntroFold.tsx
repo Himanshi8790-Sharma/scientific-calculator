@@ -115,7 +115,7 @@ export function RoundingIntroFold() {
                       Rounding Breakdown
                     </p>
                     <p className="text-[11px] text-[#7890a8]">
-                      Step-by-step illustration
+                      Understand rounding step by step
                     </p>
                   </div>
                 </div>
@@ -132,15 +132,15 @@ export function RoundingIntroFold() {
                 </p>
 
                 <div className="mt-4 flex items-center justify-center gap-1 font-mono text-3xl font-bold tracking-wide sm:text-4xl">
-                  <span className="text-[#174f84]">45.6</span>
+                  <span className="text-[#174f84]">38.7</span>
                   <span className="rounded-lg bg-amber-100 px-1.5 py-1 text-amber-700">
-                    7
+                    6
                   </span>
-                  <span className="text-[#a0adba]">8</span>
+                  <span className="text-[#a0adba]">4</span>
                 </div>
 
                 <div className="mt-4 flex justify-center gap-5 text-[10px] font-semibold sm:gap-8">
-                  <span className="text-[#174f84]">Kept Digits</span>
+                  <span className="text-[#174f84]">Keep Digits</span>
                   <span className="text-amber-700">Decision Digit</span>
                   <span className="text-[#8a9aaa]">Next Digit</span>
                 </div>
@@ -166,7 +166,7 @@ export function RoundingIntroFold() {
 
                 <div className="mt-2 flex items-center justify-center gap-3">
                   <span className="font-mono text-3xl font-bold text-[#15803d] sm:text-4xl">
-                    45.7
+                    38.8
                   </span>
                   <span className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#15803d]">
                     Rounded Up
@@ -174,7 +174,7 @@ export function RoundingIntroFold() {
                 </div>
 
                 <p className="mt-2 text-center text-xs text-[#477b59]">
-                  7 is greater than 5, so the last retained digit increases by 1.
+                  Since the next digit is 6, the last retained digit increases by 1.
                 </p>
               </div>
 
@@ -182,8 +182,8 @@ export function RoundingIntroFold() {
               <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#eaf3fb] p-3.5">
                 <Lightbulb size={17} className="mt-0.5 shrink-0 text-[#2f75bd]" />
                 <p className="text-xs leading-relaxed text-[#385d7e]">
-                  The first three significant digits are retained. The next
-                  digit determines whether rounding is needed.
+                  Round to 3 significant figures. Look at the next number to
+                  determine if it should be rounded up or not rounded.
                 </p>
               </div>
             </div>
@@ -193,34 +193,33 @@ export function RoundingIntroFold() {
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#dce5ed] bg-[#f8fbfe] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#185891]">
               <BookOpen size={15} />
-              Rounding Basics
+              Learning Basics
             </span>
 
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#0a2b4b] sm:text-4xl">
-              What Is Significant Figures{" "}
+              What are Significant Figures{" "}
               <span className="text-[#2f75bd]">Rounding?</span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#607184] sm:text-base lg:mx-0">
-              Significant figures rounding helps simplify numerical values
-              while preserving their measurement precision. It ensures that
-              results remain accurate and meaningful in scientific calculations.
+              Significant figures rounding makes numbers easier to work with and
+              preserves the significant numbers and the accuracy of the number.
             </p>
 
             {/* Key Points */}
             <div className="mt-7 space-y-4 text-left">
               {[
                 {
-                  title: "Preserves Precision",
-                  desc: "Keeps only the required significant digits in a number.",
+                  title: "Keeps Numbers Clear",
+                  desc: "Removes extra digits without losing important information.",
                 },
                 {
-                  title: "Follows Simple Rules",
-                  desc: "Uses the next digit to decide whether to round up or down.",
+                  title: "Easy to Follow",
+                  desc: "Uses the next digit to determine if the number should be rounded up or down.",
                 },
                 {
-                  title: "Useful in Science",
-                  desc: "Helps express accurate measurements in mathematics, chemistry, and physics.",
+                  title: "Useful in Everyday Calculations",
+                  desc: "Helps make measurements and scientific calculations easier.",
                 },
               ].map((item, index) => (
                 <div key={item.title} className="flex items-start gap-3">
