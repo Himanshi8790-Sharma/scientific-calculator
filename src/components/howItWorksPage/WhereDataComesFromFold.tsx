@@ -4,23 +4,23 @@ import { BookMarked, Code2, Database, Scale } from "lucide-react";
 const dataSources = [
   {
     icon: Scale,
-    title: "IUPAC & Metrology Conventions",
+    title: "01. Standard Significant Figure Rules",
     detail:
-      "Counting rules for leading, captive, trailing decimal, and ambiguous integer zeros follow established international measurement uncertainty standards.",
+      "Significant figures are used for calculations of our values, including leading zeros, trailing zeros and decimal values.",
     badge: "Standards",
   },
   {
     icon: BookMarked,
-    title: "Academic Chemistry & Physics Curricula",
+    title: "02. Scientific Learning Principles",
     detail:
-      "Half-up rounding (≥ 5 rounds up) and operation limits match high-school AP, IB, and university laboratory manuals such as OpenStax.",
+      "All explanations are based on basic principles of maths, chemistry and physics to enable users to understand the issues of numerical accuracy.",
     badge: "Pedagogy",
   },
   {
     icon: Code2,
-    title: "Exact Client-Side String Parsing",
+    title: "03. Consistent Number Processing",
     detail:
-      "Numbers are evaluated directly from your input characters rather than raw binary floats, preventing premature stripping of trailing zeros like 0.004560.",
+      "Numbers used are closely analyzed to establish the significant digits and results are clearly reported and presented in a meaningful manner.",
     badge: "Engine",
   },
 ];
@@ -34,27 +34,28 @@ export function WhereDataComesFromFold() {
           <div data-gsap="reveal">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#185891]">
               <Database size={13} />
-              Source &amp; Methodology
+              RESEARCH &amp; CALCULATION APPROACH
             </span>
 
             <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-              Where Does Our Data Come From?
+              Principles behind our calculations
             </h2>
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#607184]">
-              SigFigLab does not rely on external APIs, pre-cached lookup
-              tables, or opaque AI guesses. Every answer is computed fresh in
-              real time directly from the exact characters you type.
+              The techniques of SigFigLab are founded on well-known numerical
+              principles and clear rules for numerical calculations. We make sure
+              to provide clear results and use the familiar mathematical rules
+              and process.
             </p>
 
             <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-2xs">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#185891]">
-                Zero External Dependencies
+                ACCURACY THROUGH TRANSPARENCY
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#607184]">
-                Because JavaScript&apos;s standard <code className="font-mono text-[#0a2b4b]">Number</code>{" "}
-                type drops trailing zeros (turning <code className="font-mono text-[#0a2b4b]">12.300</code>{" "}
-                into <code className="font-mono text-[#0a2b4b]">12.3</code>), our parser inspects the raw numeric string first before performing arithmetic.
+                Our calculator is designed to preserve the important digits and
+                not change them in the process of calculation if the original
+                number is entered numerically.
               </p>
             </div>
           </div>

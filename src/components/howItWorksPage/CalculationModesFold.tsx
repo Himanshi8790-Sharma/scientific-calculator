@@ -9,13 +9,13 @@ interface CalculationModesFoldProps {
 const modes = [
   {
     key: "sigfig",
-    label: "SigFig",
+    label: "Sig Fig",
     icon: Sparkles,
     title: "Complete Precision Breakdown",
     desc: "Simultaneously computes decimal notation, total significant figures, decimal places, scientific notation, and E-notation with visual digit tiles.",
-    input: "0.004560",
-    output: "4 Significant Figures",
-    extra: "Scientific: 4.560 × 10⁻³ · E-Notation: 4.560e-3",
+    input: "0.007825",
+    output: "3 Significant Figures",
+    extra: "Scientific: 7.83 × 10⁻³ · E-Notation: 7.83e-3",
   },
   {
     key: "count",
@@ -29,7 +29,7 @@ const modes = [
   },
   {
     key: "round",
-    label: "Round",
+    label: "Rounding",
     icon: RefreshCw,
     title: "Precision Rounding Engine",
     desc: "Rounds any number to N significant figures using standard STEM half-up rounding, highlighting both kept digits and the decision digit.",
@@ -68,14 +68,14 @@ export function CalculationModesFold({ go }: CalculationModesFoldProps) {
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center max-w-2xl mx-auto" data-gsap="reveal">
           <span className="inline-flex items-center rounded-full border border-blue-100 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#185891]">
-            Five Specialized Modes
+            FIVE POWERFUL TOOLS
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            One Engine Across Every Precision Task
+            Precision Made Simple. Results Made Accurate
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#607184]">
-            Switch between modes to inspect how each calculation applies the
-            correct scientific convention.
+            Explore multiple calculation modes designed to simplify complex
+            numerical tasks with accuracy and ease.
           </p>
         </div>
 
@@ -126,7 +126,7 @@ export function CalculationModesFold({ go }: CalculationModesFoldProps) {
 
             <div className="rounded-2xl border border-[#dce5ed] bg-[#f8fbfe] p-5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#607184]">
-                Sample Input
+                Input Value
               </p>
               <p className="mt-1 font-mono text-base sm:text-lg font-bold text-[#0a2b4b]">
                 {current.input}
@@ -135,7 +135,7 @@ export function CalculationModesFold({ go }: CalculationModesFoldProps) {
               <div className="my-3.5 border-t border-slate-200/80" />
 
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#15803d]">
-                Result
+                Calculated Result
               </p>
               <p className="mt-1 font-mono text-xl sm:text-2xl font-bold text-[#15803d]">
                 {current.output}

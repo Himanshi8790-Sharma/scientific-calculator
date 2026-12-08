@@ -12,10 +12,10 @@ interface HowHeroFoldProps {
   go: (p: Page) => void;
 }
 
-const presets = ["0.004560", "1200", "6.022e23"];
+const presets = ["0.007820", "2400", "3.145e6"];
 
 export function HowHeroFold({ go }: HowHeroFoldProps) {
-  const [sample, setSample] = useState("0.004560");
+  const [sample, setSample] = useState("0.007820");
   const valid = isValidNumber(sample);
   const analysis = valid ? analyzeSignificantFigures(sample) : null;
 
@@ -35,17 +35,17 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
           <div data-gsap="hero-left">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#185891] shadow-2xs">
               <Sparkles size={13} />
-              Simple by Design · Precision Engine
+              ACCURACY THROUGH SMART CALCULATIONS
             </span>
 
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight tracking-tight text-[#0a2b4b]">
-              How Our Significant Figures Calculator Works
+              Simplifying Every Step of Numerical Precision
             </h1>
 
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#607184]">
-              Discover how every entered measurement moves from raw numeric text
-              to verified significant figures, exact rounding, and transparent
-              step-by-step explanations.
+              Every step from finding significant numbers to the application of
+              rounding rules is aimed at simplifying the easier to understand
+              calculations.
             </p>
 
             {/* Buttons */}
@@ -56,7 +56,7 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174f84] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0d3c6a] hover:-translate-y-0.5 hover:shadow-md"
               >
                 <Calculator size={17} />
-                <span>Try Live Calculator</span>
+                <span>Try Our Smart Calculator</span>
                 <ArrowRight size={16} />
               </button>
 
@@ -74,11 +74,11 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#607184]">
               <span className="inline-flex items-center gap-1.5">
                 <Cpu size={14} className="text-[#185891]" />
-                Deterministic String Math
+                Reliable Calculation Methods
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-[#159765]" />
-                100% Browser Private
+                Clear Step-by-Step Results
               </span>
             </div>
           </div>
@@ -91,10 +91,10 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#185891]">
-                  Live Engine Preview
+                  LIVE CALCULATION PREVIEW
                 </p>
                 <h2 className="text-base font-bold text-[#0a2b4b]">
-                  Inside the Calculation Pipeline
+                  See How Numbers Are Processed
                 </h2>
               </div>
 
@@ -121,7 +121,7 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
                 htmlFor="how-hero-input"
                 className="block text-[11px] font-medium text-[#607184]"
               >
-                Test any number
+                Enter a numerical value
               </label>
               <input
                 id="how-hero-input"
@@ -129,7 +129,7 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
                 value={sample}
                 onChange={(e) => setSample(e.target.value)}
                 className="mt-0.5 w-full bg-transparent font-mono text-lg sm:text-xl font-bold text-[#0a2b4b] outline-none"
-                placeholder="0.004560"
+                placeholder="0.007820"
               />
             </div>
 
@@ -146,7 +146,7 @@ export function HowHeroFold({ go }: HowHeroFoldProps) {
                   </div>
                   <div className="rounded-xl border border-[#e4ebf2] bg-[#f8fbfe] p-3 min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-[#607184]">
-                      Scientific Form
+                      Scientific Notation
                     </p>
                     <p className="mt-1 font-mono font-bold text-[#174f84] truncate">
                       {toScientificNotation(sample)}

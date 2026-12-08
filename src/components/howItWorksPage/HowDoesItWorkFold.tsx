@@ -6,29 +6,29 @@ const workflowStages = [
   {
     step: "01",
     icon: FileInput,
-    title: "Normalize Input",
-    desc: "Strips commas, preserves trailing decimal zeros, and separates any scientific e-exponent.",
+    title: "Read the Input",
+    desc: "The calculator cleans up the number or mathematical expression you enter and prepares it for accurate calculation.",
     tag: "Parser",
   },
   {
     step: "02",
     icon: Layers,
-    title: "Classify Each Digit",
-    desc: "Labels every digit character as leading, non-zero, captive zero, or trailing zero.",
+    title: "Identify Significant Digits",
+    desc: "Identifies relevant significant numbers and identifies where zeros are significant.",
     tag: "Analyzer",
   },
   {
     step: "03",
     icon: CheckSquare,
-    title: "Apply Precision Rules",
-    desc: "Executes exact half-up rounding, decimal-place limits, or significant-figure minimums.",
+    title: "Calculate with Precision",
+    desc: "Uses the right significant figure rules to find the correct answer to each calculation.",
     tag: "Engine",
   },
   {
     step: "04",
     icon: ListChecks,
-    title: "Explain Every Step",
-    desc: "Generates human-readable rules and highlighted digits so you see why the answer holds.",
+    title: "Present the Final Answer",
+    desc: "Shows calculated values with convenient presentation and information about the numerical precision.",
     tag: "Output",
   },
 ];
@@ -56,10 +56,9 @@ export function HowDoesItWorkFold() {
 
 
         <SectionHeading
-                            badge="Core Architecture"
-                            title="How Does It Work?"
-                            description="Every calculation runs through a four-stage precision pipeline
-            inside your browser in milliseconds."
+                            badge="PRECISION PROCESS"
+                            title="Input – Process – Answer: The Process Explained"
+                            description="Each number follows a logical calculation pathway, resulting in correct calculations, rounding to a consistent level, and explanations that are easy to understand."
                           />
 
         {/* Connected 4-Stage Pipeline */}

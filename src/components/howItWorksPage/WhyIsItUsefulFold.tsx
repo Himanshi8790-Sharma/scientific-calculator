@@ -9,18 +9,18 @@ interface WhyIsItUsefulFoldProps {
 const benefits = [
   {
     icon: GraduationCap,
-    title: "Learn the Logic Behind Every Answer",
-    desc: "Instead of displaying a bare number, each result shows exactly why leading or trailing zeros were included or excluded.",
+    title: "Understand Every Calculation",
+    desc: "Avoid giving simple answers, provide clear explanations that help to understand how numbers are evaluated and processed.",
   },
   {
     icon: BookOpenCheck,
-    title: "Prevent Costly Lab & Exam Rounding Errors",
-    desc: "Verify homework, physics uncertainty bounds, and chemistry titration calculations before submitting your final report.",
+    title: "Improve Accuracy & Consistency",
+    desc: "Use appropriate mathematical conventions to minimise errors in working mathematically in the context of academic, scientific and technical work.",
   },
   {
     icon: Compass,
-    title: "Seamless Mode Switching",
-    desc: "Type your measurement once and automatically sync its precision across Counting, Rounding, Arithmetic, and Scientific Notation.",
+    title: "Multiple Tools, One Platform.",
+    desc: "Quickly switch between digit counting, rounding, arithmetic and scientific notation without any re-entering.",
   },
 ];
 
@@ -36,18 +36,18 @@ export function WhyIsItUsefulFold({ go }: WhyIsItUsefulFoldProps) {
           >
             <div>
               <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-blue-100">
-                Why Is It Useful?
+                WHY CHOOSE THIS TOOL?
               </span>
 
               <h2 className="mt-4 text-2xl sm:text-3xl font-bold leading-snug tracking-tight">
-                Turn Uncertain Digits Into Clear Scientific Reporting
+                Make Every Calculation More Accurate &amp; Effortless
               </h2>
 
               <p className="mt-3 text-xs sm:text-sm leading-relaxed text-blue-100/85">
-                Significant figures represent real instrument precision. Whether
-                you are balancing stoichiometry problems, reporting physics
-                measurements, or checking engineering tolerances, knowing how the
-                rules apply saves time and builds accuracy.
+                Make numerical calculations easier with an accurate instrument
+                for accuracy. Get accurate answers without any doubt, from
+                significant figures to rounding numbers and even scientific
+                notation.
               </p>
             </div>
 
@@ -58,7 +58,7 @@ export function WhyIsItUsefulFold({ go }: WhyIsItUsefulFoldProps) {
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#102e50] shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-50"
               >
                 <Calculator size={16} />
-                <span>Go to Calculator Page</span>
+                <span>Explore Calculator</span>
                 <ArrowRight size={15} />
               </button>
             </div>

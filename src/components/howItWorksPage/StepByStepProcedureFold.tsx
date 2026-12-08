@@ -4,59 +4,59 @@ import { CheckCircle2, ListOrdered } from "lucide-react";
 const procedures = [
   {
     id: "counting",
-    tab: "Counting & Notation: 0.004560",
-    input: "0.004560",
+    tab: "Significant Figures: 0.007825",
+    input: "0.007825",
     steps: [
       {
-        title: "Locate the first non-zero digit",
-        detail: "Scan left to right and skip leading placeholder zeros (0.00). The first non-zero digit is 4.",
+        title: "Step 1 – Identify the First Significant Digit",
+        detail: "Start scanning from the left and ignore all leading zeros. The first significant digit is 7.",
         badge: "Skip 0.00",
       },
       {
-        title: "Count non-zero and captive digits",
-        detail: "Include all non-zero digits: 4, 5, and 6 contribute 3 significant figures.",
-        badge: "4, 5, 6",
+        title: "Step 2 – Identify Significant Digits",
+        detail: "Count all meaningful digits: 7, 8, 2, 5. These represent 4 significant figures.",
+        badge: "7, 8, 2, 5",
       },
       {
-        title: "Evaluate trailing zeros",
-        detail: "Because the number has an explicit decimal point, the final trailing 0 indicates measured precision and counts.",
-        badge: "Include final 0",
+        title: "Step 3 – Determine Decimal Precision",
+        detail: "Check the decimal placement and identify how the value should be represented without changing its precision.",
+        badge: "4 Digits",
       },
       {
-        title: "Output total & normalized forms",
-        detail: "Report 4 significant figures, scientific notation (4.560 × 10⁻³), and E-notation (4.560e-3).",
+        title: "Step 4 – Generate Standard & Scientific Forms",
+        detail: "Convert the value into scientific notation and E-notation while preserving its significant figures.",
         badge: "4 Sig Figs",
       },
     ],
-    finalResult: "4 Significant Figures (4.560 × 10⁻³)",
+    finalResult: "4 Significant Figures (7.825 × 10⁻³)",
   },
   {
     id: "arithmetic",
-    tab: "Rounding & Multiplication: 4.56 × 1.4",
-    input: "4.56 × 1.4",
+    tab: "Rounding & Multiplication: 12.48 × 2.5",
+    input: "12.48 × 2.5",
     steps: [
       {
         title: "Compute raw exact product",
-        detail: "Multiply full-precision values first without premature intermediate rounding: 4.56 × 1.4 = 6.384.",
-        badge: "Raw: 6.384",
+        detail: "Multiply full-precision values first without premature intermediate rounding: 12.48 × 2.5 = 31.2.",
+        badge: "Raw: 31.2",
       },
       {
         title: "Compare operand significant figures",
-        detail: "Count each input: 4.56 has 3 significant figures; 1.4 has 2 significant figures.",
+        detail: "Count each input: 12.48 has 4 significant figures; 2.5 has 2 significant figures.",
         badge: "Min = 2 SF",
       },
       {
         title: "Identify rounding & decision digits",
-        detail: "Keep the first 2 significant digits (6 and 3). The next decision digit is 8 (≥ 5), so round 3 up to 4.",
-        badge: "Round Up",
+        detail: "Keep the first 2 significant digits (3 and 1). The next digit is 2 (< 5), so 1 stays unchanged.",
+        badge: "Keep 31",
       },
       {
         title: "Report final rounded answer",
-        detail: "Return 6.4 with step-by-step justification citing the least precise factor (1.4).",
-        badge: "Result: 6.4",
+        detail: "Return 31 with step-by-step justification citing the least precise factor (2.5).",
+        badge: "Result: 31",
       },
     ],
-    finalResult: "6.4 (2 Significant Figures)",
+    finalResult: "31 (2 Significant Figures)",
   },
 ];
 
@@ -70,14 +70,14 @@ export function StepByStepProcedureFold() {
         <div className="mb-8 text-center max-w-2xl mx-auto" data-gsap="reveal">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-[#edf5fc] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <ListOrdered size={13} />
-            Worked Walkthrough
+            CALCULATION WALKTHROUGH
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Step-by-Step Calculation Procedure
+            Understanding Every Step Behind the Result
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#607184]">
-            Follow the exact sequence our engine executes on two classic
-            problems.
+            Know how the calculator processes numerical expressions and delivers
+            accurate results through a structured calculation sequence.
           </p>
         </div>
 
@@ -140,7 +140,7 @@ export function StepByStepProcedureFold() {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#c6f0d3] bg-[#effaf3] px-5 py-3.5">
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#166534]">
               <CheckCircle2 size={17} className="text-[#159765]" />
-              Verified Output
+              Verified Result
             </span>
             <span className="font-mono text-sm sm:text-base font-bold text-[#15803d]">
               {active.finalResult}

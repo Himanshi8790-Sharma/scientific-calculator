@@ -10,75 +10,75 @@ interface DigitSample {
 
 const digitSamples: DigitSample[] = [
   {
-    label: "Decimal with Leading & Trailing Zeros",
-    value: "0.004560",
+    label: "Explore Digit Recognition",
+    value: "0.008240",
     digits: [
-      { char: "0", role: "Leading zero", counted: false },
-      { char: ".", role: "Decimal point", counted: false },
-      { char: "0", role: "Leading zero", counted: false },
-      { char: "0", role: "Leading zero", counted: false },
-      { char: "4", role: "Non-zero digit", counted: true },
-      { char: "5", role: "Non-zero digit", counted: true },
-      { char: "6", role: "Non-zero digit", counted: true },
-      { char: "0", role: "Trailing decimal zero", counted: true },
+      { char: "0", role: "Leading Zero", counted: false },
+      { char: ".", role: "Decimal Point", counted: false },
+      { char: "0", role: "Leading Zero", counted: false },
+      { char: "0", role: "Leading Zero", counted: false },
+      { char: "8", role: "Significant Digit", counted: true },
+      { char: "2", role: "Significant Digit", counted: true },
+      { char: "4", role: "Significant Digit", counted: true },
+      { char: "0", role: "Trailing Decimal Zero", counted: true },
     ],
-    summary: "4 significant figures counted (4, 5, 6, 0). Leading 0.00 ignored.",
+    summary: "4 significant figures identified (8, 2, 4, 0). Leading zeros are excluded.",
   },
   {
-    label: "Captive & Trailing Decimal Zeros",
-    value: "10.050",
+    label: "Explore Digit Recognition",
+    value: "25.060",
     digits: [
-      { char: "1", role: "Non-zero digit", counted: true },
-      { char: "0", role: "Captive zero", counted: true },
-      { char: ".", role: "Decimal point", counted: false },
-      { char: "0", role: "Captive zero", counted: true },
-      { char: "5", role: "Non-zero digit", counted: true },
-      { char: "0", role: "Trailing decimal zero", counted: true },
+      { char: "2", role: "Significant Digit", counted: true },
+      { char: "5", role: "Significant Digit", counted: true },
+      { char: ".", role: "Decimal Point", counted: false },
+      { char: "0", role: "Captive Zero", counted: true },
+      { char: "6", role: "Significant Digit", counted: true },
+      { char: "0", role: "Trailing Decimal Zero", counted: true },
     ],
-    summary: "5 significant figures counted (1, 0, 0, 5, 0).",
+    summary: "5 significant figures identified (2, 5, 0, 6, 0).",
   },
   {
-    label: "Whole Number Without Decimal",
-    value: "1200",
+    label: "Explore Digit Recognition",
+    value: "3400",
     digits: [
-      { char: "1", role: "Non-zero digit", counted: true },
-      { char: "2", role: "Non-zero digit", counted: true },
-      { char: "0", role: "Trailing integer zero", counted: false },
-      { char: "0", role: "Trailing integer zero", counted: false },
+      { char: "3", role: "Significant Digit", counted: true },
+      { char: "4", role: "Significant Digit", counted: true },
+      { char: "0", role: "Trailing Integer Zero", counted: false },
+      { char: "0", role: "Trailing Integer Zero", counted: false },
     ],
-    summary: "2 significant figures counted (1, 2). Trailing zeros are placeholders.",
+    summary: "2 significant figures identified (3, 4). Ending zeros in whole numbers depend on notation.",
   },
 ];
 
 const digitRules = [
   {
     type: "Non-zero digits (1–9)",
-    counted: "Always counted",
-    example: "456.7 → 4 sig figs",
+    counted: "Always Counted",
+    example: "583 → 3 significant figures",
     ok: true,
   },
   {
-    type: "Captive zeros (between non-zeros)",
-    counted: "Always counted",
-    example: "1005 → 4 sig figs",
+    type: "Zeros between non-zero digits",
+    counted: "Always Counted",
+    example: "3005 → 4 significant figures",
     ok: true,
   },
   {
-    type: "Trailing zeros after decimal",
-    counted: "Always counted",
-    example: "12.300 → 5 sig figs",
+    type: "Zeros after decimal digits",
+    counted: "Counted",
+    example: "6.700 → 4 significant figures",
     ok: true,
   },
   {
-    type: "Leading zeros (before first 1–9)",
-    counted: "Never counted",
-    example: "0.0045 → 2 sig figs",
+    type: "Zeros before first non-zero digit",
+    counted: "Not Counted",
+    example: "0.0062 → 2 significant figures",
     ok: false,
   },
   {
-    type: "Trailing zeros in whole numbers",
-    counted: "Not counted (unless decimal shown)",
-    example: "1200 → 2 sig figs",
+    type: "Ending zeros in whole numbers",
+    counted: "Depends on notation",
+    example: "4500 → Ambiguous without clarification",
     ok: false,
   },
 ];
@@ -94,14 +94,14 @@ export function WhatDigitsWeCalculateFold() {
         <div className="mb-8 text-center max-w-2xl mx-auto" data-gsap="reveal">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-[#edf5fc] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#185891]">
             <HelpCircle size={13} />
-            Digit Classification
+            Understanding Significant Digits
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            What Digits Do We Calculate?
+            Which Numbers Define Precision?
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#607184]">
-            Explore which digits communicate experimental precision and which
-            zeros act solely as decimal placeholders.
+            Understand the role of zeros in numerical values and recognise when
+            zeros are significant and when they are not.
           </p>
         </div>
 
@@ -176,8 +176,8 @@ export function WhatDigitsWeCalculateFold() {
           <table className="w-full min-w-[520px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#e4ebf2] bg-[#f4f8fc] text-xs font-bold uppercase tracking-wider text-[#102e50]">
-                <th className="px-5 py-3.5">Digit Category</th>
-                <th className="px-5 py-3.5">Status</th>
+                <th className="px-5 py-3.5">Digit Type</th>
+                <th className="px-5 py-3.5">Counting Rule</th>
                 <th className="px-5 py-3.5">Example</th>
               </tr>
             </thead>

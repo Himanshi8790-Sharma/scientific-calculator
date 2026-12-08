@@ -140,12 +140,11 @@ export function FaqPage({ go }: FaqPageProps) {
 
           <div className="relative z-10 mx-auto max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Still Have Questions About Precision?
+              Find Answers. Calculate With Confidence.
             </h2>
 
             <p className="mx-auto mt-2.5 max-w-xl text-xs text-blue-100/80 sm:text-base">
-              Can't find what you're looking for? Reach out to our team or test
-              your numbers directly in our step-by-step calculator.
+              Go deep into a variety of useful calculation tools in order to grasp significant figures, rounding guidelines, the precision of decimals, and the use of scientific notation, with ease.
             </p>
 
             {go && (
@@ -156,7 +155,8 @@ export function FaqPage({ go }: FaqPageProps) {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-[#102e50] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50 sm:w-auto"
                 >
                   <Calculator size={16} />
-                  Try the Calculator
+                  Use Our Scientific Figures Calculator
+
                   <ArrowRight size={15} />
                 </button>
 

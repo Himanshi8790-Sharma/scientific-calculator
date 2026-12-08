@@ -3,29 +3,28 @@ import { ChevronDown, Info } from "lucide-react";
 
 const howFaqs = [
   {
-    question: "How does the calculator handle trailing zeros like 1200 vs 1200.0?",
+    question:
+      "1. How does a significant figure calculator find out the number of significant figures?",
     answer:
-      "Without a decimal point, trailing zeros in whole numbers like 1200 are treated as placeholders (2 significant figures). When an explicit decimal point is present, such as 1200.0, all trailing zeros after the first non-zero digit are counted (5 significant figures).",
+      "The calculator uses the standard significant figure rules to recognize meaningful digits. It takes into account non-zero digits, zeros between significant digits, leading zeros and trailing zeros (when used in decimal notation).",
   },
   {
-    question: "How do you prevent floating-point rounding errors?",
+    question:
+      "2. Am I able to round decimal numbers to a certain number of significant figures?",
     answer:
-      "Instead of converting inputs immediately with binary floating-point rounding, our engine inspects digit arrays directly and performs exact string-based Half-Up carry propagation.",
+      "Yes. Put in your number, pick the desired precision and obtain the rounded number. The calculator rounds the final digits based on the rounding convention used.",
   },
   {
-    question: "Why does the Round tab update automatically when I type a number?",
+    question:
+      "3. What is the difference between scientific notation and E-notation?",
     answer:
-      "When you enter a number, our analyzer automatically counts its significant figures and pre-fills the precision field in both Round and Scientific Notation modes—and you can still override it with any custom integer.",
+      "In both forms very large or very small numbers are expressed in a compact way. In scientific notation, the powers of ten are indicated, and in E-notation the letter E is used to show the exponent.",
   },
   {
-    question: "What rounding convention does SigFigLab follow?",
+    question:
+      "4. May I have scientific/academic calculations done on the calculator?",
     answer:
-      "We follow the standard STEM school and textbook Half-Up convention: if the decision digit immediately following the last kept digit is 5 or greater, we round up; otherwise, the kept digit remains unchanged.",
-  },
-  {
-    question: "Does the calculator store or transmit my numbers?",
-    answer:
-      "No. Everything executes locally in JavaScript inside your browser. Zero measurements or calculation logs are sent to any server.",
+      "Yes. It can be used for chemistry, physics, mathematics and engineering calculations involving significant figures, decimal precision, rounding and scientific notation.",
   },
 ];
 

@@ -27,16 +27,16 @@ export function HowFinalCtaFold({ go }: HowFinalCtaFoldProps) {
         <div className="relative z-10 mx-auto max-w-2xl">
           <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-blue-100">
             <Sparkles size={13} />
-            <span>Ready to see it in action?</span>
+            <span>CALCULATE WITH PRECISION</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Put Precision Rules to Work Today
+            Demonstrate accuracy in calculations with all numerical values.
           </h2>
 
           <p className="mx-auto mt-3 max-w-lg text-xs sm:text-base leading-relaxed text-blue-100/80">
-            Use the calculator with no sign-up required, transparent step-by-step
-            explanations, and zero guesswork.
+            Simplify significant figures, rounding and scientific notation with
+            one easy-to-use calculator. Make numerical precision effortless.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -46,7 +46,7 @@ export function HowFinalCtaFold({ go }: HowFinalCtaFoldProps) {
               className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-[#102e50] shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50"
             >
               <Calculator size={16} />
-              <span>Try the SigFig Calculator</span>
+              <span>Use Sig Fig Calculator</span>
               <ArrowRight
                 size={15}
                 className="transition-transform group-hover:translate-x-1"

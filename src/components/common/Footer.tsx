@@ -54,7 +54,7 @@ export function Footer({ go }: FooterProps) {
             </div>
 
             <p className="max-w-xs text-sm leading-6 text-slate-300/75">
-              Making significant figures easier to understand with accurate calculations, simple explanations, and smarter learning tools for every student.
+              Sig Fig Lab- Sig Fig Lab helps you understand and practice significant figures with simple explanations and step-by-step examples. Learn rounding rules, measurement accuracy, and calculations with confidence using easy-to-use tools.
             </p>
           </div>
 

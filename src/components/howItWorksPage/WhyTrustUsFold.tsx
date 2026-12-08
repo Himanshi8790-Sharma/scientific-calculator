@@ -6,23 +6,23 @@ const trustPillars = [
   {
     icon: Award,
     metric: "100%",
-    metricLabel: "Rule Fidelity",
-    title: "Exact String-Based Math",
-    desc: "Avoids floating-point drift (like 0.1 + 0.2 = 0.30000000000000004) by rounding directly at the digit-array level.",
+    metricLabel: "CALCULATION FOCUS",
+    title: "Consistent Calculation Logic",
+    desc: "Use mathematical conventions and structure to important numbers, decimal places and rounding in an unambiguous way for numerical results.",
   },
   {
     icon: Lock,
     metric: "0 KB",
-    metricLabel: "Data Uploaded",
-    title: "Strictly Client-Side Privacy",
-    desc: "Every calculation executes locally inside your browser tab. No numbers, cookies, or usage histories leave your device.",
+    metricLabel: "DATA UPLOADS",
+    title: "Privacy-Focused Experience",
+    desc: "Calculate without uploading the numbers to an external server - just do it in your own browser!",
   },
   {
     icon: ShieldCheck,
     metric: "5",
-    metricLabel: "Verified Modes",
-    title: "Textbook & IUPAC Aligned",
-    desc: "Cross-checked against standard chemistry and physics conventions for half-up rounding, captive zeros, and scientific notation.",
+    metricLabel: "CALCULATION MODES",
+    title: "Multiple Precision Functions",
+    desc: "Access significant figures, counting, rounding, arithmetic and scientific notation in one convenient calculator.",
   },
 ];
 
@@ -46,9 +46,9 @@ export function WhyTrustUsFold() {
 
 
           <SectionHeading
-                    badge="Verified &amp; Transparent"
-                    title=" Why Can You Trust Us?"
-                    description="Designed for accuracy, mathematical rigor, and complete user privacy."
+                    badge="BUILT FOR ACCURACY & SIMPLICITY"
+                    title="Precision that you can trust!"
+                    description="Accurate calculation experience, clear results and secure processing."
                   />
         </div>
 
