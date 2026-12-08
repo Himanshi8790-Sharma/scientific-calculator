@@ -57,14 +57,14 @@ export function BlogDetailPage({ go }: BlogDetailPageProps) {
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
           {/* Top Navigation Row: Back to Blogs + Breadcrumb */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button
+            {/* <button
               type="button"
               onClick={() => go("blog")}
               className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-[#dce5ed] bg-[#f8fbfe] px-3.5 py-2 text-xs font-semibold text-[#174f84] transition-colors duration-200 hover:border-[#2f75bd] hover:bg-white hover:text-[#0a2b4b]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Blogs</span>
-            </button>
+            </button> */}
 
             <nav
               aria-label="Breadcrumb"
@@ -112,9 +112,9 @@ export function BlogDetailPage({ go }: BlogDetailPageProps) {
               {/* Author, Reading Time & Dates */}
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#dce5ed] pt-5 text-xs text-[#425a70]">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#edf5fc] text-[#174f84]">
-                    <User className="h-4 w-4" />
-                  </div>
+                   <div className="flex h-9 w-9 items-center justify-center">
+      <User className="h-4 w-4 text-[#2f75bd]" />
+    </div>
                   <div>
                     <div className="font-bold text-[#0a2b4b]">{post.author}</div>
                     <div className="text-[0.72rem] text-[#5e768d]">
@@ -136,7 +136,7 @@ export function BlogDetailPage({ go }: BlogDetailPageProps) {
                 </span>
 
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <RefreshCw className="h-3.5 w-3.5 text-[#15803d]" />
+                  <RefreshCw className="h-3.5 w-3.5 text-[#2f75bd]" />
                   Updated: {post.updatedDate}
                 </span>
               </div>
