@@ -58,10 +58,13 @@ export interface BlogPostItem {
   title: string;
   desc: string;
   image: string;
+  imageAlt: string;
   author: string;
   authorRole: string;
+  authorBio: string;
   date: string;
   updatedDate: string;
+  tags: string[];
   featured?: boolean;
 }
 

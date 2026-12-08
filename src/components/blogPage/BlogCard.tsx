@@ -17,7 +17,7 @@ export function BlogCard({ post, variant = "grid", onOpen }: BlogCardProps) {
           <div className="relative min-h-[240px] overflow-hidden bg-[#edf4fb] lg:col-span-6 lg:min-h-[340px]">
             <img
               src={post.image}
-              alt={post.title}
+              alt={post.imageAlt || post.title}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#0a2b4b]/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
@@ -84,7 +84,7 @@ export function BlogCard({ post, variant = "grid", onOpen }: BlogCardProps) {
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#edf4fb]">
         <img
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt || post.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
         <span className="absolute top-3.5 left-3.5 rounded-full border border-white/50 bg-white/95 px-3 py-1 text-[0.72rem] font-semibold text-[#174f84] shadow-xs backdrop-blur-xs">
