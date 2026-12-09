@@ -17,19 +17,11 @@ export function SciExamplesFold() {
   return (
     <section className="bg-[#f8fbfe] px-4 py-10 sm:px-6 ">
       <div className="mx-auto max-w-6xl">
-        {/* <div className="mb-9 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2b4b]">
-            Scientific Notation Examples
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#607184]">
-            Scientific notation can represent both large and small numbers. Here
-            are some simple examples to help you understand how it works.
-          </p>
-        </div> */}
+       
 
         <SectionHeading
           badge="Scientific Notation Examples"
-          title="Scientific Notation Examples"
+          title="Different Scientific Notation Example"
           description="Use scientific notation to make numbers easier to understand and easier to write large and small numbers."
         />
         
